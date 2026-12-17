@@ -4,7 +4,7 @@ Watch a narrated lesson on your phone, or download it for later. Both examples h
 
 ## Fractions · Fourth class maths
 
-[![A birthday cake split into quarters with two gold slices on the left](fractions.jpg)](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/fractions.mp4)
+[![A birthday cake split into quarters with two gold slices on the left](fractions.gif)](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/fractions.mp4)
 
 **[Watch or save the MP4](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/fractions.mp4)** · 3 min 54 sec · 4.7 MB
 
@@ -14,7 +14,7 @@ Does cutting a slice in two give you more birthday cake? Follow the gold icing f
 
 ## Diffusion · Second year science
 
-[![A close-up showing a water molecule bumping into a dye particle](diffusion.jpg)](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/diffusion.mp4)
+[![A close-up showing a water molecule bumping into a dye particle](diffusion.gif)](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/diffusion.mp4)
 
 **[Watch or save the MP4](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/diffusion.mp4)** · 4 min 25 sec · 8.2 MB
 

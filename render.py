@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from player import write_player
+from player import bundle, write_player
 
 FPS = 24
 
@@ -97,7 +97,12 @@ def main():
     if not args.sheet:
         movie(scenes, out / (name + ".mp4"), audio)
         write_player(scenes, out / (name + ".mp4"), FPS)
-    print("Created", out / name, "(.jpg)" if args.sheet else "(.jpg, .mp4 and .html)")
+        bundle(out / (name + ".mp4"))
+    print(
+        "Created",
+        out / name,
+        "(.jpg)" if args.sheet else "(.jpg, .mp4, .html and .zip)",
+    )
 
 
 if __name__ == "__main__":

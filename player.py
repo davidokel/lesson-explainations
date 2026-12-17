@@ -4,6 +4,7 @@ import html
 import json
 import math
 from pathlib import Path
+from zipfile import ZipFile
 
 
 def timeline(scenes, fps):
@@ -33,3 +34,10 @@ def write_player(scenes, video, fps):
             "LESSON_STEPS", steps
         )
     )
+
+
+def bundle(video):
+    """Keep the player and its media adjacent in a portable download."""
+    with ZipFile(video.with_suffix(".zip"), "w") as archive:
+        for path in (video.with_suffix(".html"), video):
+            archive.write(path, path.name)

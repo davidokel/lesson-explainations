@@ -1,9 +1,14 @@
 ---
 name: plan-lesson
-description: Plan an accurate, memorable animated explanation for a learner in the Republic of Ireland, from Junior Infants to Leaving Certificate. Use before drawing a new lesson or revising the teaching in one.
+description: Plan an accurate, memorable animated explanation for a learner in the Republic of Ireland, from Junior Infants to Leaving Certificate. Trigger on simple parent requests such as “I want my child to understand…” and use before drawing a new lesson or revising the teaching in one.
 ---
 
 # Choose one observable outcome
+
+A topic and class are sufficient to make the video. Use any described
+interests or struggles to design examples. Do not ask for confirmation of a
+plan or preferences about tools, duration or style. Pass the result straight
+to animate-lesson unless the user explicitly wants planning alone.
 
 Read the user's topic and class. Infer the subject if clear. Ask for course, level,
 exam year or language only if a meaningful choice depends on it. Check the

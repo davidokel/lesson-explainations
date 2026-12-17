@@ -2,10 +2,11 @@ import math
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 from lessons import diffusion, fractions
 from motion import Scene
-from player import timeline, write_player
+from player import bundle, timeline, write_player
 
 
 class PlayerTests(unittest.TestCase):
@@ -37,3 +38,15 @@ class PlayerTests(unittest.TestCase):
             for j in range(20):
                 x, y = diffusion.random_path(t, j)
                 self.assertTrue(160 <= x <= 1120 and 240 <= y <= 477)
+
+    def test_bundle_includes_only_the_player_and_its_movie(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            video = folder / "demo.mp4"
+            video.write_bytes(b"video")
+            (folder / "notes.txt").write_text("private")
+            write_player([Scene("Greetings", 4, None)], video, 24)
+            bundle(video)
+            with ZipFile(video.with_suffix(".zip")) as archive:
+                self.assertEqual(set(archive.namelist()), {"demo.html", "demo.mp4"})
+                self.assertEqual(archive.read("demo.mp4"), video.read_bytes())

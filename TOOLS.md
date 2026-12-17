@@ -1,0 +1,112 @@
+# Choose the medium for the idea
+
+For each important step, decide what a learner must see change. Compare at
+least two plausible treatments on clarity, accuracy, accessibility, time and
+available tools. Choose the strongest one. Keep the decision internal. The
+family should never have to choose an engine. This list is open-ended.
+
+| What needs to become visible? | Good candidates | Check before moving on |
+|---|---|---|
+| Equivalent parts, causes, simple objects | Custom Pillow drawings, SVG, illustrated layers | Does the object retain its identity and quantity? |
+| Slope, proof, graph or equation | Manim, SVG or a numerical plot | Do the symbols stay linked to the geometry? |
+| Perspective, cross-section or rotation | Blender or Three.js | Does a second view reveal a genuinely hidden relationship? |
+| Maps, evidence, timelines, moving words | GSAP with SVG, Remotion or Canvas | Are labels legible at the moment the viewer needs them? |
+| Random motion, waves, forces or a changing system | Python simulation, a physics engine or WebGL | Test an invariant and state what is simplified. |
+| Places, familiar objects or illustrated characters | Original artwork, permitted image generation or authorised assets | Are style, lighting, orientation and scale consistent? |
+| Mixing shots, sound and final delivery | FFmpeg plus the shared renderer, or native export | Does the spoken explanation match the action? |
+
+## Make the choice real
+
+Check installed tools, available hardware, working permissions and licences.
+Use free local options when comparable. Install only needed dependencies in
+an isolated project when allowed. Do not buy services, publish work or send
+private inputs to third parties. If the preferred tool is unavailable, use a
+different technique that preserves the explanation. Avoid forcing every idea
+into the same stock diagrams or collecting tools for novelty.
+
+Test the hardest shot first. Inspect it at phone size before building the
+remaining scenes. Reuse one palette, one focal cue and consistent labels
+across tools. Preserve the same reference object through a transition.
+Use generated images as artwork. Animate separate parts or geometry when
+a change of shape, perspective or physical action matters.
+
+## Bring other tools into the player
+
+Use the following export conventions or another reliable equivalent.
+
+- **Blender** — render a short shot with a camera, lights and geometry to a
+  transparent RGBA PNG sequence. Set the frame rate explicitly. A background
+  render works without an interactive desktop.
+- **Manim** — export a short movie with the mathematical animation, or render
+  PNG frames when transparency matters. Check formula dependencies.
+- **Remotion** — use a frame-indexed composition. Export video or still frames
+  from the project renderer. Check package and licensing requirements.
+- **Three.js, SVG, Canvas or GSAP** — set a controlled time for each frame.
+  Wait for fonts and assets, seek the timeline, render, and capture zero-padded
+  PNGs via a headless browser. Avoid relying on real-time screen recording.
+- **Python or another simulator** — seed stochastic examples. Sample the
+  simulation at a known rate. Draw via a scene callback or export PNGs.
+- **Still artwork** — use PNG or JPEG layers. Export SVGs to PNG first.
+  Animate meaningful changes over the layers. A slideshow alone is insufficient.
+
+The included bridge handles local files without adding Python dependencies.
+From the root, a new lesson module can use this structure after creating its
+assets. Replace the filenames and timing with the actual export.
+
+```python
+from media import Visual
+from motion import Scene
+
+rotation = Visual.sequence("out/turn", fps=30)
+cutaway = Visual.clip("out/section.mp4")
+photo = Visual.still("out/object.png", box=(100, 180, 590, 570))
+
+
+def compare(stage, t):
+    photo(stage, t)
+    stage.text(875, 350, "Which face is hidden?", 34)
+
+
+SCENES = [
+    Scene(
+        "Predict",
+        18,
+        compare,
+        narration="Which face is hidden?",
+        pause=12,
+        hint="Look for the edges pointing away from you.",
+    ),
+    Scene(
+        "Turn the object", 8, rotation, narration="Watch the far side come into view."
+    ),
+    Scene(
+        "Look inside",
+        8,
+        cutaway,
+        narration="Follow the highlighted edge into the cross-section.",
+    ),
+]
+```
+
+Use one directory per sequence, with zero-padded filenames and the correct
+source FPS. Visuals fit inside the box without stretching. The default box
+reserves the title and prompt areas. For a full canvas use (0, 0, 1280, 720)
+and draw the title yourself if covered. Call a visual inside a painter to
+add overlays or delay its start. Clips are silent inputs. Use the lesson
+voice track for narration. Short inputs hold their last frame. Long inputs
+are trimmed at the scene boundary. Check the final frame and voice timing.
+FFmpeg expands clips into temporary PNGs, so prefer short shots and check
+disk space. Import only trusted local media. External tools and services are
+optional and are not bundled.
+
+## Native export
+
+When another renderer can produce the complete lesson more cleanly, use it.
+Export H.264, yuv420p and AAC with fast start. Build an ordered list of
+Scene objects with the actual final durations, titles, pauses and hints.
+Use paint=None for timing-only entries. Call
+`player.write_player(scenes, path_to_mp4, fps)` with a pathlib.Path and
+the actual fixed frame rate. Match frame boundaries and verify the stops.
+Bundling the HTML and identically named MP4 together keeps offline playback
+working. Run the same accuracy, legibility, pacing and playback checks.
+Call `player.bundle(path_to_mp4)` after the HTML is written to create the ZIP.

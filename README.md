@@ -2,30 +2,28 @@
 
 [Watch the sample lessons](docs/README.md) · [How to ask Codex](#for-families)
 
-Make a short Irish school animation by asking Codex in plain English.
-Two local skills guide the teaching and production, from Junior Infants
-through Leaving Certificate. A small Python renderer produces phone-friendly MP4s.
+Tell Codex what you want your child to understand and their class or year.
+It will choose how to teach the idea and make a narrated lesson, with a
+downloadable MP4 and a self-paced player. No commands or skill names needed.
 
 ![Two cake cuts, the gold share splitting into quarters, and a fresh pizza challenge](assets/cake.png)
 
 ## For families
 
-1. Open this repository in Codex. Use a personal copy for private work.
-2. Start a new task. Give the class or year, subject, and one thing the learner
-   finds tricky. Add the exam year and level if relevant.
-3. Ask for a narrated MP4 and a self-paced player. Download both from your
-   task. Open the player in a browser with the MP4 beside it, or watch just
-   the MP4 on a phone. The player waits at questions until you choose
-   **Show explanation**. Try **Give me a hint** or **Replay this step** first.
-   The MP4 alone has timed thinking breaks. Pause it for longer answers.
+1. Open this repo in Codex. Use a personal copy for private work.
+2. Describe the learner and concept in everyday language. One sentence is enough.
+3. Watch the MP4 on a phone, or unzip the player bundle and open its HTML in
+   a desktop browser. Keep the MP4 beside it. The player waits at questions
+   until you choose **Show explanation**. Try **Give me a hint** or
+   **Replay this step** first. The MP4 alone has timed thinking breaks.
 
-Try copying one of these requests.
+Try one of these requests.
 
-> Make a fourth class maths lesson about equivalent fractions. She can count pieces but thinks two pieces are always more than one. Start with sharing a cake. Give me the narrated MP4 and the player.
+> I want my daughter to understand why two quarters equal one half. She's in fourth class and thinks two pieces are always more than one.
 
-> Make a silent animation for second year Junior Cycle Science. Show why dye spreads even when nobody stirs. Let me follow one particle. Return the MP4.
+> My son is in second year. He loves football. I want him to understand how diffusion works.
 
-> Make a Leaving Cert Higher Level maths animation for the 2027 exam. Explain why the slope of a curve changes. Show a secant approaching a tangent and give me a new example to try.
+> My daughter is sitting Leaving Cert Higher Level maths in 2027. She understands straight lines but struggles with the slope of a curve.
 
 You don't need to run commands. Codex writes a new scene module for each
 request. It can adapt the drawings and pacing. Check important facts against
@@ -42,6 +40,13 @@ them by name in Codex.
 - [\$animate-lesson](.agents/skills/animate-lesson/SKILL.md) draws original scenes,
   checks readability and exports the result.
 
+Codex chooses tools for the topic. It can combine illustrated 2D scenes,
+3D renders, simulations, maps, animated text and graphs. The [tool guide](TOOLS.md)
+covers Blender, Manim, Remotion, SVG, GSAP, Three.js, Python and other renderers.
+The included media bridge accepts stills, PNG sequences and video clips.
+Availability depends on the environment. If speech is unavailable Codex should
+supply a silent lesson and explain the limitation.
+
 Read [the teaching guide](TEACHING.md) for the design plan. The examples
 include ten learner-controlled questions between them. Hints are optional.
 The player never records answers or scores a child. In Codex, give an example
@@ -53,9 +58,7 @@ notation, folded paper and the number line. Try a pizza without hints.
 
 **Diffusion · Second year** moves from a drop of dye to a collision close-up,
 a particle trail, a worked count and a fresh problem in still air.
-The diffusion example counts a
-possible exchange between equal volumes. It is a schematic illustration,
-not a molecular simulation. The fractions example holds the whole fixed.
+The animation uses a simplified counting model to explain net movement.
 
 ## Run locally
 
@@ -70,7 +73,7 @@ python render.py diffusion
 python -m unittest discover -s tests
 ```
 
-Outputs go in `out/`. The JPG shows the beginning, middle and end of each
+Outputs go in `out/`. Each full render also creates a ZIP containing the player and MP4. The JPG shows the beginning, middle and end of each
 scene. The matching HTML player uses a relative link, so keep it beside the MP4.
 The silent MP4 is 1280 × 720 at 24 fps. No API keys are required.
 Read code before running third-party lessons. They are executable Python.
