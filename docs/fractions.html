@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Motion</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151938;color:#fff8e9;font:17px/1.5 system-ui;margin:0 auto;padding:3vh 4vw;max-width:1024px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#aff1d5;font-weight:700}
+h1{font-size:clamp(20px,4vw,32px);margin:12px 0}
+video{background:#222b52;width:100%;display:block;aspect-ratio:16/9;border-radius:14px;max-height:63vh}
+button,select{color:#fff8e9;background:#343b61;font:bold 16px system-ui;padding:13px;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+#answer{background:#ffd55e;color:#151938}
+button:focus-visible{outline:3px solid #aff1d5}
+nav{margin:16px 0;justify-content:flex-start}
+aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#clue{margin-top:10px;color:#aff1d5}
+footer{margin:20px 0;font-size:15px}
+input{width:19px;height:19px;vertical-align:middle}
+</style>
+<header><small>LESSON MOTION</small><small id="progress"></small></header>
+<h1 id="heading"></h1>
+<video id="movie" playsinline controls preload="metadata" src="fractions.mp4"></video>
+<aside id="waiting" hidden aria-live="polite">
+  Take your time. Try explaining your answer out loud.
+  <div id="clue" hidden></div>
+</aside>
+<nav>
+<button id="answer" hidden>Show explanation</button>
+<button id="hint" hidden>Give me a hint</button>
+<button id="again">Replay this step</button>
+<button id="previous">Previous step</button>
+</nav>
+<footer>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
+<select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
+<a download href="fractions.mp4">Download MP4</a>
+</footer>
+<script>
+const steps=[{"start": 0.0, "end": 20.291666666666668, "stop": 10.291666666666668, "title": "Cake for two", "hint": "Would you be equally happy with either piece?"}, {"start": 20.291666666666668, "end": 34.291666666666664, "stop": null, "title": "Two pieces or two halves?", "hint": ""}, {"start": 34.291666666666664, "end": 57.875, "stop": 45.875, "title": "You keep all the gold", "hint": "Did anyone add or take away any cake?"}, {"start": 57.875, "end": 71.875, "stop": null, "title": "Watch what changes", "hint": ""}, {"start": 71.875, "end": 86.875, "stop": null, "title": "How do we write your share?", "hint": ""}, {"start": 86.875, "end": 100.875, "stop": null, "title": "Same size cakes, same share", "hint": ""}, {"start": 100.875, "end": 113.875, "stop": null, "title": "Can we show it on paper?", "hint": ""}, {"start": 113.875, "end": 126.875, "stop": null, "title": "Where is one half?", "hint": ""}, {"start": 126.875, "end": 147.125, "stop": 136.125, "title": "Try one step", "hint": "Draw three equal parts. Make one extra cut in each."}, {"start": 147.125, "end": 160.125, "stop": null, "title": "Count the whole first", "hint": ""}, {"start": 160.125, "end": 177.125, "stop": 167.125, "title": "Now count your share", "hint": "Count the gold pieces only. Keep the whole count underneath."}, {"start": 177.125, "end": 189.125, "stop": null, "title": "Two groups of two", "hint": ""}, {"start": 189.125, "end": 217.625, "stop": 201.625, "title": "Your turn with a pizza", "hint": "Mark each old tomato slice with two small dots."}, {"start": 217.625, "end": 233.625, "stop": null, "title": "Four quarters become eight eighths", "hint": ""}];
+const el=id=>document.getElementById(id);
+const movie=el("movie");
+let index=0, held=false;
+function hold(value){
+  held=value;
+  el("waiting").hidden=el("answer").hidden=!value;
+  el("hint").hidden=!value||!steps[index].hint;
+  el("clue").hidden=true;
+}
+function update(){
+  if(movie.seeking)return;
+  const current=movie.currentTime;
+  let next=steps.findIndex(step=>current<step.end);
+  if(next<0)next=steps.length-1;
+  if(index!==next){index=next;hold(false)}
+  const step=steps[index];
+  el("progress").textContent="Step "+(index+1)+" of "+steps.length;
+  el("heading").textContent=step.title;
+  el("previous").disabled=index===0;
+  if(step.stop!==null && current>=step.stop && el("auto").checked){
+    if(!held){movie.pause();hold(true)}
+  }else if(held)hold(false);
+}
+function go(t){
+  hold(false);
+  movie.currentTime=t;
+  movie.play().catch(()=>{});
+}
+el("hint").onclick=()=>{el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("again").onclick=()=>go(steps[index].start+.01);
+el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
+el("answer").onclick=()=>go(steps[index].end+.01);
+el("auto").onchange=update;
+el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
+movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
+movie.addEventListener("timeupdate",update);
+movie.addEventListener("seeked",update);
+update();
+</script>
+</html>

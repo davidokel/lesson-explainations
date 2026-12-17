@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Motion</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151938;color:#fff8e9;font:17px/1.5 system-ui;margin:0 auto;padding:3vh 4vw;max-width:1024px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#aff1d5;font-weight:700}
+h1{font-size:clamp(20px,4vw,32px);margin:12px 0}
+video{background:#222b52;width:100%;display:block;aspect-ratio:16/9;border-radius:14px;max-height:63vh}
+button,select{color:#fff8e9;background:#343b61;font:bold 16px system-ui;padding:13px;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+#answer{background:#ffd55e;color:#151938}
+button:focus-visible{outline:3px solid #aff1d5}
+nav{margin:16px 0;justify-content:flex-start}
+aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#clue{margin-top:10px;color:#aff1d5}
+footer{margin:20px 0;font-size:15px}
+input{width:19px;height:19px;vertical-align:middle}
+</style>
+<header><small>LESSON MOTION</small><small id="progress"></small></header>
+<h1 id="heading"></h1>
+<video id="movie" playsinline controls preload="metadata" src="diffusion.mp4"></video>
+<aside id="waiting" hidden aria-live="polite">
+  Take your time. Try explaining your answer out loud.
+  <div id="clue" hidden></div>
+</aside>
+<nav>
+<button id="answer" hidden>Show explanation</button>
+<button id="hint" hidden>Give me a hint</button>
+<button id="again">Replay this step</button>
+<button id="previous">Previous step</button>
+</nav>
+<footer>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
+<select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
+<a download href="diffusion.mp4">Download MP4</a>
+</footer>
+<script>
+const steps=[{"start": 0.0, "end": 20.833333333333332, "stop": 9.833333333333332, "title": "A drop of dye in still water", "hint": "Think about what is moving even when there is no current."}, {"start": 20.833333333333332, "end": 34.666666666666664, "stop": null, "title": "A closer look", "hint": ""}, {"start": 34.666666666666664, "end": 47.666666666666664, "stop": null, "title": "Follow just one dye particle", "hint": ""}, {"start": 47.666666666666664, "end": 61.75, "stop": null, "title": "Where is the dye crowded?", "hint": ""}, {"start": 61.75, "end": 78.75, "stop": 68.75, "title": "Compare equal volumes", "hint": "The two halves are the same size. Compare their dye counts."}, {"start": 78.75, "end": 90.75, "stop": null, "title": "Eight compared with two", "hint": ""}, {"start": 90.75, "end": 105.75, "stop": null, "title": "One possible exchange", "hint": ""}, {"start": 105.75, "end": 119.75, "stop": null, "title": "What counts as overall?", "hint": ""}, {"start": 119.75, "end": 140.75, "stop": 128.75, "title": "Another moment in a tank", "hint": "Match one trip in each direction. Repeat until only one direction remains."}, {"start": 140.75, "end": 154.75, "stop": null, "title": "Match opposite journeys", "hint": ""}, {"start": 154.75, "end": 170.75, "stop": null, "title": "Putting it together", "hint": ""}, {"start": 170.75, "end": 184.75, "stop": null, "title": "Back to the tank", "hint": ""}, {"start": 184.75, "end": 206.125, "stop": 194.125, "title": "Now the colour looks even", "hint": "Can a pair trade places without changing either total?"}, {"start": 206.125, "end": 219.125, "stop": null, "title": "Movement continues", "hint": ""}, {"start": 219.125, "end": 248.5, "stop": 233.5, "title": "Try a gas instead", "hint": "Separate what one particle can do from what happens to the group."}, {"start": 248.5, "end": 264.5, "stop": null, "title": "Overall and individual motion", "hint": ""}];
+const el=id=>document.getElementById(id);
+const movie=el("movie");
+let index=0, held=false;
+function hold(value){
+  held=value;
+  el("waiting").hidden=el("answer").hidden=!value;
+  el("hint").hidden=!value||!steps[index].hint;
+  el("clue").hidden=true;
+}
+function update(){
+  if(movie.seeking)return;
+  const current=movie.currentTime;
+  let next=steps.findIndex(step=>current<step.end);
+  if(next<0)next=steps.length-1;
+  if(index!==next){index=next;hold(false)}
+  const step=steps[index];
+  el("progress").textContent="Step "+(index+1)+" of "+steps.length;
+  el("heading").textContent=step.title;
+  el("previous").disabled=index===0;
+  if(step.stop!==null && current>=step.stop && el("auto").checked){
+    if(!held){movie.pause();hold(true)}
+  }else if(held)hold(false);
+}
+function go(t){
+  hold(false);
+  movie.currentTime=t;
+  movie.play().catch(()=>{});
+}
+el("hint").onclick=()=>{el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("again").onclick=()=>go(steps[index].start+.01);
+el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
+el("answer").onclick=()=>go(steps[index].end+.01);
+el("auto").onchange=update;
+el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
+movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
+movie.addEventListener("timeupdate",update);
+movie.addEventListener("seeked",update);
+update();
+</script>
+</html>

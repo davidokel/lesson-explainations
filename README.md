@@ -1,5 +1,7 @@
 # Lesson Motion
 
+[Watch the sample lessons](docs/README.md) · [How to ask Codex](#for-families)
+
 Make a short Irish school animation by asking Codex in plain English.
 Two local skills guide the teaching and production, from Junior Infants
 through Leaving Certificate. A small Python renderer produces phone-friendly MP4s.
