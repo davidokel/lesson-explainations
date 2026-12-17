@@ -1,8 +1,9 @@
-from unittest import TestCase
-from math import dist
 from itertools import combinations
-from motion import Stage, MINT, GOLD, tween
+from math import dist
+from unittest import TestCase
+
 from lessons import diffusion, fractions
+from motion import GOLD, MINT, Stage, tween
 
 
 class Lessons(TestCase):
