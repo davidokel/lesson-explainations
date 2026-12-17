@@ -1,0 +1,8 @@
+out/
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+*.onnx
+*.bin
+.env*
