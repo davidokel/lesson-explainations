@@ -1,4 +1,6 @@
 # Make an animated Irish lesson
+Read [the teaching and motion guide](TEACHING.md) before planning. Choose a concrete, illustrated starting point that matches the learner. Keep scene changes unhurried and provide both a self-paced player and a standalone MP4.
+
 
 For an ordinary family request, use both repo skills in order. Read
 [plan-lesson](.agents/skills/plan-lesson/SKILL.md) then

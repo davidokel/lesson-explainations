@@ -1,0 +1,156 @@
+"""Draw individual wedges of a layered sponge on a shared oval plate."""
+
+from math import cos, pi, sin
+
+from motion import GOLD, INK, ROSE, WHITE, tween
+
+
+def oval(s, x, y, w, h, fill, edge=None, stroke=3):
+    s.d.ellipse((x - w, y - h, x + w, y + h), fill, edge, stroke)
+
+
+def berry(s, x, y, r):
+    oval(s, x, y, r * 1.07, r * 0.97, "#B7314E", INK, 2)
+    oval(s, x, y - r * 0.16, r * 0.94, r * 0.77, "#F94B62")
+    for dx, dy in [
+        (-0.5, -0.24),
+        (0.12, -0.4),
+        (0.55, 0.07),
+        (-0.25, 0.33),
+        (0.2, 0.49),
+    ]:
+        oval(s, x + dx * r, y + dy * r, r * 0.09, r * 0.105, "#FFF0AD")
+    for k in [-1, 0, 1]:
+        oval(
+            s,
+            x + k * r * 0.4,
+            y - r * 0.87,
+            r * 0.32,
+            r * (0.21 if k else 0.39),
+            "#25725B",
+        )
+    oval(s, x - r * 0.49, y - r * 0.43, 0.11 * r, 0.09 * r, WHITE)
+
+
+def wedge(s, x, y, r, a, b, icing):
+    # Top circumference and both cut faces share the same projected vertices.
+    angles = [a + (b - a) * j / 90 for j in range(91)]
+    arc = [(x + r * cos(h), y + 0.67 * r * sin(h)) for h in angles]
+    pts = [(x, y), *arc] if b - a < 2 * pi - 0.01 else arc
+    for depth, colour in [
+        (0.34, INK),
+        (0.315, "#BC673A"),
+        (0.28, "#F5AE5E"),
+        (0.216, "#FFF1DA"),
+        (0.172, "#BB3847"),
+        (0.138, "#FFCA79"),
+        (0.06, "#FFF1DA"),
+    ]:
+        s.d.polygon([(xx, yy + depth * r) for xx, yy in pts], colour)
+    s.d.polygon(pts, icing, INK, 4)
+    for j in range(16):
+        angle = (j + 0.5) * pi / 8
+        if not 0 < (angle - a) % (2 * pi) < b - a:
+            continue
+        xx = x + 0.84 * r * cos(angle)
+        yy = y + 0.56 * r * sin(angle)
+        oval(s, xx, yy, r * 0.092, r * 0.062, "#E2837D")
+        oval(s, xx, yy - 0.023 * r, r * 0.082, r * 0.056, "#FFF7E6")
+        oval(s, xx - r * 0.02, yy - r * 0.032, r * 0.036, r * 0.025, WHITE)
+    for j in range(8):
+        angle = (j + 0.5) * pi / 4
+        if not 0 < (angle - a) % (2 * pi) < b - a:
+            continue
+        xx = x + 0.57 * r * cos(angle)
+        yy = y + 0.37 * r * sin(angle)
+        oval(s, xx, yy + 9, r * 0.11, r * 0.064, "#DF8A81")
+        berry(s, xx, yy, r * 0.095)
+        oval(s, x + 0.31 * r * cos(angle), y + 0.207 * r * sin(angle), 4, 3, "#FFF6DE")
+
+
+def cake(s, x, y, r, parts=2, gap=0, colour=False, unequal=False, serve=0):
+    for offset, scale, c in [
+        (10, 1.29, INK),
+        (3, 1.29, WHITE),
+        (2, 1.21, "#BDD7EB"),
+        (0, 1.16, "#EDF6FF"),
+    ]:
+        oval(s, x, y + 0.25 * r + offset, r * scale, r * 0.797 * scale, c)
+    sectors = (
+        [(0, pi / 2), (pi / 2, 2 * pi)]
+        if unequal
+        else [
+            (pi / 2 + j * 2 * pi / parts, pi / 2 + (j + 1) * 2 * pi / parts)
+            for j in range(parts)
+        ]
+    )
+    for a, b in sorted(sectors, key=lambda pair: sin(sum(pair) / 2)):
+        mid = (a + b) / 2
+        left = cos(mid) < 0
+        xx = x + gap * cos(mid) + (-serve if left else serve)
+        yy = y + gap * 0.72 * sin(mid)
+        wedge(s, xx, yy, r, a, b, GOLD if colour and left else "#FFABC0")
+
+
+def fair(s, t):
+    gap = tween(t, 1, 3, 0, 17)
+    for x, letter in [(346, "A"), (934, "B")]:
+        cake(s, x, 302, 187, 2, gap, unequal=letter == "B")
+        s.badge(x, 522, letter)
+    s.text(640, 599, "Which cut shares the cake fairly?", 42)
+
+
+def half(s, t):
+    cake(s, 640, 303, 205, 2, tween(t, 1, 3, 0, 27), True)
+    s.badge(238, 269, "Your half", GOLD)
+    s.badge(1041, 269, "Other half", ROSE)
+    s.text(640, 588, "A gives two equal shares. B does not.", 39)
+
+
+def predict(s, t):
+    cake(s, 640, 307, 207, 2, 14, True)
+    if t > 2:
+        for x in range(405, 872, 25):
+            s.d.line((x, 307, x + 13, 307), INK, 5)
+    s.text(640, 589, "Will you get more, less or the same?", 41)
+
+
+def cut(s, t):
+    k = tween(t, 2, 4, 0, 1)
+    gap = tween(t, 4, 6, 0, 32) - tween(t, 8, 10, 0, 32)
+    cake(s, 640, 307, 207, 2 if k < 1 else 4, gap, True, serve=14)
+    if 0 < k < 1:
+        x = 414 + 452 * k
+        s.d.line((420, 307, x, 307), INK, 5)
+        s.dot(x, 307, 9, WHITE)
+    if t >= 6:
+        s.badge(208, 318, "Still yours", GOLD)
+    s.text(
+        640,
+        592,
+        "Same cake. Two smaller pieces for you." if k == 1 else "Watch the gold half.",
+        40,
+    )
+
+
+def notation(s, t):
+    cake(s, 364, 320, 224, 4, 20, True)
+    s.d.line((739, 339, 866, 339), INK, 7)
+    if t >= 3:
+        s.text(801, 417, "4", 86)
+        s.text(1030, 415, "equal pieces", 34)
+    if t >= 6:
+        s.text(801, 256, "2", 86)
+        s.text(1030, 255, "gold pieces", 34)
+    s.text(
+        640, 610, "Two quarters" if t >= 6 else "Count all the equal pieces first.", 42
+    )
+
+
+def match(s, t):
+    for x, n in [(329, 2), (951, 4)]:
+        cake(s, x, 304, 183, n, tween(t, 1, 3, 0, 16), True)
+        s.badge(x, 537, "1/2" if n == 2 else "2/4")
+    if t >= 3:
+        s.text(640, 342, "=", 78)
+    s.text(640, 626, "Equivalent fractions show the same amount.", 38)

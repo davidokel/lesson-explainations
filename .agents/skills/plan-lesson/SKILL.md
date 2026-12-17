@@ -54,3 +54,17 @@ correct fadas. Respect the requested language.
 These are design heuristics. See [Brame on video design](https://doi.org/10.1187/cbe.16-03-0125)
 and [IES on worked examples, retrieval and spacing](https://ies.ed.gov/ncee/wwc/PracticeGuide/1).
 Pass the sequence to the animate-lesson skill. Keep plans private unless requested.
+
+## Required design pass
+
+Read TEACHING.md in the repo root. Record the assumed starting skill, the likely
+mistake and an observable sign of independent understanding. Select a relatable
+real-world scene with an action that demonstrates the idea. Model that action
+before simplifying it into a diagram, notation or vocabulary. Use an illustrated
+example as specific as the birthday cake in lessons/cake.py. A label on a generic
+shape is rarely enough. Check that the first question needs no unexplained terms.
+Plan a prediction, explanation of the tempting wrong answer, guided practice and
+a fresh application. Give each question a useful optional hint that preserves
+the reasoning step for the learner. If a concept still requires a leap, add a
+bridge before moving on. Use the requested course and starting knowledge to
+choose depth, even when this means several short chapters.

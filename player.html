@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Motion</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151938;color:#fff8e9;font:17px/1.5 system-ui;margin:0 auto;padding:3vh 4vw;max-width:1024px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#aff1d5;font-weight:700}
+h1{font-size:clamp(20px,4vw,32px);margin:12px 0}
+video{background:#222b52;width:100%;display:block;aspect-ratio:16/9;border-radius:14px;max-height:63vh}
+button,select{color:#fff8e9;background:#343b61;font:bold 16px system-ui;padding:13px;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+#answer{background:#ffd55e;color:#151938}
+button:focus-visible{outline:3px solid #aff1d5}
+nav{margin:16px 0;justify-content:flex-start}
+aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#clue{margin-top:10px;color:#aff1d5}
+footer{margin:20px 0;font-size:15px}
+input{width:19px;height:19px;vertical-align:middle}
+</style>
+<header><small>LESSON MOTION</small><small id="progress"></small></header>
+<h1 id="heading"></h1>
+<video id="movie" playsinline controls preload="metadata" src="LESSON_FILE"></video>
+<aside id="waiting" hidden aria-live="polite">
+  Take your time. Try explaining your answer out loud.
+  <div id="clue" hidden></div>
+</aside>
+<nav>
+<button id="answer" hidden>Show explanation</button>
+<button id="hint" hidden>Give me a hint</button>
+<button id="again">Replay this step</button>
+<button id="previous">Previous step</button>
+</nav>
+<footer>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
+<select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
+<a download href="LESSON_FILE">Download MP4</a>
+</footer>
+<script>
+const steps=LESSON_STEPS;
+const el=id=>document.getElementById(id);
+const movie=el("movie");
+let index=0, held=false;
+function hold(value){
+  held=value;
+  el("waiting").hidden=el("answer").hidden=!value;
+  el("hint").hidden=!value||!steps[index].hint;
+  el("clue").hidden=true;
+}
+function update(){
+  if(movie.seeking)return;
+  const current=movie.currentTime;
+  let next=steps.findIndex(step=>current<step.end);
+  if(next<0)next=steps.length-1;
+  if(index!==next){index=next;hold(false)}
+  const step=steps[index];
+  el("progress").textContent="Step "+(index+1)+" of "+steps.length;
+  el("heading").textContent=step.title;
+  el("previous").disabled=index===0;
+  if(step.stop!==null && current>=step.stop && el("auto").checked){
+    if(!held){movie.pause();hold(true)}
+  }else if(held)hold(false);
+}
+function go(t){
+  hold(false);
+  movie.currentTime=t;
+  movie.play().catch(()=>{});
+}
+el("hint").onclick=()=>{el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("again").onclick=()=>go(steps[index].start+.01);
+el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
+el("answer").onclick=()=>go(steps[index].end+.01);
+el("auto").onchange=update;
+el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
+movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
+movie.addEventListener("timeupdate",update);
+movie.addEventListener("seeked",update);
+update();
+</script>
+</html>

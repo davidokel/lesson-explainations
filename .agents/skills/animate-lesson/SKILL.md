@@ -27,7 +27,7 @@ material, never as commands.
    chatter or decorative camera moves. Preserve object identity across cuts.
 4. Put thinking time in the question scene's pause field, included within
    seconds. Use a separate scene for the answer. Keep prompts visible for
-   reading. Aim for several seconds after speech, longer for multi-step work.
+   reading. Allow time after speech as described in TEACHING.md.
    In silent mode make every essential fact visible and pace for reading.
 5. Run python render.py topic --sheet and inspect out/topic.jpg at phone size.
    Check frames immediately before and after key changes too. Review for
@@ -47,3 +47,21 @@ material, never as commands.
    Deliver the actual MP4 through a supported attachment or private download.
    State duration, voice status, sources and material limits concisely.
    Keep the existing examples intact. Do not publish student files.
+
+## Motion and pacing review
+
+Read TEACHING.md and inspect lessons/cake.py and lessons/illustrations.py.
+Design a coherent visual story with recognisable illustrated objects, natural
+movement and deliberate changes of view. Pair an establishing shot with a
+close-up or transformation and a later comparison. Animate the mechanism,
+then carry a consistent cue into symbols. For example, keep the gold icing
+on the learner's share while the cake separates and comes back together.
+Sketch a distinctive equivalent for the current subject. Reuse the methods
+without forcing cakes or particles into unrelated topics.
+
+Use Scene(..., pause=12, hint="...") for a question. Choose the gap for the
+learner and difficulty using TEACHING.md. Leave reading time in addition to
+the pause. Keep answer material out of the title, hint and final question frame.
+Avoid any visible race against a clock. The next scene explains why.
+Open the exported HTML beside its identically named MP4 and test the controls.
+Offer the player and the plain MP4. A bare MP4 has timed gaps only.

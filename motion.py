@@ -58,10 +58,9 @@ class Stage:
         self.d.ellipse((x - r, y - r, x + r, y + r), colour, INK, 4)
 
     def pause(self, t, seconds):
-        """A shrinking time cue, separate from the question."""
+        """Leave an unhurried, static cue during thinking time."""
         if 0 <= t < seconds:
-            self.d.line((440, 676, 840, 676), WHITE, 12)
-            self.d.line((440, 676, 840 - 400 * t / seconds, 676), INK, 12)
+            self.text(640, 665, "Take your time   •   Pause to think", 30)
 
 
 @dataclass(frozen=True)
@@ -72,6 +71,7 @@ class Scene:
     background: str = CREAM
     narration: str = ""
     pause: float = 0
+    hint: str = ""
 
     def frame(self, t):
         stage = Stage(self.background)

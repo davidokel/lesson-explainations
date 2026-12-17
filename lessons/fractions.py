@@ -1,5 +1,7 @@
 """Primary maths. Keep the whole and the shaded extent invariant."""
 
+from lessons.cake import cut, fair, half, match, notation, predict
+from lessons.illustrations import fold, number_line, pizza
 from motion import GOLD, INK, LILAC, MINT, WHITE, Scene, tween
 
 
@@ -29,74 +31,146 @@ def bar(s, y, count, shaded, cut=1):
                 s.dot(x, y + 111 * cut, 9, MINT)
 
 
-def compare(s, t):
-    bar(s, 200, 2, 1, 0)
-    bar(s, 398, 2, 1, 1)
-    s.text(127, 254, "1/2")
-    s.text(127, 452, "2/4")
-    s.text(640, 590, "Which strip has more gold?", 43)
-
-
-def split(s, t):
-    k = tween(t, 1, 3, 0, 1)
-    bar(s, 310, 2, 1, k)
-    s.badge(424, 219, "1 half" if k < 1 else "2 quarters", MINT)
-    s.text(
-        640,
-        536,
-        "Cut each half in two." if k < 1 else "The gold ends at the same point.",
-    )
-    if k == 1:
-        s.text(640, 613, "1/2 = 2/4", 52)
-
-
 def thirds(s, t):
-    bar(s, 296, 3, 2, 0)
-    s.badge(496, 212, "2 thirds")
-    s.text(640, 535, "How many sixths would be gold?")
+    bar(s, 300, 3, 2, 0)
+    s.badge(496, 218, "Two thirds")
+    s.text(640, 507, "Split each third in two.", 42)
+    s.text(640, 591, "How many pieces in the whole strip?", 41)
+
+
+def six(s, t):
+    bar(s, 300, 3, 2, tween(t, 1, 4, 0, 1))
+    for j in range(6):
+        if t > 4 + j * 0.85:
+            s.badge(280 + 144 * j, 214, str(j + 1), MINT)
+    s.text(640, 510, "Each third becomes two pieces.", 40)
+    if t > 8:
+        s.text(640, 593, "3 groups of 2 make 6 equal pieces.", 40)
+
+
+def missing(s, t):
+    bar(s, 300, 3, 2, 1)
+    s.text(640, 501, "How many sixths are gold?")
+    s.text(640, 593, "2/3 = ?/6", 49)
 
 
 def answer(s, t):
-    k = tween(t, 0.5, 2, 0, 1)
-    bar(s, 296, 3, 2, k)
-    if k == 1:
-        for j in range(4):
-            if t >= 2.1 + j * 0.35:
-                s.badge(280 + 144 * j, 212, str(j + 1), MINT)
-    s.text(640, 527, "2/3 = 4/6" if t >= 3.5 else "Split every third in two.", 51)
-    if t >= 3.5:
-        s.text(640, 610, "Twice as many pieces, each half as big.", 36)
+    bar(s, 300, 3, 2, 1)
+    for j in range(4):
+        if t > 1 + j * 1.1:
+            s.badge(280 + 144 * j, 214, str(j + 1), MINT)
+    if t > 5:
+        s.text(640, 508, "2/3 = 4/6", 50)
+    s.text(640, 597, "Each gold third became two gold sixths.", 39)
 
 
 SCENES = [
     Scene(
-        "Would you swap?",
-        7,
-        compare,
+        "Cake for two",
+        20,
+        fair,
         LILAC,
-        "Two strips of the same size. Would you swap one half for two quarters? Which has more gold?",
-        3,
+        "Imagine it's your birthday. You're sharing a cake with your best friend. Look at these two ways of cutting it. Which one is fair, A or B? Why?",
+        10,
+        hint="Would you be equally happy with either piece?",
     ),
     Scene(
-        "Watch the edge of the gold",
-        7,
-        split,
+        "Two pieces or two halves?",
+        14,
+        half,
         MINT,
-        "Cut each half in two. The gold still ends at the halfway point. Two quarters is exactly one half.",
+        "A is fair. Both pieces are the same size. B has two pieces too, but one is bigger. Two halves must be equal. Let's call the gold half yours.",
     ),
     Scene(
-        "Try it with thirds",
-        9,
+        "You keep all the gold",
+        22,
+        predict,
+        LILAC,
+        "Suppose I cut across the cake along the dotted line. You keep both gold pieces. Will you get more cake, less cake, or exactly the same amount? Why?",
+        12,
+        hint="Did anyone add or take away any cake?",
+    ),
+    Scene(
+        "Watch what changes",
+        14,
+        cut,
+        MINT,
+        "Watch your gold half. Here comes the second cut. Now you have two pieces. But when we slide them back together, they fit exactly where your half was. No extra cake!",
+    ),
+    Scene(
+        "How do we write your share?",
+        15,
+        notation,
+        MINT,
+        "First count all the equal pieces. Four. That's the bottom number. How many are yours? Two. That's the top number. We say two quarters.",
+    ),
+    Scene(
+        "Same size cakes, same share",
+        14,
+        match,
+        MINT,
+        "Imagine the same cake cut two ways. One half covers just as much as two quarters. We call these equivalent fractions. Equivalent means equal in value.",
+    ),
+    Scene(
+        "Can we show it on paper?",
+        13,
+        fold,
+        LILAC,
+        "Let's change the shape. Fold a paper strip in the middle. The ends match. Just like the cake, one of the two equal parts is a half.",
+    ),
+    Scene(
+        "Where is one half?",
+        13,
+        number_line,
+        LILAC,
+        "Imagine walking half the distance from zero to one. Now travel two quarters instead. You reach exactly the same point. That's what equivalent means.",
+    ),
+    Scene(
+        "Try one step",
+        19,
         thirds,
         LILAC,
-        "Two thirds are gold. Imagine splitting every third in two. How many sixths would be gold?",
-        4,
+        "Now two thirds are gold. Imagine splitting every third in two. First, how many pieces will the whole bar have?",
+        11,
+        hint="Draw three equal parts. Make one extra cut in each.",
     ),
     Scene(
-        "Same amount, smaller pieces",
-        7,
+        "Count the whole first",
+        13,
+        six,
+        MINT,
+        "Each of the three sections splits into two. Count them with me. One, two, three, four, five, six. The pieces are called sixths.",
+    ),
+    Scene(
+        "Now count your share",
+        17,
+        missing,
+        LILAC,
+        "Six pieces altogether. How many of those sixths are gold? Say the whole fraction.",
+        10,
+        hint="Count the gold pieces only. Keep the whole count underneath.",
+    ),
+    Scene(
+        "Two groups of two",
+        12,
         answer,
         MINT,
-        "One third becomes two sixths. So two thirds become four sixths. Twice as many pieces, each half as big.",
+        "One, two, three, four. Two gold thirds give us four gold sixths. We split every piece, so both numbers doubled.",
+    ),
+    Scene(
+        "Your turn with a pizza",
+        28,
+        pizza(False),
+        LILAC,
+        "Three of the four equal slices have tomato. Imagine cutting every slice in half. How many eighths will have tomato? Explain why. Pause if you'd like more time.",
+        16,
+        hint="Mark each old tomato slice with two small dots.",
+    ),
+    Scene(
+        "Four quarters become eight eighths",
+        16,
+        pizza(True),
+        MINT,
+        "Now each slice becomes two smaller ones. Three pairs of slices have tomato. That's six out of eight. Three quarters and six eighths describe the same share of this pizza.",
     ),
 ]

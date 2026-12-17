@@ -17,13 +17,13 @@ def speak(scenes, folder, dest, fps):
             if not scene.narration:
                 raise ValueError("Add narration for " + scene.title)
             samples, rate = model.create(
-                scene.narration, voice="af_heart", speed=1, lang="en-us"
+                scene.narration, voice="af_heart", speed=0.92, lang="en-us"
             )
             if rate != 24000 or not samples.size:
                 raise ValueError("Unexpected audio")
             lead = rate // 4
             duration = max(
-                scene.seconds, (lead + len(samples)) / rate + 0.35 + scene.pause
+                scene.seconds, (lead + len(samples)) / rate + 1.6 + scene.pause
             )
             frames = math.ceil(duration * fps)
             result.append(replace(scene, seconds=frames / fps))
