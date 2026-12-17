@@ -34,17 +34,18 @@ input{width:19px;height:19px;vertical-align:middle}
 <button id="previous">Previous step</button>
 </nav>
 <footer>
-<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
+<label><input id="auto" type="checkbox"> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="fractions.mp4">Download MP4</a>
 </footer>
 <script>
-const steps=[{"start": 0.0, "end": 20.291666666666668, "stop": 10.291666666666668, "title": "Cake for two", "hint": "Would you be equally happy with either piece?"}, {"start": 20.291666666666668, "end": 34.291666666666664, "stop": null, "title": "Two pieces or two halves?", "hint": ""}, {"start": 34.291666666666664, "end": 57.875, "stop": 45.875, "title": "You keep all the gold", "hint": "Did anyone add or take away any cake?"}, {"start": 57.875, "end": 71.875, "stop": null, "title": "Watch what changes", "hint": ""}, {"start": 71.875, "end": 86.875, "stop": null, "title": "How do we write your share?", "hint": ""}, {"start": 86.875, "end": 100.875, "stop": null, "title": "Same size cakes, same share", "hint": ""}, {"start": 100.875, "end": 113.875, "stop": null, "title": "Can we show it on paper?", "hint": ""}, {"start": 113.875, "end": 126.875, "stop": null, "title": "Where is one half?", "hint": ""}, {"start": 126.875, "end": 147.125, "stop": 136.125, "title": "Try one step", "hint": "Draw three equal parts. Make one extra cut in each."}, {"start": 147.125, "end": 160.125, "stop": null, "title": "Count the whole first", "hint": ""}, {"start": 160.125, "end": 177.125, "stop": 167.125, "title": "Now count your share", "hint": "Count the gold pieces only. Keep the whole count underneath."}, {"start": 177.125, "end": 189.125, "stop": null, "title": "Two groups of two", "hint": ""}, {"start": 189.125, "end": 217.625, "stop": 201.625, "title": "Your turn with a pizza", "hint": "Mark each old tomato slice with two small dots."}, {"start": 217.625, "end": 233.625, "stop": null, "title": "Four quarters become eight eighths", "hint": ""}];
+const steps=[{"start": 0.0, "end": 5.916666666666667, "stop": null, "title": "Double the cake?", "hint": ""}, {"start": 5.916666666666667, "end": 17.625, "stop": 14.625, "title": "Cake for two", "hint": "Would you be equally happy with either piece?"}, {"start": 17.625, "end": 28.625, "stop": null, "title": "Two pieces or two halves?", "hint": ""}, {"start": 28.625, "end": 33.416666666666664, "stop": null, "title": "Two pieces must mean more, right?", "hint": ""}, {"start": 33.416666666666664, "end": 47.666666666666664, "stop": 43.666666666666664, "title": "You keep all the gold", "hint": "Did anyone add or take away any cake?"}, {"start": 47.666666666666664, "end": 59.041666666666664, "stop": null, "title": "Watch what changes", "hint": ""}, {"start": 59.041666666666664, "end": 64.16666666666667, "stop": null, "title": "More pieces. Same cake!", "hint": ""}, {"start": 64.16666666666667, "end": 75.16666666666667, "stop": null, "title": "How do we write your share?", "hint": ""}, {"start": 75.16666666666667, "end": 86.41666666666667, "stop": null, "title": "Same size cakes, same share", "hint": ""}, {"start": 86.41666666666667, "end": 95.58333333333333, "stop": null, "title": "Can we show it on paper?", "hint": ""}, {"start": 95.58333333333333, "end": 106.25, "stop": null, "title": "Where is one half?", "hint": ""}, {"start": 106.25, "end": 118.125, "stop": 114.125, "title": "Try one step", "hint": "Draw three equal parts. Make one extra cut in each."}, {"start": 118.125, "end": 129.125, "stop": null, "title": "Count the whole first", "hint": ""}, {"start": 129.125, "end": 137.66666666666666, "stop": 134.66666666666666, "title": "Now count your share", "hint": "Count the gold pieces only. Keep the whole count underneath."}, {"start": 137.66666666666666, "end": 146.66666666666666, "stop": null, "title": "Two groups of two", "hint": ""}, {"start": 146.66666666666666, "end": 162.83333333333334, "stop": 157.83333333333334, "title": "Your turn with a pizza", "hint": "Mark each old tomato slice with two small dots."}, {"start": 162.83333333333334, "end": 174.95833333333334, "stop": null, "title": "Four quarters become eight eighths", "hint": ""}, {"start": 174.95833333333334, "end": 180.875, "stop": null, "title": "Two quarters. One half!", "hint": ""}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
-let index=0, held=false;
+let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
+  if(!value)hintOpen=false;
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -59,16 +60,21 @@ function update(){
   el("progress").textContent="Step "+(index+1)+" of "+steps.length;
   el("heading").textContent=step.title;
   el("previous").disabled=index===0;
-  if(step.stop!==null && current>=step.stop && el("auto").checked){
+  if(step.stop!==null && current>=step.stop && (el("auto").checked||hintOpen)){
     if(!held){movie.pause();hold(true)}
-  }else if(held)hold(false);
+  }else{
+    if(held)hold(false);
+    const thinking=step.stop!==null && current>=step.stop;
+    el("answer").hidden=!thinking;
+    el("hint").hidden=!thinking||!step.hint;
+  }
 }
 function go(t){
   hold(false);
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);

@@ -1,6 +1,10 @@
 """Draw individual wedges of a layered sponge on a shared oval plate."""
 
+from functools import lru_cache
 from math import cos, pi, sin
+from pathlib import Path
+
+from PIL import Image, ImageSequence
 
 from motion import GOLD, INK, ROSE, WHITE, tween
 
@@ -101,10 +105,24 @@ def fair(s, t):
 
 
 def half(s, t):
-    cake(s, 640, 303, 205, 2, tween(t, 1, 3, 0, 27), True)
-    s.badge(238, 269, "Your half", GOLD)
-    s.badge(1041, 269, "Other half", ROSE)
-    s.text(640, 588, "A gives two equal shares. B does not.", 39)
+    zoom = tween(t, 6, 7.1, 0, 1)
+    if zoom < 1:
+        x = 934 + 630 * zoom
+        cake(s, x, 302, 187, 2, tween(t, 2.8, 4.4, 17, 42), unequal=True)
+        if not zoom:
+            s.badge(x, 522, "B  •  unequal" if t > 3 else "B", ROSE)
+    cake(s, 346 + 294 * zoom, 302, 187 + 18 * zoom, 2, 17 + 10 * zoom, t >= 7)
+    if not zoom:
+        s.badge(346, 522, "A  •  equal", GOLD)
+    if zoom == 1:
+        s.badge(238, 269, "Your half", GOLD)
+        s.badge(1041, 269, "Other half", ROSE)
+    s.text(
+        640,
+        599,
+        "Two halves must be equal." if t >= 5 else "Compare the sizes of the pieces.",
+        39,
+    )
 
 
 def predict(s, t):
@@ -115,20 +133,29 @@ def predict(s, t):
     s.text(640, 589, "Will you get more, less or the same?", 41)
 
 
+@lru_cache(1)
+def turn():
+    # Pre-rendered Three.js shot keeps the Python-only workflow portable.
+    with Image.open(
+        Path(__file__).resolve().parents[1] / "assets/cake-turn.webp"
+    ) as im:
+        return [
+            f.convert("RGBA").resize((612, 446), Image.Resampling.LANCZOS)
+            for f in ImageSequence.Iterator(im)
+        ]
+
+
 def cut(s, t):
-    k = tween(t, 2, 4, 0, 1)
-    gap = tween(t, 4, 6, 0, 32) - tween(t, 8, 10, 0, 32)
-    cake(s, 640, 307, 207, 2 if k < 1 else 4, gap, True, serve=14)
-    if 0 < k < 1:
-        x = 414 + 452 * k
-        s.d.line((420, 307, x, 307), INK, 5)
-        s.dot(x, 307, 9, WHITE)
-    if t >= 6:
-        s.badge(208, 318, "Still yours", GOLD)
+    frames = turn()
+    index = min(len(frames) - 1, round(24 * max(0, min(t - 1.4, 10 - t))))
+    shot = frames[index]
+    s.image.paste(shot, (334, 123), shot)
+    if t >= 4:
+        s.badge(211, 318, "Still yours", GOLD)
     s.text(
         640,
         592,
-        "Same cake. Two smaller pieces for you." if k == 1 else "Watch the gold half.",
+        "Same cake. Two smaller pieces for you." if t >= 4 else "Watch the gold half.",
         40,
     )
 
@@ -143,7 +170,7 @@ def notation(s, t):
         s.text(801, 256, "2", 86)
         s.text(1030, 255, "gold pieces", 34)
     s.text(
-        640, 610, "Two quarters" if t >= 6 else "Count all the equal pieces first.", 42
+        640, 649, "Two quarters" if t >= 6 else "Count all the equal pieces first.", 42
     )
 
 

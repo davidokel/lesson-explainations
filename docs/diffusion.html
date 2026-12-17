@@ -34,17 +34,18 @@ input{width:19px;height:19px;vertical-align:middle}
 <button id="previous">Previous step</button>
 </nav>
 <footer>
-<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
+<label><input id="auto" type="checkbox"> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="diffusion.mp4">Download MP4</a>
 </footer>
 <script>
-const steps=[{"start": 0.0, "end": 20.833333333333332, "stop": 9.833333333333332, "title": "A drop of dye in still water", "hint": "Think about what is moving even when there is no current."}, {"start": 20.833333333333332, "end": 34.666666666666664, "stop": null, "title": "A closer look", "hint": ""}, {"start": 34.666666666666664, "end": 47.666666666666664, "stop": null, "title": "Follow just one dye particle", "hint": ""}, {"start": 47.666666666666664, "end": 61.75, "stop": null, "title": "Where is the dye crowded?", "hint": ""}, {"start": 61.75, "end": 78.75, "stop": 68.75, "title": "Compare equal volumes", "hint": "The two halves are the same size. Compare their dye counts."}, {"start": 78.75, "end": 90.75, "stop": null, "title": "Eight compared with two", "hint": ""}, {"start": 90.75, "end": 105.75, "stop": null, "title": "One possible exchange", "hint": ""}, {"start": 105.75, "end": 119.75, "stop": null, "title": "What counts as overall?", "hint": ""}, {"start": 119.75, "end": 140.75, "stop": 128.75, "title": "Another moment in a tank", "hint": "Match one trip in each direction. Repeat until only one direction remains."}, {"start": 140.75, "end": 154.75, "stop": null, "title": "Match opposite journeys", "hint": ""}, {"start": 154.75, "end": 170.75, "stop": null, "title": "Putting it together", "hint": ""}, {"start": 170.75, "end": 184.75, "stop": null, "title": "Back to the tank", "hint": ""}, {"start": 184.75, "end": 206.125, "stop": 194.125, "title": "Now the colour looks even", "hint": "Can a pair trade places without changing either total?"}, {"start": 206.125, "end": 219.125, "stop": null, "title": "Movement continues", "hint": ""}, {"start": 219.125, "end": 248.5, "stop": 233.5, "title": "Try a gas instead", "hint": "Separate what one particle can do from what happens to the group."}, {"start": 248.5, "end": 264.5, "stop": null, "title": "Overall and individual motion", "hint": ""}];
+const steps=[{"start": 0.0, "end": 6.166666666666667, "stop": null, "title": "How can I smell that?", "hint": ""}, {"start": 6.166666666666667, "end": 13.041666666666666, "stop": null, "title": "A clue in the air", "hint": ""}, {"start": 13.041666666666666, "end": 25.5, "stop": 21.5, "title": "A drop of dye in still water", "hint": "Think about what is moving even when there is no current."}, {"start": 25.5, "end": 38.5, "stop": null, "title": "A closer look", "hint": ""}, {"start": 38.5, "end": 48.583333333333336, "stop": null, "title": "Follow just one dye particle", "hint": ""}, {"start": 48.583333333333336, "end": 54.875, "stop": null, "title": "Random\u2026 so why does it spread?", "hint": ""}, {"start": 54.875, "end": 68.125, "stop": null, "title": "Where is the dye crowded?", "hint": ""}, {"start": 68.125, "end": 76.29166666666667, "stop": 73.29166666666667, "title": "Compare equal volumes", "hint": "The two halves are the same size. Compare their dye counts."}, {"start": 76.29166666666667, "end": 86.75, "stop": null, "title": "Eight compared with two", "hint": ""}, {"start": 86.75, "end": 98.79166666666667, "stop": null, "title": "One possible exchange", "hint": ""}, {"start": 98.79166666666667, "end": 102.95833333333333, "stop": null, "title": "Five crossings. How many overall?", "hint": ""}, {"start": 102.95833333333333, "end": 113.04166666666667, "stop": null, "title": "What counts as overall?", "hint": ""}, {"start": 113.04166666666667, "end": 124.25, "stop": 120.25, "title": "Another moment in a tank", "hint": "Match one trip in each direction. Repeat until only one direction remains."}, {"start": 124.25, "end": 134.83333333333334, "stop": null, "title": "Match opposite journeys", "hint": ""}, {"start": 134.83333333333334, "end": 147.08333333333334, "stop": null, "title": "Diffusion", "hint": ""}, {"start": 147.08333333333334, "end": 158.33333333333334, "stop": null, "title": "Back to the tank", "hint": ""}, {"start": 158.33333333333334, "end": 170.375, "stop": 166.375, "title": "Now the colour looks even", "hint": "Can a pair trade places without changing either total?"}, {"start": 170.375, "end": 181.125, "stop": null, "title": "Movement continues", "hint": ""}, {"start": 181.125, "end": 199.16666666666666, "stop": 194.16666666666666, "title": "Try a gas instead", "hint": "Separate what one particle can do from what happens to the group."}, {"start": 199.16666666666666, "end": 211.33333333333334, "stop": null, "title": "Overall and individual motion", "hint": ""}, {"start": 211.33333333333334, "end": 218.75, "stop": null, "title": "One particle, either way.", "hint": ""}, {"start": 218.75, "end": 226.29166666666666, "stop": null, "title": "Diffusion or air currents?", "hint": ""}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
-let index=0, held=false;
+let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
+  if(!value)hintOpen=false;
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -59,16 +60,21 @@ function update(){
   el("progress").textContent="Step "+(index+1)+" of "+steps.length;
   el("heading").textContent=step.title;
   el("previous").disabled=index===0;
-  if(step.stop!==null && current>=step.stop && el("auto").checked){
+  if(step.stop!==null && current>=step.stop && (el("auto").checked||hintOpen)){
     if(!held){movie.pause();hold(true)}
-  }else if(held)hold(false);
+  }else{
+    if(held)hold(false);
+    const thinking=step.stop!==null && current>=step.stop;
+    el("answer").hidden=!thinking;
+    el("hint").hidden=!thinking||!step.hint;
+  }
 }
 function go(t){
   hold(false);
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);

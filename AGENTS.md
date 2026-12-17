@@ -17,7 +17,9 @@ questions about the repo or development work instead.
    [TOOLS.md](TOOLS.md). Choose the best available medium per teaching step.
    The sample artwork and Python renderer are starting points. Choose a
    different engine, or mix engines, whenever it explains the idea better.
-4. Render, inspect, correct and deliver. Prefer narration unless the family
+4. Render and run the mandatory adversarial review in animate-lesson before delivery.
+   Use a fresh independent reviewer when available and permitted. Fix and recheck findings.
+   Prefer narration unless the family
    requests silence. Use a suitable voice for the language. If voice tools
    fail, still deliver a complete silent lesson and disclose the limitation.
    Return the MP4 first, then a player bundle, a brief note on what to check

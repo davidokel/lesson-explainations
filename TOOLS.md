@@ -9,7 +9,7 @@ family should never have to choose an engine. This list is open-ended.
 |---|---|---|
 | Equivalent parts, causes, simple objects | Custom Pillow drawings, SVG, illustrated layers | Does the object retain its identity and quantity? |
 | Slope, proof, graph or equation | Manim, SVG or a numerical plot | Do the symbols stay linked to the geometry? |
-| Perspective, cross-section or rotation | Blender or Three.js | Does a second view reveal a genuinely hidden relationship? |
+| Perspective, cross-section or rotation | Three.js | Does a second view reveal a genuinely hidden relationship? |
 | Maps, evidence, timelines, moving words | GSAP with SVG, Remotion or Canvas | Are labels legible at the moment the viewer needs them? |
 | Random motion, waves, forces or a changing system | Python simulation, a physics engine or WebGL | Test an invariant and state what is simplified. |
 | Places, familiar objects or illustrated characters | Original artwork, permitted image generation or authorised assets | Are style, lighting, orientation and scale consistent? |
@@ -29,6 +29,38 @@ remaining scenes. Reuse one palette, one focal cue and consistent labels
 across tools. Preserve the same reference object through a transition.
 Use generated images as artwork. Animate separate parts or geometry when
 a change of shape, perspective or physical action matters.
+
+## Runnable examples
+
+The Python renderer, particle simulation and bundled 3D cake shot work
+without Node. For new browser shots use Node 22+, npm and Chromium. Set
+`CHROME_PATH` to the executable if needed. Run from the repo root.
+
+```sh
+npm ci --ignore-scripts
+npm run preview -- svg 96       # GSAP timeline and SVG
+npm run preview -- three 96     # Three.js rotation
+npm run preview -- cake 96      # lit layers and moving camera
+npm run preview -- remotion 96  # React composition
+```
+
+Start with 10 frames for a smoke test. Each example takes 1–96 frames at
+24 fps. Use `Visual.sequence("out/svg-96", fps=24)` or
+`Visual.clip("out/remotion-96/word.mp4")`. For the cake see
+`engines/cake.html` and `lessons/cake.py`. Rebuild the shipped transparent
+asset with `python engines/pack_cake.py` after rendering all 96 frames.
+Check the [Remotion licence](https://www.remotion.dev/license) before use.
+
+For geometry install Manim in an isolated Python environment with Cairo and
+Pango development headers, a compiler, pkg-config and FFmpeg available.
+
+```sh
+python -m pip install -r engines/requirements.txt
+python -m manim -ql --fps 24 --media_dir out/manim engines/geometry.py Halves
+```
+
+Use the resulting Halves.mp4 through Visual.clip. No TeX is needed for
+this example. Blender remains an optional external tool.
 
 ## Bring other tools into the player
 
@@ -73,7 +105,7 @@ SCENES = [
         18,
         compare,
         narration="Which face is hidden?",
-        pause=12,
+        pause=4,
         hint="Look for the edges pointing away from you.",
     ),
     Scene(

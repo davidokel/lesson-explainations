@@ -27,7 +27,43 @@ class VisualChecks(unittest.TestCase):
                     after = scene.frame(scene.seconds - 0.01)
                     # Counting prompts may have subtle motion inside the diagram.
                     self.assertEqual(
-                        before.crop((0, 535, 1280, 720)),
-                        after.crop((0, 535, 1280, 720)),
+                        before.crop((0, 535, 1280, 637)),
+                        after.crop((0, 535, 1280, 637)),
                         scene.title,
                     )
+
+    def test_countdown_shrinks(self):
+        from PIL import ImageColor
+
+        from motion import INK
+
+        def width(t):
+            stage = Stage(LILAC)
+            stage.pause(t, 4)
+            return sum(
+                stage.image.getpixel((x, 665)) == ImageColor.getrgb(INK)
+                for x in range(380, 903)
+            )
+
+        self.assertEqual(width(-1), 0)
+        self.assertGreater(width(0), width(2))
+        self.assertGreater(width(2), width(3.9))
+        self.assertEqual(width(4), 0)
+
+    def test_letter_a_is_distinct_from_article(self):
+        from voice import phonemes
+
+        class Tokenizer:
+            def phonemize(self, part, language):
+                return part
+
+        self.assertEqual(
+            phonemes(Tokenizer(), "A cake in [[A]] or [[B]]"), "A cake in ˈeɪ or B"
+        )
+
+    def test_maths_and_irish_glyphs(self):
+        stage = Stage(LILAC)
+        stage.text(640, 300, "ÁÉÍÓÚ áéíóú")
+        stage.text(640, 400, "π ≈ 3.14")
+        with self.assertRaisesRegex(ValueError, "Missing glyph"):
+            stage.text(640, 500, chr(0xFFFF))

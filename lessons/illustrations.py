@@ -33,14 +33,28 @@ def number_line(s, t):
         if j % 2 == 0 or t > 4:
             s.d.line((x, 338, x, 384), INK, 6)
     for x, msg in [(208, "0"), (1072, "1 whole")]:
-        s.text(x, 440, msg, 38)
+        s.text(x, 482, msg, 38)
+    if t > 4:
+        s.text(424, 268, "1/4", 36)
+        for y in range(324, 411, 15):
+            s.d.line((640, y, 640, y + 7), INK, 4)
     for j in range(2):
-        x = tween(t, 1 + 4 * j, 3 + 4 * j, 208, 640)
+        x = (
+            tween(t, 1, 3, 208, 640)
+            if not j
+            else tween(t, 4.3, 5.4, 208, 424) + tween(t, 6, 7, 0, 216)
+        )
         if t < 4 * j:
             continue
         y = 312 + 98 * j
         s.d.line((208, y, x, y), [GOLD, ROSE][j], 26)
-        s.dot(x, y, 22, [GOLD, ROSE][j])
+        u = (x - 208) / 432
+        jump = abs(sin(pi * (1 + j) * u)) * 57
+        height = y - jump if j == 0 else y + jump
+        s.dot(x, height, 24, [GOLD, ROSE][j])
+        for dx in (-8, 8):
+            s.d.ellipse((x + dx - 3, height - 7, x + dx + 3, height + 1), INK)
+        s.d.arc((x - 9, height - 4, x + 9, height + 12), 15, 165, INK, 3)
         if t > 3 + 4 * j:
             s.badge(640, 222 + 284 * j, ["1/2", "2/4"][j], [GOLD, ROSE][j])
     if t > 7:
@@ -50,17 +64,26 @@ def number_line(s, t):
 def pizza(show):
     def paint(s, t):
         x, y, r = 358, 370, 197
+        s.dot(x + 4, y + 10, r + 21, INK)
+        s.dot(x, y, r + 21, WHITE)
+        s.dot(x, y, r + 9, "#A6D2DF")
         s.dot(x + 4, y + 9, r, INK)
         s.dot(x, y, r, "#E48D4F")
         s.dot(x, y, r - 17, "#FFF0BD")
         s.d.pieslice((x - r + 19, y - r + 19, x + r - 19, y + r - 19), -90, 180, GOLD)
         for j in range(8):
             a = (j + 0.5) * pi / 4 - pi / 2
+            for rr in (55, 101, 161):
+                xx = x + rr * cos(a + 0.21)
+                yy = y + rr * sin(a + 0.21)
+                s.d.ellipse((xx - 9, yy - 4, xx + 9, yy + 4), "#E59938")
             for rr in (79, 139):
                 xx = x + rr * cos(a)
                 yy = y + rr * sin(a)
                 if j < 6:
-                    s.dot(xx, yy, 16, ROSE)
+                    s.dot(xx, yy, 20, "#FF6749")
+                    s.d.ellipse((xx + 5, yy + 4, xx + 13, yy + 10), "#FFB348")
+                    s.d.ellipse((xx - 23, yy - 19, xx - 5, yy - 8), "#30AF7D", INK, 2)
                     s.d.ellipse((xx - 7, yy - 7, xx - 1, yy - 1), WHITE)
             k = tween(t, 1, 4, 0, 1) if show else 0
             length = r * (k if j % 2 else 1)
@@ -71,6 +94,9 @@ def pizza(show):
             for j in range(6):
                 if t >= 4 + j * 0.7:
                     s.dot(774 + (j % 2) * 59, 340 + j // 2 * 58, 20, ROSE)
+                    a = (j + 0.5) * pi / 4 - pi / 2
+                    s.dot(x + 109 * cos(a), y + 109 * sin(a), 24, WHITE)
+                    s.text(x + 109 * cos(a), y + 109 * sin(a), str(j + 1), 28)
             if t > 8:
                 s.text(973, 400, "6/8", 64)
             s.text(892, 554, "Same share of pizza", 35)
@@ -103,6 +129,13 @@ def pipette(s, t):
 def collision(s, t):
     """A slow-motion collision sketch with a new incoming molecule each beat."""
     s.panel(125, 167, 1030, 345, WHITE, 42)
+    # Out-of-focus water behind the collision plane.
+    for j in range(38):
+        x = 183 + (j * 179) % 910 + 14 * sin(2 * t + j)
+        y = 216 + (j * 87) % 239 + 11 * cos(3 * t + j)
+        r = 9 + 4 * (j % 3)
+        s.d.ellipse((x - r, y - r, x + r, y + r), "#DDF4FF")
+        s.d.ellipse((x - r * 0.6, y - r * 0.7, x, y - r * 0.15), WHITE)
     points = [(388, 329), (541, 420), (691, 275), (836, 354)]
     trail = [points[0]]
     for j, (a, b) in enumerate(pairwise(points)):
@@ -120,6 +153,9 @@ def collision(s, t):
         if t - start < 3.5:
             s.dot(a[0] - dx / norm * distance, a[1] - dy / norm * distance, 21, BLUE)
     s.d.line(trail, INK, 5)
-    s.dot(*trail[-1], 37, ROSE)
+    x, y = trail[-1]
+    s.dot(x, y, 37, "#CF426C")
+    s.d.ellipse((x - 32, y - 33, x + 29, y + 24), ROSE)
+    s.d.ellipse((x - 20, y - 22, x - 6, y - 8), WHITE)
     s.badge(410, 586, "Water molecule", BLUE)
     s.badge(884, 586, "Dye particle", ROSE)

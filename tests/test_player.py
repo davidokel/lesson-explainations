@@ -17,7 +17,7 @@ class PlayerTests(unittest.TestCase):
             self.assertGreaterEqual(len(questions), 3)
             for i in questions:
                 self.assertTrue(steps[i]["hint"])
-                self.assertGreaterEqual(steps[i]["end"] - steps[i]["stop"], 9.99)
+                self.assertTrue(2.99 <= steps[i]["end"] - steps[i]["stop"] <= 5.01)
                 self.assertIsNone(steps[i + 1]["stop"])
 
     def test_frame_alignment(self):

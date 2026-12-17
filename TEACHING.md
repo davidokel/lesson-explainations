@@ -57,11 +57,12 @@ bridge to the next step in words. Put a short recap before changing representati
 For a new term, demonstrate the idea before naming it. Avoid packing a sequence
 of calculations into a single question.
 
-For these examples we start around 10 seconds of uninterrupted thinking time
-for a short comparison and 12–16 seconds for an explanation, **after** the last
-spoken word. These are production defaults, not universal research thresholds.
-Use longer gaps for writing. Keep the picture still enough to inspect, without a
-countdown. The player waits indefinitely and offers a hint. The MP4 can be paused.
+After the last spoken word, allow about 3 seconds for a simple choice,
+4 for a short calculation and 5 for explaining a new application. These are
+adjustable production defaults. Keep the question visible with a quiet
+shrinking timer bar and seconds remaining. Model the hard step more slowly
+before asking it. For writing or extra time invite pausing, or enable
+**Wait for me** in the player to stop indefinitely and offer a hint.
 
 Try a wrong answer yourself. If the explanation would not show why it fails,
 revise the example. “Eight crossings” is a reasonable answer to the wrong

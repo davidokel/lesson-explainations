@@ -50,6 +50,7 @@ quality checks and the native export instructions in TOOLS.md.
    counts, signs, dates and final answers. Add content tests for invariants
    where useful. Render the full file and inspect representative decoded frames.
    Check streams with ffprobe. Only claim to have heard audio if you have.
+   Complete the required review below before release.
    Deliver the actual MP4 through a supported attachment or private download.
    State duration, voice status, sources and material limits concisely.
    Keep the existing examples intact. Do not publish student files.
@@ -65,9 +66,44 @@ on the learner's share while the cake separates and comes back together.
 Sketch a distinctive equivalent for the current subject. Reuse the methods
 without forcing cakes or particles into unrelated topics.
 
-Use Scene(..., pause=12, hint="...") for a question. Choose the gap for the
-learner and difficulty using TEACHING.md. Leave reading time in addition to
-the pause. Keep answer material out of the title, hint and final question frame.
-Avoid any visible race against a clock. The next scene explains why.
-Open the exported HTML beside its identically named MP4 and test the controls.
-Offer the player and the plain MP4. A bare MP4 has timed gaps only.
+Use Scene(..., pause=4, hint="...") for a question. Follow TEACHING.md for
+the 3–5 second visible countdown. Put the answer in the next scene. Use
+`[[A]] or [[B]]` in narration for option names. Leave articles like “A drop”
+unmarked. Check names, isolated letters, units, minus signs and fractions.
+Open the HTML beside its identically named MP4 and try continuous playback,
+Wait for me, hints, replay and answer. Offer both formats.
+
+## Required adversarial review before delivery
+
+Every new lesson and substantial revision gets at least one review of the
+**rendered lesson**, even for a one-sentence family request. When available
+and authorised, use a separate reviewer agent with a fresh context. Give it
+only the local export, anonymised level, learning goal and relevant course
+reference. Exclude private uploads and personal details. Request read-only
+findings. If delegation is unavailable or disallowed, do a separate critical
+pass yourself and accurately disclose that it was a self-review.
+
+Run `python review.py out/personal_topic-voiced.mp4` with the actual file
+name. Inspect the resulting phone-sized strips in out/ for every countdown
+and answer. Also review motion and sound separately.
+
+1. Ask the reviewer to try to learn from the movie before reading the script.
+   At each question predict a plausible wrong answer. Identify where a pupil
+   could still believe it after feedback. Solve the new example independently.
+   Require a timestamp, learner consequence and concrete fix for each finding.
+2. Inspect the opening, hardest transition, question, reveal and transfer in
+   motion at phone size. Compare with the sample lessons. Demand a relatable
+   hook, continuity of quantities, a detailed action that reveals the cause,
+   purposeful changes of view, readable labels, and time to follow the idea.
+   Try the difficult shot muted. Check that a camera move or 3D cutaway adds
+   information. Reject generic diagrams standing in for the real example.
+3. Check the decoded voice against the action where listening is possible.
+   Check timer start after speech, quiet time, hint leakage and answer timing.
+   Record any unverified aspect. A passing test suite alone is insufficient.
+4. Keep a brief local list in out/ of findings, decisions and verification.
+   Fix errors, confusing explanations, misleading art, blocked controls and
+   material pacing or sound problems. Re-render and recheck each affected
+   sequence including the preceding and following cuts. Repeat the review
+   for major changes or unresolved problems. Only deliver after these checks.
+   Report remaining limitations plainly. Never claim an independent review
+   or a listening test that did not happen.

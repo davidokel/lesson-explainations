@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
+from math import ceil
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -28,6 +29,28 @@ def tween(t, start, end, a, b):
 
 @lru_cache(None)
 def font(size):
+    face = ImageFont.truetype(str(Path(__file__).parent / "assets/Fredoka.ttf"), size)
+    face.set_variation_by_axes([610, 100])
+    return face
+
+
+@lru_cache(128)
+def text_face(size, label):
+    """Keep Irish and maths text legible, catch missing glyphs before export."""
+    primary = font(size)
+    for face in (primary, alternate(size)):
+        missing = bytes(face.getmask(chr(0xFFFF)))
+        if all(
+            bytes(face.getmask(c)) != missing for c in set(label) if not c.isascii()
+        ):
+            return face
+    raise ValueError(
+        f"Missing glyph in {label!r}. Draw the symbol or use another font."
+    )
+
+
+@lru_cache(None)
+def alternate(size):
     return ImageFont.truetype(
         str(Path(__file__).parent / "assets/OpenSans-Bold.ttf"), size
     )
@@ -39,7 +62,7 @@ class Stage:
         self.d = ImageDraw.Draw(self.image)
 
     def text(self, x, y, s, size=44, colour=INK):
-        face = font(size)
+        face = text_face(size, s)
         bounds = self.d.textbbox((x, y), s, font=face, anchor="mm")
         if bounds[0] < 30 or bounds[2] > 1250 or bounds[1] < 20 or bounds[3] > 700:
             raise ValueError(f"Text outside safe area: {s}")
@@ -49,7 +72,7 @@ class Stage:
         self.d.rounded_rectangle((x, y, x + w, y + h), r, colour, INK, stroke)
 
     def badge(self, x, y, s, colour=GOLD):
-        width = font(32).getlength(s) + 60
+        width = text_face(32, s).getlength(s) + 60
         self.panel(x - width / 2 + 3, y - 26, width, 66, INK, 33)
         self.panel(x - width / 2, y - 32, width, 66, colour, 33)
         self.text(x, y - 1, s, 32)
@@ -58,9 +81,14 @@ class Stage:
         self.d.ellipse((x - r, y - r, x + r, y + r), colour, INK, 4)
 
     def pause(self, t, seconds):
-        """Leave an unhurried, static cue during thinking time."""
+        """Count down only the quiet interval after the question."""
         if 0 <= t < seconds:
-            self.text(640, 665, "Take your time   •   Pause to think", 30)
+            self.text(298, 666, "Think", 30)
+            self.panel(374, 653, 534, 27, WHITE, 13, 3)
+            width = round(522 * (1 - t / seconds))
+            if width:
+                self.d.rounded_rectangle((380, 659, 380 + width, 674), 7, INK)
+            self.text(970, 666, f"{ceil(seconds - t)} s", 30)
 
 
 @dataclass(frozen=True)
@@ -72,10 +100,15 @@ class Scene:
     narration: str = ""
     pause: float = 0
     hint: str = ""
+    speaker: str = "af_heart"
+    cue: str = ""
+    full_bleed: bool = False
 
     def frame(self, t):
         stage = Stage(self.background)
-        stage.text(640, 92, self.title, 57)
+        if not self.full_bleed:
+            # One short title entrance, followed by a stable reading position.
+            stage.text(640, 88 + tween(t, 0, 0.36, -17, 0), self.title, 62)
         self.paint(stage, t)
         stage.pause(t - self.seconds + self.pause, self.pause)
         return stage.image

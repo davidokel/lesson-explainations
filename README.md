@@ -13,7 +13,7 @@ downloadable MP4 and a self-paced player. No commands or skill names needed.
 1. Open this repo in Codex. Use a personal copy for private work.
 2. Describe the learner and concept in everyday language. One sentence is enough.
 3. Watch the MP4 on a phone, or unzip the player bundle and open its HTML in
-   a desktop browser. Keep the MP4 beside it. The player waits at questions
+   a desktop browser. Keep the MP4 beside it. Select **Wait for me at questions** to stop
    until you choose **Show explanation**. Try **Give me a hint** or
    **Replay this step** first. The MP4 alone has timed thinking breaks.
 
@@ -38,11 +38,11 @@ them by name in Codex.
 - [\$plan-lesson](.agents/skills/plan-lesson/SKILL.md) selects an outcome,
   checks the Irish course and builds a prediction, example and practice sequence.
 - [\$animate-lesson](.agents/skills/animate-lesson/SKILL.md) draws original scenes,
-  checks readability and exports the result.
+  requires a critical review of the rendered lesson, fixes issues and checks the new export.
 
 Codex chooses tools for the topic. It can combine illustrated 2D scenes,
 3D renders, simulations, maps, animated text and graphs. The [tool guide](TOOLS.md)
-covers Blender, Manim, Remotion, SVG, GSAP, Three.js, Python and other renderers.
+includes runnable Manim, Remotion, SVG, GSAP, Three.js and Python examples.
 The included media bridge accepts stills, PNG sequences and video clips.
 Availability depends on the environment. If speech is unavailable Codex should
 supply a silent lesson and explain the limitation.
@@ -83,7 +83,7 @@ Read code before running third-party lessons. They are executable Python.
 Use a supported Python environment with network access for the initial setup.
 The helper downloads about 116 MB of [Kokoro ONNX assets](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
 and verifies both SHA-256 hashes. Review the upstream model and voice terms
-for your intended use. No model files or speech recordings are tracked.
+for your intended use. The speech model and individual voice files stay local.
 
 ```sh
 python -m pip install kokoro-onnx==0.6.1
@@ -101,9 +101,8 @@ voice. If downloads are blocked, use the silent renderer.
 Copy `lessons/fractions.py` to a new module in the same folder. Set
 `SCENES` to a list of `Scene(title, seconds, paint, background, narration, pause, hint)`.
 The drawing callback receives a fresh stage and seconds since the scene
-began. A pause is part of the duration. Voiced scenes automatically extend
-to preserve the pause. Keep prompts and solutions in separate scenes.
-A non-zero pause triggers the self-paced stop. Supply a short hint and put the answer in the following scene.
+began. A pause is part of the duration. Voiced questions fit the measured speech plus the countdown. Keep prompts and solutions in separate scenes.
+A non-zero pause draws a timer and enables the optional stop. Supply a short hint and put the answer in the following scene.
 
 ![The same gold area expressed in thirds and sixths](assets/thirds.png)
 
@@ -111,5 +110,6 @@ The renderer checks text margins and decodes the finished MP4 before
 replacing any previous export. A human still needs to check accuracy,
 layout, pacing and audio. See the two skills for the full workflow.
 
+Fredoka is bundled under the [SIL Open Font Licence](assets/Fredoka-OFL.txt).
 Bundled Open Sans Bold is distributed under Apache 2.0. See
 [notice](assets/NOTICE) and [font licence](assets/Apache-2.0).

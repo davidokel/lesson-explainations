@@ -6,7 +6,7 @@ Watch a narrated lesson on your phone, or download it for later. Both examples h
 
 [![A birthday cake split into quarters with two gold slices on the left](fractions.gif)](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/fractions.mp4)
 
-**[Watch or save the MP4](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/fractions.mp4)** · 3 min 54 sec · 4.7 MB
+**[Watch or save the MP4](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/fractions.mp4)** · 3 min 1 sec · 7.2 MB
 
 Does cutting a slice in two give you more birthday cake? Follow the gold icing from halves to quarters. Try a new example with pizza.
 
@@ -16,7 +16,7 @@ Does cutting a slice in two give you more birthday cake? Follow the gold icing f
 
 [![A close-up showing a water molecule bumping into a dye particle](diffusion.gif)](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/diffusion.mp4)
 
-**[Watch or save the MP4](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/diffusion.mp4)** · 4 min 25 sec · 8.2 MB
+**[Watch or save the MP4](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/diffusion.mp4)** · 3 min 46 sec · 11.7 MB
 
 How does dye spread without stirring? Follow a particle, count crossings in both directions, then try explaining a scent moving through still air.
 
@@ -24,6 +24,6 @@ How does dye spread without stirring? Follow a particle, count crossings in both
 
 ## Learn at your own pace
 
-[Download the repository ZIP](https://github.com/davidokel/lesson-explainations/archive/refs/heads/main.zip), extract it and open **docs/fractions.html** or **docs/diffusion.html** in a desktop browser. Keep the MP4 in the same folder. The player waits for you, gives optional hints and lets you replay a step. The MP4 on its own has timed pauses.
+[Download the repository ZIP](https://github.com/davidokel/lesson-explainations/archive/refs/heads/main.zip), extract it and open **docs/fractions.html** or **docs/diffusion.html** in a desktop browser. Keep the MP4 in the same folder. The player counts down for 3 to 5 seconds. Choose **Wait for me** to take as long as you like, or use the hint and replay buttons. The MP4 on its own has timed pauses.
 
 Both lessons use synthetic English narration. The models simplify the real world. [Make your own lesson with Codex](../README.md#for-families).

@@ -34,7 +34,7 @@ input{width:19px;height:19px;vertical-align:middle}
 <button id="previous">Previous step</button>
 </nav>
 <footer>
-<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
+<label><input id="auto" type="checkbox"> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="LESSON_FILE">Download MP4</a>
 </footer>
@@ -42,9 +42,10 @@ input{width:19px;height:19px;vertical-align:middle}
 const steps=LESSON_STEPS;
 const el=id=>document.getElementById(id);
 const movie=el("movie");
-let index=0, held=false;
+let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
+  if(!value)hintOpen=false;
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -59,16 +60,21 @@ function update(){
   el("progress").textContent="Step "+(index+1)+" of "+steps.length;
   el("heading").textContent=step.title;
   el("previous").disabled=index===0;
-  if(step.stop!==null && current>=step.stop && el("auto").checked){
+  if(step.stop!==null && current>=step.stop && (el("auto").checked||hintOpen)){
     if(!held){movie.pause();hold(true)}
-  }else if(held)hold(false);
+  }else{
+    if(held)hold(false);
+    const thinking=step.stop!==null && current>=step.stop;
+    el("answer").hidden=!thinking;
+    el("hint").hidden=!thinking||!step.hint;
+  }
 }
 function go(t){
   hold(false);
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);

@@ -3,6 +3,7 @@
 from functools import lru_cache
 from math import cos, sin
 
+from lessons.bakery import beat
 from lessons.illustrations import collision, pipette
 from motion import BLUE, GOLD, INK, MINT, ROSE, WHITE, Scene, tween
 
@@ -18,7 +19,7 @@ def positions(progress):
     yield 1065 - progress * 720, 366
 
 
-def chamber(s, t, k, exchange=None):
+def chamber(s, t, k, exchange=None, highlight=False, counting=False):
     s.panel(114, 191, 1052, 337, WHITE, 35)
     for y in range(206, 515, 27):
         s.d.line((640, y, 640, y + 14), INK, 4)
@@ -29,9 +30,13 @@ def chamber(s, t, k, exchange=None):
             )
         x += 6 * sin(t * 3 + j)
         y += 4 * cos(t * 4 + j)
+        if highlight and j < 8 and t > j * 0.33:
+            s.d.ellipse((x - 43, y - 43, x + 43, y + 43), GOLD)
         s.dot(x, y, 34, GOLD if exchange is not None and j in (1, 6) else ROSE)
         s.d.ellipse((x - 19, y - 20, x - 5, y - 6), WHITE)
-    if k in (0, 1) and exchange is None:
+        if counting and t >= 4 + j * 0.43:
+            s.text(x, y, str(j % 8 + 1), 32)
+    if (not counting or t >= 8.2) and k in (0, 1) and exchange is None:
         s.badge(380, 191, "8 particles" if k == 0 else "5 particles", GOLD)
         s.badge(900, 191, "2 particles" if k == 0 else "5 particles", GOLD)
 
@@ -77,7 +82,7 @@ def motion(s, t):
 
 
 def concentration(s, t):
-    chamber(s, t, 0)
+    chamber(s, t, 0, counting=True)
     s.text(640, 596, "Concentration = amount per unit volume", 39)
 
 
@@ -87,7 +92,7 @@ def ask(s, t):
 
 
 def explain(s, t):
-    chamber(s, t, 0)
+    chamber(s, t, 0, highlight=True)
     s.text(640, 597, "Equal volumes. More dye on the left.", 41)
 
 
@@ -156,12 +161,19 @@ def balanced(s, t):
 def reverse(reveal):
     def paint(s, t):
         # Mirror the starting distribution without reversing the text.
-        for x, n in [(114, 2), (640, 8)]:
-            s.panel(x, 200, 526, 296, WHITE, 22)
-            for j in range(n):
-                s.dot(x + 88 + j % 4 * 116, 296 + j // 4 * 105, 32, ROSE)
+        s.panel(114, 191, 1052, 315, WHITE, 35)
+        for y in range(207, 488, 27):
+            s.d.line((640, y, 640, y + 14), INK, 4)
+        k = tween(t, 1, 6, 0, 1) if reveal else 0
+        for j, (x, y) in enumerate(positions(k)):
+            if reveal and j == 9:
+                x = 1065 - 720 * tween(t, 5, 8, 0, 1)
+            x = 1280 - x + 6 * sin(4 * t + j)
+            y += 9 * cos(3 * t + j)
+            s.dot(x, y, 30, GOLD if reveal and j == 9 else ROSE)
+            s.d.ellipse((x - 16, y - 17, x - 5, y - 6), WHITE)
         if reveal:
-            x = tween(t, 2, 6, 795, 475)
+            x = tween(t, 4, 6, 795, 475)
             if x < 791:
                 s.d.line((795, 525, x, 525), INK, 7)
                 s.d.polygon([(x, 506), (x - 26, 525), (x, 544)], INK)
@@ -186,126 +198,132 @@ def spread(s, t):
 
 
 SCENES = [
+    beat("smell", 5.5),
+    beat("air", 6.2),
     Scene(
         "A drop of dye in still water",
-        20,
+        14,
         pipette,
         BLUE,
         "A drop of dye starts at one end of a narrow tank. Nobody stirs. Could the colour reach the other end? What might make it move?",
-        11,
+        4,
         hint="Think about what is moving even when there is no current.",
     ),
     Scene(
         "A closer look",
-        13,
+        11,
         collision,
         BLUE,
         "Zoom in. Even in still water, water molecules move. Watch these blue molecules bump into the pink dye particle. Each knock changes its direction. This is a simplified view.",
     ),
     Scene(
         "Follow just one dye particle",
-        13,
+        10,
         motion,
         BLUE,
         "Trace the pink particle's path with your finger. Sometimes it goes back on itself. We call this random motion. So how can the colour spread overall?",
     ),
+    beat("riddle", 5.5),
     Scene(
         "Where is the dye crowded?",
-        14,
+        11,
         concentration,
         MINT,
         "Let's count just the dye particles. That dotted line is imaginary. It splits the water into two equal volumes. Concentration tells us how much dye there is per unit of volume.",
     ),
     Scene(
         "Compare equal volumes",
-        17,
+        10,
         ask,
         BLUE,
         "Which side has the higher concentration? Use the numbers in your explanation.",
-        10,
+        3,
         hint="The two halves are the same size. Compare their dye counts.",
     ),
     Scene(
         "Eight compared with two",
-        12,
+        10,
         explain,
         MINT,
         "The left. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left.",
     ),
     Scene(
         "One possible exchange",
-        15,
+        12,
         cross,
         MINT,
         "Let's slow things down. Imagine half of each group happens to cross. Watch both directions. Four go right. One goes left. The fraction can be different each time.",
     ),
+    beat("cross", 3.5),
     Scene(
         "What counts as overall?",
-        14,
+        10,
         tally,
         MINT,
         "Match one journey to the right with one to the left. Those two balance. That leaves three more going right. We call that overall change the net movement.",
     ),
     Scene(
         "Another moment in a tank",
-        21,
+        13,
         check,
         BLUE,
         "Try a different count. Six go right and two go left. What's the net movement? Say how many, and which way.",
-        12,
+        4,
         hint="Match one trip in each direction. Repeat until only one direction remains.",
     ),
     Scene(
         "Match opposite journeys",
-        14,
+        10,
         feedback,
         MINT,
         "Pair off two going right with the two going left. That leaves four going right. Eight is the total number of crossings. Four to the right is the net movement.",
     ),
     Scene(
-        "Putting it together",
-        16,
+        "Diffusion",
+        12,
         concept,
         MINT,
         "The dye has no preferred direction. But more particles start on the crowded side. Random motion produces a net movement from higher to lower concentration. That's diffusion.",
     ),
     Scene(
         "Back to the tank",
-        14,
+        11,
         spread,
         BLUE,
         "Back to our tank. We've sped up the motion and hidden the water. Each dye particle moves randomly. Together, the particles spread through the water without stirring.",
     ),
     Scene(
         "Now the colour looks even",
-        20,
+        13,
         transfer,
         BLUE,
         "Here is a snapshot taken later. Someone says the particles must have stopped because the colour looks even. What would you say?",
-        12,
+        4,
         hint="Can a pair trade places without changing either total?",
     ),
     Scene(
         "Movement continues",
-        13,
+        10,
         balanced,
         MINT,
         "They still move. Follow the two yellow particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even.",
     ),
     Scene(
         "Try a gas instead",
-        26,
+        17,
         reverse(False),
         BLUE,
         "Imagine scent particles in still air. The two halves have equal volumes. The scent is more concentrated on the right. Predict the net direction. Could an individual particle move the other way?",
-        15,
+        5,
         hint="Separate what one particle can do from what happens to the group.",
     ),
     Scene(
         "Overall and individual motion",
-        16,
+        12,
         reverse(True),
         MINT,
         "The net movement is to the left, from the higher concentration towards the lower one. An individual particle can still go right. Random motion explains both observations.",
     ),
+    beat("finish", 6.5),
+    beat("current", 6.8),
 ]
