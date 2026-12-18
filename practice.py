@@ -15,6 +15,7 @@ class Practice:
     mistake: str
     retry: str
     model_answer: str
+    partial: str = ""
 
     def __post_init__(self):
         if not all(
@@ -50,13 +51,18 @@ class Practice:
         ref = escape(self.course)
         if self.url:
             ref = f'<a href="{escape(self.url)}" rel="noreferrer">{ref}</a>'
+        partial = (
+            f"<h3>Almost there</h3><p>{escape(self.partial)}</p>"
+            if self.partial
+            else ""
+        )
         return f"""<article id="practice"><small>AFTER THE LESSON</small>
 <h2>Can you explain it without notes?</h2>
 <p>{escape(self.goal)}</p><p>Try each question aloud before opening the answer.</p>
 <div class="days">{"".join(sections)}</div>
 <details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>{escape(self.model_answer)}</p>
-<h3>Listen for this mistake</h3><p>{escape(self.mistake)}</p>
+{partial}<h3>Listen for this mistake</h3><p>{escape(self.mistake)}</p>
 <h3>If they get stuck, ask Codex</h3><p>{escape(self.retry)}</p></details>
 <p>{ref}</p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>"""

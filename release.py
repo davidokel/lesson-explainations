@@ -1,10 +1,11 @@
 """Record a review against the actual export, and index private lessons locally."""
 
 import argparse
-from hashlib import sha256
 import json
+from hashlib import sha256
 from pathlib import Path
-from zipfile import ZipFile
+
+from gate import verify
 
 
 def fingerprint(movie):
@@ -20,13 +21,7 @@ def record(movie, reviewer, notes):
     folder = movie.parent / (movie.stem + "-review")
     path = folder / "build.json"
     report = json.loads(path.read_text())
-    with ZipFile(movie.with_suffix(".zip")) as z:
-        if z.testzip() or not {movie.name, movie.with_suffix(".html").name} <= set(
-            z.namelist()
-        ):
-            raise ValueError("Incomplete portable pack")
-    if not notes.strip():
-        raise ValueError("Record evidence and remaining limitations")
+    verify(movie, report, notes)
     report["reviewed"] = {"by": reviewer, "sha256": fingerprint(movie), "notes": notes}
     path.write_text(json.dumps(report, indent=2) + "\n")
     items = []
@@ -41,12 +36,12 @@ def record(movie, reviewer, notes):
             source.with_suffix(ext).exists() for ext in (".mp4", ".html", ".zip")
         ) and reviewed["sha256"] == fingerprint(source):
             items.append(
-                dict(
-                    movie=source.name,
-                    player=stem + ".html",
-                    age=item.get("age_profile"),
-                    seconds=item.get("runtime_seconds"),
-                )
+                {
+                    "movie": source.name,
+                    "player": stem + ".html",
+                    "age": item.get("age_profile"),
+                    "seconds": item.get("runtime_seconds"),
+                }
             )
     (movie.parent / "library.json").write_text(json.dumps(items, indent=2) + "\n")
 
@@ -57,4 +52,7 @@ if __name__ == "__main__":
     p.add_argument("--reviewer", choices=["independent", "self"], required=True)
     p.add_argument("--notes", required=True)
     args = p.parse_args()
+    import subprocess
+
+    subprocess.run(["node", "engines/check-player.mjs", str(args.movie)], check=True)
     record(args.movie, args.reviewer, args.notes)

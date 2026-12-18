@@ -1,5 +1,6 @@
 const main=document.querySelector('main'),search=document.querySelector('input[type=search]'),savedBtn=document.querySelector('.navsave');
 const icons={
+History:'M3 9L12 3L21 9ZM5 10V18M12 10V18M19 10V18M3 21H21',
 bookmark:'M6 21V5Q6 3 8 3H16Q18 3 18 5V21L12 17Z',
 Science:'M9 3H15M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16',
 Maths:'M3 7H11M7 3V11M15 7H22M4 15L10 21M4 21L10 15M15 16H22M15 20H22',
@@ -8,13 +9,14 @@ Geography:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M2 12H22M12 2C6 6 6 18 12 22
 play:'M6 3L21 12L6 21Z',down:'M12 3V16M6 10L12 16L18 10M3 16V21H21V16',back:'M21 12H3M10 5L3 12L10 19'
 };
 const icon=(name,size=20,fill=false)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="${fill?'currentColor':'none'}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
-const subjects={Science:'#b7efda',Geography:'#bcdefa',Maths:'#ffcbd4'};
+const subjects={Science:'#b7efda',History:'#ffdc9d',Geography:'#bcdefa',Maths:'#ffcbd4'};
 const library=[
  ['lesson','Science','The particle theory','Second year','Explore solids, liquids and gases with a cold can and a syringe.'],
  ['diffusion','Science','Diffusion','Second year','Follow a drop of dye as it spreads through still water.'],
  ['sunlight','Science','Photosynthesis','First year','Find out how a tomato plant uses light to make sugar.'],
  ['heart','Science','How the heart pumps blood','Fifth class','Trace a drop of blood from the heart to the lungs, body and back.'],
  ['ridge','Geography','Volcanoes','Second year','Why does Iceland still have eruptions while Ireland has ancient lava flows?',[['volcanoes','Original lesson · 3:14']]],
+ ['clues','History','The missing timetable','Fourth class','Investigate a church, a written rule and a mysterious pile of fish bones.'],
  ['fractions','Maths','Equivalent fractions','Fourth class','Discover why two quarters equal one half with a birthday cake.']
 ].map(([id,subject,title,year,desc,old=[]])=>{
  const duration=catalog[id]?.duration||280;
@@ -40,7 +42,7 @@ function browse(){
  document.title="Lesson library · Lesson Motion";
  savedState();
  const q=search.value.trim().toLowerCase();
- const list=library.filter(l=>(!onlySaved||bookmarks.has(l.id))&&(filter==='All subjects'||l.subject===filter)&&[l.title,l.year,l.desc,l.subject,l.year.endsWith('class')?'primary maths':'junior cycle'].join(' ').toLowerCase().includes(q));
+ const list=library.filter(l=>(!onlySaved||bookmarks.has(l.id))&&(filter==='All subjects'||l.subject===filter)&&[l.title,l.year,l.desc,l.subject,l.year.endsWith('class')?'primary':'junior cycle'].join(' ').toLowerCase().includes(q));
  const groups=Object.keys(subjects).filter(subject=>list.some(l=>l.subject===subject));
  const sections=groups.map(s=>{
   const set=list.filter(l=>l.subject===s);
@@ -72,7 +74,7 @@ function watch(l,version){
  document.title=l.title+' · Lesson Motion';
  main.innerHTML=`<div class="viewer ${l.year.endsWith('class')?'primary-view':'secondary-view'}"><a class="back" href="#home">${icon('back')}Lesson library</a>
  <div class="year">${l.subject} · ${l.year}</div><h1>${l.title}</h1>
- <video ${['heart','ridge'].includes(file)?`poster="${file}.jpg"`:''} controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="captions.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
+ <video ${['heart','ridge','clues'].includes(file)?`poster="${file}.jpg"`:''} controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="captions.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
  <div id="caption" hidden></div><div id="clue" hidden></div>
  <div class="tools" id="think" hidden><button class="button primary" id="answer">Show explanation</button><button class="button" id="hint">Give me a hint</button></div>
  <div class="tools" ${steps.length?'':'hidden'}><select id="steps" aria-label="Jump to a step">${steps.map((s,j)=>`<option value="${j}">${j+1}. ${s.title}</option>`).join('')}</select>

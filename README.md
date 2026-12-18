@@ -187,9 +187,10 @@ The static dashboard is in `docs/`. In GitHub Pages choose **Deploy from a branc
 Run `python -m http.server 3000 --directory docs` to test it locally.
 
 The public catalogue is deliberately separate from family exports. For an
-explicitly approved, anonymised demo only, put the matching movie and player
-in docs, add its slug in library.py, card in docs/library.js and artwork in
-docs/art.js, and run `python library.py`. Check playback, captions, versions,
+explicitly approved, anonymised demo only, add its slug in library.py,
+card in docs/library.js and artwork in docs/art.js. After independent release
+run `python publish_demo.py out/NAME-voiced.mp4` then
+`node engines/check-library.mjs`. Check playback, captions, versions,
 download, answer reveals and printing before committing. Everything in docs
 and every tracked file in a public repo is public. Never copy the out folder.
 
@@ -229,3 +230,39 @@ storyboard. See the [silent ball-flight study](https://davidokel.github.io/lesso
 an example of using the heart lesson's pitch and ball to teach physics.
 [Sculta](engines/sculta.md) is an optional native tool for precise geometry.
 Watch the [silent Sculta model study](https://davidokel.github.io/lesson-explainations/plate-study.mp4) to see a generated part animated in Three.js.
+
+### Production checks and costs
+
+[Watch the new History mystery](https://davidokel.github.io/lesson-explainations/#clues)
+or [see six reusable animations in 25 seconds](https://davidokel.github.io/lesson-explainations/showcase.mp4)
+(silent). The history lesson uses only [lesson data](lessons/clues.json).
+The repository skills coordinate fresh specialists when available. The Python
+commands prepare their inputs and check handoffs. They never launch paid agents.
+
+After installing Node dependencies with `npm ci` and Chromium (set CHROME_PATH
+if needed), run `python release.py` as described above. New exports check
+sampled text bounds, timer collisions, audio, chapter boundaries, progressive
+hints, replay, practice, captions, codec and file consistency. Review all
+warnings in checks.txt and include their disposition with the word “flags”
+in your timestamped notes. An overlapping text warning can be intentional.
+Rasterised artwork, speech quality, source accuracy, and whether the student
+understands still need judgement. See [QUALITY.md](QUALITY.md).
+
+For sessions that expose Codex JSONL, run
+`python meter.py out/NAME.mp4 out/director.jsonl out/critic.jsonl`
+with a separate log per participant, once all work is complete.
+Use only non-overlapping logs of this build. Include all turns. Pass
+`--rates INPUT CACHED OUTPUT` in currency per million tokens only if all
+turns share the same known pricing. Estimates stay separate from bills.
+Keep logs private. No usage events means no token or monetary total.
+For independent file-size comparisons install the optional local counter
+with `npm install --ignore-scripts --prefix out/counter js-tiktoken@1.0.21`.
+Then run `NODE_PATH=out/counter/node_modules node engines/context.cjs lessons/clues.json`.
+This measures file content only.
+
+In one fourth-class History trial, the initial 13 shots took 127 seconds.
+Adding illustrations and revising headings reused 29 of 29 speech clips.
+After critique, an added question for tomorrow and updated artwork reused
+11 of 14 shots and 29 of 31 speech clips in 25 seconds. Revising only
+captions and practice reused every shot and voice clip in 8 seconds.
+These are local build times. They exclude authoring, assets and review.

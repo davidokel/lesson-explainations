@@ -55,6 +55,6 @@ path('M135 67Q154 47 180 51','none',3)+berry(183,42,.97)+berry(220,58,1.1)+berry
 };
 pictures.fractions=pictures.cake;
 pictures.diffusion=pictures.dye;
-for(const key of ['heart','ridge']){
+for(const key of ['heart','ridge','clues']){
  pictures[key]=`<svg aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><image href="${key}.jpg" width="400" height="200" preserveAspectRatio="xMidYMid slice"/></svg>`;
 }

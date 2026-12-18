@@ -36,3 +36,13 @@ Both lessons use synthetic English narration. The models simplify the real world
 - [How the heart pumps blood, fifth class](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/heart.mp4)
 - [Photosynthesis, first year](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/sunlight.mp4)
 - [The particle theory, second year](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/lesson.mp4)
+
+## The missing timetable · Fourth class history
+
+[Play the mystery](https://davidokel.github.io/lesson-explainations/#clues) · [MP4](https://davidokel.github.io/lesson-explainations/clues.mp4) · [Offline pack](https://davidokel.github.io/lesson-explainations/clues.zip)
+
+What can old church walls tell us about a monk’s day? Test a theory against
+a drawing, a made-up rule and an imaginary archaeological find. The lesson
+takes 2 minutes 40 seconds. Follow-up practice is included in the player.
+
+[Watch the silent animation sampler](https://davidokel.github.io/lesson-explainations/showcase.mp4)

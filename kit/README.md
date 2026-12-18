@@ -16,7 +16,7 @@ Use one private `lessons/personal_topic.json`. For example
 ```
 
 The example is an excerpt. For a full lesson include `practice` with goal,
-course, url, tomorrow, next_week, mistake, retry and model_answer. Each day
+course, url, tomorrow, next_week, mistake, retry, partial and model_answer. Each day
 has three [question, reasoned answer] pairs. Add `coaching` as a list of
 [difficulty, zero-based demonstration index, fresh task]. Put ` | ` between
 speech beats. Use title if the heading is absent, think for a 3–5 second
@@ -33,10 +33,21 @@ readability instead of counting the number of effects.
 
 ## Find the right extension
 
+- `guide` points to a short idea. `monastery` tracks a feature in an imagined
+  Irish landscape. `daylight` changes the time while the walls stay fixed.
+- `artifact` enlarges a clue on the second spoken phrase. Use item bones
+  or rule. Add two short strings in `lines` to write a different rule.
+- `rotation` links a triangle and live coordinates. `membrane` follows a
+  single illustrative crossing or rebound. Avoid inferring net flow from it.
+- For custom 3D, import gears or pendulum from engines/kit/mechanics.js.
+  The ideal swing ignores friction. Gears use tooth counts to set opposite
+  angular speeds. See tests/test_mechanics.py for alternate settings.
+
+
 - Use `detail` with an authorised photo, map, drawing or diagram and a
   normalised focus point. It tracks the leader through the zoom.
-- Use `film` with kick, cell, lava, section or flight_demo. Their nominal
-  durations are 4, 5, 10, 6 and 4 seconds. A longer turn holds the last pose.
+- Use `film` with kick, cell, lava, section, gears, pendulum or flight_demo. Their nominal
+  durations are 4, 5, 10, 6, 4, 5 and 4 seconds. A longer turn holds the last pose.
 - Use `model` with name plate for an orbit around out/sculta/plate.glb.
   See [Sculta](../engines/sculta.md) to create a new part. Any self-contained
   trusted GLB in the same folder works. Use a short lowercase slug.
@@ -54,7 +65,7 @@ readability instead of counting the number of effects.
 
 One coordinator owns the brief, timing, edits, registry and delivery.
 For complex work add a private jobs array. Each job has a unique name,
-kind (2d, 3d or fact), a short anonymous goal and a test. For example
+kind (2d, 3d, fact or education), a short anonymous goal and a test. For example
 
 ```json
 {"age":"junior","jobs":[
@@ -63,12 +74,12 @@ kind (2d, 3d or fact), a short anonymous goal and a test. For example
 ]}
 ```
 
-Run `python story.py --jobs lessons/personal_topic.json`. Review the
+Run `python factory.py split lessons/personal_topic.json`. Review the
 resulting cards for privacy. Where authorised, assign each independent
 card to a fresh agent without history. Run independent jobs in parallel.
 Only send a shared interface, the card and approved asset paths. Keep
 one owner per file. Do not delegate work that existing recipes already
-solve. Integrate once. Give a different critic the exported lesson.
+solve. Use `python factory.py join out/personal_topic-jobs` to check returned files. Inspect the evidence before integrating once. Give a different critic the exported lesson.
 
 ## Promotion checklist
 

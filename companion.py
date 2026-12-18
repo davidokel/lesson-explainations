@@ -10,12 +10,41 @@ def timestamp(t):
     return f"{minutes // 60:02d}:{minutes % 60:02d}:{seconds:02d}.{ms:03d}"
 
 
+def groups(line):
+    """Prefer a sentence boundary over an orphan in the last subtitle."""
+    words = line.split()
+    while words:
+        text = " ".join(words)
+        rows = textwrap.wrap(text, 38)
+        if len(rows) <= 2:
+            yield "\n".join(rows)
+            return
+        options = []
+        for i in range(1, min(len(words), 40)):
+            left = " ".join(words[:i])
+            block = textwrap.wrap(left, 38)
+            if len(block) > 2:
+                break
+            remaining = len(text) - len(left) - 1
+            cost = abs(len(left) - min(64, len(text) / 2))
+            if words[i - 1].endswith((".", "?", "!")):
+                cost -= 16
+            if min(remaining, len(left)) < 18:
+                cost += 100
+            options.append((cost, i, "\n".join(block)))
+        if not options:
+            yield from ("\n".join(rows[i : i + 2]) for i in range(0, len(rows), 2))
+            return
+        _, i, chunk = min(options)
+        yield chunk
+        words = words[i:]
+
+
 def captions(steps):
     result = ["WEBVTT", ""]
     for step in steps:
         for start, end, line in step.get("phrases", []):
-            rows = textwrap.wrap(line, 38)
-            chunks = ["\n".join(rows[i : i + 2]) for i in range(0, len(rows), 2)]
+            chunks = list(groups(line))
             weight = sum(map(len, chunks))
             t = start
             for chunk in chunks:

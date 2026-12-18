@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Motion</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151938;color:#fff8e9;font:17px/1.5 system-ui;margin:0 auto;padding:3vh 4vw;max-width:1024px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#aff1d5;font-weight:700}
+h1{font-size:clamp(20px,4vw,32px);margin:12px 0}
+video{background:#222b52;width:100%;display:block;aspect-ratio:16/9;border-radius:14px;max-height:63vh}
+button,select{color:#fff8e9;background:#343b61;font:bold 16px system-ui;padding:13px;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+#answer{background:#ffd55e;color:#151938}
+button:focus-visible{outline:3px solid #aff1d5}
+nav{margin:16px 0;justify-content:flex-start}
+aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#clue{margin-top:10px;color:#aff1d5}
+footer{margin:20px 0;font-size:15px}
+input{width:19px;height:19px;vertical-align:middle}
+
+#speech{color:#fff8e9;max-width:70ch;margin:12px auto;font-size:1.08rem}
+#practice{border-top:1px solid #495276;margin:32px 0;padding:26px 0}
+#practice h2{margin:.4em 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:20px 0}
+.days section,.adult{background:#222b52;padding:18px;border-radius:16px}
+.days h3{margin:0;color:#ffdc7f}
+ol{padding-left:1.4em}
+li+li{margin-top:24px}
+summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
+li details p{margin:0}
+#chapters{max-width:100%}
+.answerkey{display:none}
+@media print{
+ .answerkey{display:block;break-before:page} .days details{display:none}
+ body{background:white;color:black;padding:0}
+ body>*:not(article),article button,summary{display:none}
+ #practice{margin:0;padding:0;border:none}
+ .days section,.adult{background:none;padding:0}
+ a,.days h3,small{color:black}
+ li{break-inside:avoid}
+ details p{font-style:italic}
+}
+</style><style>@media screen{
+ body{background:#fff7ed;color:#202647}
+ small,a,summary,.days h3,#clue,#speech{color:#202647}
+ aside,.days section,.adult{background:color-mix(in srgb,#202647 8%,#fff7ed);border-radius:22px}
+ button,select,video{border-radius:22px}
+ #answer{background:#ffbc59;color:#142338}
+ }</style>
+<header><small>LESSON MOTION</small><small id="progress"></small></header>
+<h1 id="heading"></h1>
+<video id="movie" playsinline controls preload="metadata" src="clues.mp4"></video>
+<p id="speech" hidden></p>
+<aside id="waiting" hidden aria-live="polite">
+  Take your time. Show what happened using an object.
+  <div id="clue" hidden></div>
+</aside>
+<nav>
+<button id="answer" hidden>Show explanation</button>
+<button id="hint" hidden>Give me a hint</button>
+<button id="again">Replay this step</button>
+<button id="previous">Previous step</button>
+</nav>
+<footer>
+<label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
+<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
+<a download href="clues.mp4">Download MP4</a>
+</footer>
+<label>Replay a step <select id="chapters"></select></label>
+<section class="coaching"><h3>What would you like to practise?</h3><details><summary>What can a building tell us?</summary><p>Imagine an old school building. What might have happened inside? Can the walls tell you when lunch started?</p><button type="button" data-revisit="4">Replay Following the clues</button></details><details><summary>What can a written rule tell us?</summary><p>A sign says to leave muddy boots outside. What clue might show whether visitors followed the rule?</p><button type="button" data-revisit="8">Replay What the rule tells us</button></details><details><summary>How much can one find prove?</summary><p>Imagine nutshells in a kitchen bin. What could they suggest? Could they tell us who liked nuts best?</p><button type="button" data-revisit="11">Replay The kitchen mystery</button></details></section><details class="transcript"><summary>Read the transcript</summary><p><b>Teacher</b> Detective, can we work out a monk’s day? Imagine an early Irish monastery. See the church beside the tower?</p><p><b>Learner</b> I bet I know when the monks prayed there. At sunrise! Look at the sun behind the tower.</p><p><b>Teacher</b> Which could the old walls help us find? A place where monks prayed, or the exact time they prayed? Why?</p><p><b>Teacher</b> An artist chose where to put that sun. Now for a real clue. At Clonmacnoise, a monastery founded in the five hundreds, you can still see ruins of churches.</p><p><b>Teacher</b> Those ruins are evidence. That means clues from the past. A church is built for worship, so monks probably prayed there. But imagine moving their prayers from sunrise to noon. Would the walls change?</p><p><b>Learner</b> The walls would look exactly the same! Both times fit. Could we look for something the monks wrote?</p><p><b>Teacher</b> Imagine we found a rule from that monastery. I made this example up. Meet for prayer at sunrise. What does a rule tell us?</p><p><b>Teacher</b> Does the rule show that everyone came, or does it give a planned time? Explain your choice.</p><p><b>Learner</b> Our school starts at nine, but I was late yesterday! The rule gives a planned time. A monk could have been sick that morning.</p><p><b>Teacher</b> In our mystery, the church and the rule both point to prayer. I’d say the monks probably prayed here. We still need a clue about who turned up.</p><p><b>Teacher</b> Now you’re in charge. Imagine finding fish bones among kitchen scraps from the monks’ time. What might people have eaten there? Could you prove they ate it every Friday? Explain.</p><p><b>Teacher</b> Fish bones can be left over after cooking. Finding them with food scraps suggests people here may have eaten fish. The bones can’t tell us which day, or how often.</p><p><b>Learner</b> I’ve got a likely place for prayer and a possible meal. But the case of the missing timetable is still open!</p><p><b>Teacher</b> Tomorrow, try this new mystery. Imagine a rule saying, read after dinner. What does that tell us? Can you be sure everyone read? Tell someone why.</p></details><article id="practice"><small>AFTER THE LESSON</small>
+<h2>Can you explain it without notes?</h2>
+<p>Give a clue, explain what it suggests and say what is still uncertain.</p><p>Try each question aloud before opening the answer.</p>
+<div class="days"><section><h3>Tomorrow</h3><ol><li>What real clue survives at Clonmacnoise?<details><summary>Check the reasoning</summary><p>Church ruins survive. They suggest a place to pray because churches are built for worship.</p></details></li><li>Why was the sun a tricky clue?<details><summary>Check the reasoning</summary><p>An artist chose the time of day in the drawing. The same walls could stand at noon.</p></details></li><li>Imagine a rule saying ‘Read after dinner’. Did everyone read?<details><summary>Check the reasoning</summary><p>It gives a plan. Someone might have been ill, so we need more evidence about what happened.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>Imagine a worn stone step. What might have worn it down? Can you name who did it?<details><summary>Check the reasoning</summary><p>Many feet may have rubbed it down over time. The marks alone cannot identify each visitor.</p></details></li><li>A pot turns up in an old kitchen. What extra clue could help you work out what people cooked?<details><summary>Check the reasoning</summary><p>Food stuck inside the pot could tell us about ingredients. Its shape alone fits many meals.</p></details></li><li>Someone says every monk wrote books. Imagine finding one handwritten book. How would you answer?<details><summary>Check the reasoning</summary><p>Someone wrote it by hand. It could have been brought in, and one book cannot tell us what every monk did.</p></details></li></ol></section></div>
+<div class="answerkey"><h2>Answer guide</h2><h3>Tomorrow</h3><ol><li>Church ruins survive. They suggest a place to pray because churches are built for worship.</li><li>An artist chose the time of day in the drawing. The same walls could stand at noon.</li><li>It gives a plan. Someone might have been ill, so we need more evidence about what happened.</li></ol><h3>Next week</h3><ol><li>Many feet may have rubbed it down over time. The marks alone cannot identify each visitor.</li><li>Food stuck inside the pot could tell us about ingredients. Its shape alone fits many meals.</li><li>Someone wrote it by hand. It could have been brought in, and one book cannot tell us what every monk did.</li></ol></div><details class="adult"><summary>Parent guide</summary>
+<h3>A good explanation</h3><p>The church ruins suggest monks prayed there because a church is a place of worship. The same walls would stand whatever time they prayed.</p>
+<h3>Almost there</h3><p>“They were supposed to read, so everyone did.” They spotted the plan. Ask what evidence might show someone missed it.</p><h3>Listen for this mistake</h3><p>Treating a picture, building or rule as proof of exactly what happened each day.</p>
+<h3>If they get stuck, ask Codex</h3><p>Show me two different stories that fit the same old doorway. Ask me what extra clue would help me choose.</p></details>
+<p><a href="https://www.curriculumonline.ie/getmedia/4b95f9d8-a307-4ef0-bbf0-b3b9047f31f0/PSEC03a_History_Curriculum.pdf" rel="noreferrer">Primary History, 3rd and 4th classes · Using evidence, p. 40 · Early Christian Ireland, p. 48</a></p>
+<button onclick="window.print()">Print practice &amp; answers</button></article>
+<script>
+const steps=[{"start": 0.0, "end": 8.708333333333334, "stop": null, "title": "The missing timetable", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[0.25, 4.964666666666667, "Detective, can we work out a monk\u2019s day? Imagine an early Irish monastery."], [5.084666666666666, 6.855333333333333, "See the church beside the tower?"]]}, {"start": 8.708333333333334, "end": 17.041666666666668, "stop": null, "title": "My first theory", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[8.958333333333334, 10.814333333333334, "I bet I know when the monks prayed there."], [10.934333333333335, 13.366333333333333, "At sunrise! Look at the sun behind the tower."]]}, {"start": 17.041666666666668, "end": 28.666666666666668, "stop": 23.666666666666668, "title": "What can walls tell us?", "hint": "Imagine visiting the ruins after dark.", "followup": "Which parts of the picture could you still touch?", "speaker": "Teacher", "phrases": [[17.291666666666668, 23.414333333333335, "Which could the old walls help us find? A place where monks prayed, or the exact time they prayed? Why?"]]}, {"start": 28.666666666666668, "end": 41.375, "stop": null, "title": "An imagined view", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[28.916666666666668, 32.56466666666667, "An artist chose where to put that sun. Now for a real clue."], [32.684666666666665, 38.82866666666667, "At Clonmacnoise, a monastery founded in the five hundreds, you can still see ruins of churches."]]}, {"start": 41.375, "end": 56.5, "stop": null, "title": "Following the clues", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[41.625, 45.123666666666665, "Those ruins are evidence. That means clues from the past."], [45.24366666666667, 48.913, "A church is built for worship, so monks probably prayed there."], [49.033, 53.534333333333336, "But imagine moving their prayers from sunrise to noon. Would the walls change?"]]}, {"start": 56.5, "end": 64.83333333333333, "stop": null, "title": "Same walls", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[56.75, 58.62733333333333, "The walls would look exactly the same!"], [58.74733333333333, 61.67, "Both times fit. Could we look for something the monks wrote?"]]}, {"start": 64.83333333333333, "end": 75.95833333333333, "stop": null, "title": "A made-up rule", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[65.08333333333333, 69.45666666666666, "Imagine we found a rule from that monastery. I made this example up."], [69.57666666666667, 71.262, "Meet for prayer at sunrise."], [71.38199999999999, 72.81133333333332, "What does a rule tell us?"]]}, {"start": 75.95833333333333, "end": 86.625, "stop": 81.625, "title": "Meet for prayer at sunrise", "hint": "Think of a rule in school.", "followup": "Compare the school starting time with the roll call.", "speaker": "Teacher", "phrases": [[76.20833333333333, 81.371, "Does the rule show that everyone came, or does it give a planned time? Explain your choice."]]}, {"start": 86.625, "end": 97.33333333333333, "stop": null, "title": "What the rule tells us", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[86.875, 89.47766666666666, "Our school starts at nine, but I was late yesterday!"], [89.59766666666667, 93.18166666666667, "The rule gives a planned time. A monk could have been sick that morning."]]}, {"start": 97.33333333333333, "end": 110.04166666666667, "stop": null, "title": "Our theory so far", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[97.58333333333333, 100.86866666666666, "In our mystery, the church and the rule both point to prayer."], [100.98866666666666, 103.10066666666665, "I\u2019d say the monks probably prayed here."], [103.22066666666666, 105.482, "We still need a clue about who turned up."]]}, {"start": 110.04166666666667, "end": 125.75, "stop": 120.75, "title": "What meal? Every Friday? Why?", "hint": "Where were the bones found?", "followup": "What could you learn about a whole week from one bin?", "speaker": "Teacher", "phrases": [[110.29166666666667, 113.449, "Now you\u2019re in charge. Imagine finding fish bones"], [113.569, 115.72366666666667, "among kitchen scraps from the monks\u2019 time."], [115.84366666666668, 120.49433333333334, "What might people have eaten there? Could you prove they ate it every Friday? Explain."]]}, {"start": 125.75, "end": 139.25, "stop": null, "title": "The kitchen mystery", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[126.0, 128.432, "Fish bones can be left over after cooking."], [128.552, 132.69066666666666, "Finding them with food scraps suggests people here may have eaten fish."], [132.81066666666666, 135.60533333333333, "The bones can\u2019t tell us which day, or how often."]]}, {"start": 139.25, "end": 148.75, "stop": null, "title": "My detective report", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[139.5, 142.52933333333334, "I\u2019ve got a likely place for prayer and a possible meal."], [142.64933333333335, 145.27333333333334, "But the case of the missing timetable is still open!"]]}, {"start": 148.75, "end": 160.25, "stop": null, "title": "Tomorrow\u2019s mystery", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[149.0, 153.71466666666666, "Tomorrow, try this new mystery. Imagine a rule saying, read after dinner."], [153.83466666666666, 157.97333333333333, "What does that tell us? Can you be sure everyone read? Tell someone why."]]}];
+const el=id=>document.getElementById(id);
+const movie=el("movie");
+document.querySelectorAll('[data-revisit]').forEach(btn=>btn.onclick=()=>{
+ movie.scrollIntoView({block:"center"});go(steps[+btn.dataset.revisit].start+.01)
+});
+steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
+el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
+el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
+el("showSpeech").onchange=update;
+let printClosed=[];
+window.addEventListener("beforeprint",()=>{
+  printClosed=Array.from(document.querySelectorAll("details:not([open])"));
+  printClosed.forEach(d=>d.open=true);
+});
+window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
+let index=0, held=false, hintOpen=false;
+function hold(value){
+  held=value;
+  if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
+  el("waiting").hidden=el("answer").hidden=!value;
+  el("hint").hidden=!value||!steps[index].hint;
+  el("clue").hidden=true;
+}
+function update(){
+  if(movie.seeking)return;
+  const current=movie.currentTime;
+  let next=steps.findIndex(step=>current<step.end);
+  if(next<0)next=steps.length-1;
+  if(index!==next){index=next;hold(false)}
+  const step=steps[index];
+  if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
+  const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
+  el("speech").hidden=!el("showSpeech").checked;
+  el("speech").textContent=phrase ? step.speaker+" · "+phrase[2] : "";
+  el("progress").textContent="Step "+(index+1)+" of "+steps.length;
+  el("heading").textContent=step.title;
+  el("previous").disabled=index===0;
+  if(step.stop!==null && current>=step.stop && (el("auto").checked||hintOpen)){
+    if(!held){movie.pause();hold(true)}
+  }else{
+    if(held)hold(false);
+    const thinking=step.stop!==null && current>=step.stop;
+    el("answer").hidden=!thinking;
+    el("hint").hidden=!thinking||!step.hint;
+  }
+}
+function go(t){
+  hold(false);
+  movie.currentTime=t;
+  movie.play().catch(()=>{});
+}
+el("hint").onclick=()=>{const next=hintOpen&&steps[index].followup;hintOpen=true;movie.pause();hold(true);el("clue").textContent=next||steps[index].hint;el("clue").hidden=false;
+el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another hint"};
+el("again").onclick=()=>go(steps[index].start+.01);
+el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
+el("answer").onclick=()=>go(steps[index].end+.01);
+el("auto").onchange=update;
+el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
+movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
+movie.addEventListener("timeupdate",update);
+movie.addEventListener("seeked",update);
+update();
+</script>
+</html>

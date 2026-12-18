@@ -16,7 +16,15 @@ from kit import find, registry
 from practice import Practice
 from studio import STYLES
 
-FILMS = {"kick": 96, "cell": 120, "lava": 240, "section": 144, "flight_demo": 97}
+FILMS = {
+    "kick": 96,
+    "cell": 120,
+    "lava": 240,
+    "section": 144,
+    "flight_demo": 97,
+    "gears": 96,
+    "pendulum": 120,
+}
 
 
 def paint(fn, age, params, s, t):
@@ -208,6 +216,7 @@ if __name__ == "__main__":
             json.dumps({"show": "film", "name": "kick"}),
             "available:",
             ", ".join(FILMS),
+            "• gears: opposite rotation and 2:1 ratio • pendulum: swing and equilibrium",
         )
         print(
             'Orbit any self-contained out/sculta/NAME.glb with {"show":"model","name":"NAME","say":"..."}'

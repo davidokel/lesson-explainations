@@ -61,7 +61,7 @@ Cover diagnosis, prediction, misconception, guided application and transfer.
 A single good question can do two jobs. Write PRACTICE using practice.Practice
 (see lessons/sunlight_practice.py). Three short questions for tomorrow,
 three varied applications for next week, answers with reasons, model
-explanation, likely mistake and follow-up prompt. Explain any new terms.
+explanation, likely mistake, a partial answer with a coaching question in partial, and follow-up prompt. Explain any new terms.
 
 Use oral prompts for younger pupils, objects before symbols for primary
 maths, labelled mechanisms for Junior Cycle and course-specific applications

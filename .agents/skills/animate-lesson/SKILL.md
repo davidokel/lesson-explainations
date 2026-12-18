@@ -12,7 +12,9 @@ SCENES and PRACTICE remain available for original compositions. Keep one
 script and the same timing source. Default to local tools.
 
 For complex projects divide new components and specific research questions
-into separate job cards with `python story.py --jobs PATH`. Where permitted,
+into anonymous cards with `python factory.py split PATH`. Add an education
+card only for a hard misconception. Check `python factory.py join out/NAME-jobs`
+before integrating, then inspect the evidence and run tests. Where permitted,
 use fresh agents in parallel for independent cards. Only the coordinator
 loads the full brief. Integrate only after tests, a visual check and a second
 use case. Keep the final critic independent. No recursive delegation.
@@ -71,8 +73,8 @@ on the rendered MP4. Use one independent agent with fresh context when
 available and authorised. Prefer a capable low-cost reviewer only when
 model selection is permitted. Otherwise use the default reviewer. If
 delegation is unavailable, do a separate self-review and disclose it.
-Give only anonymised level, goal, reference and paths to the movie and its
--review folder. No nested reviews. Ask for up to four prioritised timestamped
+Use `python factory.py review out/NAME.mp4 "anonymous goal" "course source"`
+and send only the resulting card to the reviewer with no inherited history. No nested reviews. Ask for up to four prioritised timestamped
 findings with learner impact and fixes, under 180 words. Include all blockers.
 Apply the nine checks in QUALITY.md. Cover a pupil, teacher and animator's
 perspectives in that single pass. No automatic score or repeated polishing
@@ -91,7 +93,8 @@ rewrites. Check the printable guide and record findings locally. Record known
 agent calls and revision rounds in build.json. Leave unknown costs null. Disclose remaining limits
 and never claim listening, independent review or learning gains without evidence.
 
-After resolving blockers, run `python release.py out/NAME.mp4 --reviewer independent --notes "timestamp, correction and limits"`
+Resolve checks.txt first. Include "flags" and the disposition in notes when
+warnings remain. Use npm ci and Chromium for the phone player check. After resolving blockers, run `python release.py out/NAME.mp4 --reviewer independent --notes "0:00 actual correction, checks, flag disposition and limits"`
 using the actual file and evidence. Choose self for a self-review. This
 checks the pack and records the reviewed version privately. Rebuilds need
 fresh evidence. Keep all private outputs outside docs/. Prefer one combined
@@ -104,6 +107,6 @@ goes to the correct explanation. See coaching.py. Prioritise a sustained
 3D shot where it makes the mechanism clearer. Inspect actual frames and
 give the review agent only level, goal, output paths and unstable timestamps.
 
-For lessons using the local graphics tools run
-`node engines/check-player.mjs out/NAME.mp4` against the trusted final player.
-This exercises the 390px layout, pauses, both hints and replay links offline.
+Release tests the local player automatically. For explicitly approved public
+demos use publish_demo.py after independent review. Keep private work local.
+If local Codex JSONL usage is available, use meter.py as documented in README.

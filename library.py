@@ -6,7 +6,7 @@ from pathlib import Path
 from companion import captions, transcript
 from player import bundle
 
-PUBLIC = ("fractions", "diffusion", "sunlight", "volcanoes", "ridge", "heart")
+PUBLIC = ("fractions", "diffusion", "sunlight", "volcanoes", "ridge", "heart", "clues")
 
 
 def unchanged(movie):
@@ -25,7 +25,7 @@ def unchanged(movie):
         return False
 
 
-def build(root):
+def build(root, refresh=None):
     catalog = {}
     for name in PUBLIC:
         movie = root / (name + ".mp4")
@@ -38,6 +38,8 @@ def build(root):
             raise ValueError("Missing practice for " + name)
         support = re.search('<section class="coaching">.*?</section>', page, re.S)
         track = captions(steps)
+        if refresh and name != refresh and movie.with_suffix(".vtt").exists():
+            track = movie.with_suffix(".vtt").read_text()
         if len(track) > 10:
             movie.with_suffix(".vtt").write_text(track)
         if not unchanged(movie):

@@ -2,7 +2,10 @@
 
 from dataclasses import dataclass
 from math import atan2, cos, sin
-from motion import alternate, font
+
+from motion import alternate, font, text_face
+
+__all__ = ["STYLES", "Layout", "Style", "arrow", "camera", "font"]
 
 
 @dataclass(frozen=True)
@@ -13,15 +16,38 @@ class Style:
     size: int
     radius: int
     rounded: bool = False
+    wash: str = "#e0ebe9"
+    mark: str = "#006b66"  # high contrast on paper, unlike the highlight fill
+    reveal: float = 0.34
+
+    def face(self, text, size, width=None, minimum=36):
+        """Preserve the type hierarchy until a line needs fitting for mobile."""
+        for pts in range(size, min(size, minimum) - 1, -1):
+            face = text_face(pts, text) if self.rounded else alternate(pts)
+            if width is None or face.getlength(text) <= width:
+                return face
+        raise ValueError("Shorten this line for phone: " + text)
 
 
 STYLES = {
-    "early": Style("#fff7df", "#252649", "#ffd642", 54, 28, True),
-    "middle": Style("#fff7ed", "#202647", "#ffbc59", 48, 22, True),
-    "senior": Style("#effafa", "#113552", "#6cdcd2", 43, 14),
-    "junior": Style("#0a1927", "#f5fcff", "#ffda76", 39, 6),
-    "ty": Style("#16212e", "#ffffff", "#92e7db", 38, 4),
-    "leaving": Style("#f6f8fb", "#0d243b", "#6ad5cf", 38, 2),
+    "early": Style(
+        "#fff7df", "#252649", "#ffd642", 54, 28, True, "#ffdda5", "#803d72", 0.50
+    ),
+    "middle": Style(
+        "#fff7ed", "#202647", "#ffbc59", 48, 22, True, "#ffded1", "#913627", 0.44
+    ),
+    "senior": Style(
+        "#effafa", "#113552", "#6cdcd2", 43, 14, False, "#cceae7", "#006b66", 0.38
+    ),
+    "junior": Style(
+        "#0a1927", "#f5fcff", "#ffda76", 39, 6, False, "#193754", "#ffda76", 0.32
+    ),
+    "ty": Style(
+        "#16212e", "#ffffff", "#92e7db", 38, 4, False, "#193d42", "#92e7db", 0.30
+    ),
+    "leaving": Style(
+        "#f6f8fb", "#0d243b", "#6ad5cf", 38, 2, False, "#e4eaf3", "#254ea3", 0.26
+    ),
 }
 
 
@@ -58,7 +84,7 @@ class Layout:
 
     def label(self, text, x, y, anchor=None, focus=False, size=None):
         p = self.style
-        face = (font if p.rounded else alternate)(size or p.size)
+        face = p.face(text, size or p.size)
         w = face.getlength(text) / 2 + 19
         h = face.size * 0.78
         x = max(32 + w, min(1248 - w, x))
@@ -82,10 +108,22 @@ class Layout:
             if anchor:
                 u, v = anchor
                 end = (max(l, min(r, u)), max(t, min(b, v)))
-                d.line([anchor, end], "#102135", 8)
+                d.line([anchor, end], "#102135", 9)
                 d.line([anchor, end], p.accent, 4)
-                d.ellipse((u - 7, v - 7, u + 7, v + 7), p.accent)
-            d.rounded_rectangle(box, p.radius, p.accent if focus else p.paper)
+                radius = 12 if p.rounded else 9
+                d.ellipse(
+                    (u - radius, v - radius, u + radius, v + radius),
+                    p.accent,
+                    "#102135",
+                    3,
+                )
+            d.rounded_rectangle(
+                box,
+                p.radius,
+                p.accent if focus else p.paper,
+                "#102135" if focus else p.mark,
+                3 if p.rounded else 2,
+            )
             d.text(
                 (x, cy),
                 text,

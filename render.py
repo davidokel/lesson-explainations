@@ -50,10 +50,11 @@ def main():
     if not args.lesson.isidentifier():
         parser.error("Provide a lesson module name")
     start = perf_counter()
-    story_path=Path('lessons')/(args.lesson+'.json')
+    story_path = Path("lessons") / (args.lesson + ".json")
     if story_path.is_file():
-        from story import load,check
-        module=load(story_path)
+        from story import check, load
+
+        module = load(story_path)
         check(module)
     else:
         module = importlib.import_module("lessons." + args.lesson)
@@ -69,6 +70,7 @@ def main():
     from film import prepare
 
     prepare(module, stats)
+    prepared = perf_counter()
     audio = None
     name = args.lesson
     if args.recordings:
@@ -115,15 +117,19 @@ def main():
     bundle(video)
     review = packet(scenes, video, FPS, voiced=audio is not None)
     from direction import notes
+    from preflight import scan
 
-    checks = notes(scenes, age)
+    checks = notes(scenes, age) + scan(scenes)
     if checks:
         with (review / "checks.txt").open("a") as f:
             f.write("\n" + "\n".join(checks))
     stats.update(
+        lesson=args.lesson,
+        voiced=audio is not None,
         practice=bool(practice),
         runtime_seconds=round(timeline(scenes, FPS)[-1]["end"], 2),
-        voice_seconds=round(voiced - start, 2),
+        prepare_seconds=round(prepared - start, 2),
+        voice_seconds=round(voiced - prepared, 2),
         render_seconds=round(rendered - voiced, 2),
         build_seconds=round(perf_counter() - start, 2),
         agent_calls=None,
@@ -154,6 +160,9 @@ def main():
         ):
             if field in observed:
                 stats[field] = observed[field]
+    from release import fingerprint
+
+    stats["export_sha256"] = fingerprint(video)
     report.write_text(json.dumps(stats, indent=2) + "\n")
     print(
         f"Created {video} and player ZIP. Reused {stats['shots_reused']}/{len(scenes)} shots. See {report}."

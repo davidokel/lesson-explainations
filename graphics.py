@@ -5,15 +5,32 @@ from math import ceil
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from motion import alternate, ease
-from studio import STYLES
+from effects import gradient
+from motion import ease
+from studio import STYLES, arrow
+
+
+def page(stage, age, title):
+    """One visual hierarchy across text, sequences and quantitative diagrams."""
+    p = STYLES[age]
+    stage.image.paste(gradient(p.paper, p.wash))
+    d = stage.d
+    face = p.face(title, p.size + 8, 1140, 44)
+    if age in ("early", "middle", "senior"):
+        d.text((640, 63), title, anchor="mm", fill=p.ink, font=face)
+        d.rounded_rectangle((568, 106, 712, 117), 5, p.mark)
+    else:
+        d.rectangle((64, 42, 73, 90), p.mark)
+        d.text((95, 63), title, anchor="lm", fill=p.ink, font=face)
+        d.line((64, 109, 1216, 109), p.mark, 2)
+    return p.ink, p.mark
 
 
 @lru_cache(24)
 def _card(age, heading, lines):
     p = STYLES[age]
-    face = alternate(max(40, p.size))
-    small = alternate(29)
+    face = p.face("".join(lines), max(40, p.size))
+    small = p.face(heading, max(34, p.size - 10))
     width = (
         ceil(max(small.getlength(heading), *(face.getlength(s) for s in lines))) + 88
     )
@@ -22,19 +39,20 @@ def _card(age, heading, lines):
     if width > 1140 or height > 500:
         raise ValueError("Split this annotation into shorter cues")
     panel = Image.new("RGBA", (width + 56, height + 56))
-    r = max(10, p.radius)
+    r = p.radius
     ImageDraw.Draw(panel).rounded_rectangle(
-        (28, 38, width + 28, height + 38), r, "#06152878"
+        (28, 38, width + 28, height + 38), r, "#06152888"
     )
-    panel = panel.filter(ImageFilter.GaussianBlur(12))
+    panel = panel.filter(ImageFilter.GaussianBlur(10))
     d = ImageDraw.Draw(panel)
-    d.rounded_rectangle(
-        (28, 28, width + 28, height + 28), r, "#09233df5", "#ffffff4d", 2
-    )
-    d.rounded_rectangle((52, 55, 59, 83), 3, p.accent)
-    d.text((78, 68), heading, font=small, anchor="lm", fill=p.accent)
+    d.rounded_rectangle((28, 28, width + 28, height + 28), r, p.paper, p.mark, 3)
+    if p.rounded:
+        d.ellipse((48, 53, 74, 79), p.accent, p.mark, 3)
+    else:
+        d.rectangle((53, 49, 61, 83), p.mark)
+    d.text((84, 65), heading, font=small, anchor="lm", fill=p.mark)
     for i, s in enumerate(lines):
-        d.text((58, 114 + i * spacing), s, anchor="lm", font=face, fill="#fcfdff")
+        d.text((58, 118 + i * spacing), s, anchor="lm", font=face, fill=p.ink)
     return panel
 
 
@@ -49,11 +67,12 @@ def cue(stage, t, heading, *lines, age="senior", corner="ne", at=0):
     if corner == "sc":
         x = (1280 - card.width) // 2
     y = 620 - card.height if "s" in corner else 10
-    f = ease((t - at) / 0.34)
+    p = STYLES[age]
+    f = ease((t - at) / p.reveal)
     if f < 1:
         card = card.copy()
         card.putalpha(card.getchannel("A").point(lambda x: round(f * x)))
-    stage.image.paste(card, (x, round(y + 12 * (1 - f))), card)
+    stage.image.paste(card, (x, round(y + p.radius * (1 - f))), card)
 
 
 def trail(stage, points, progress, colour="#ffd26a", radius=8):
@@ -70,40 +89,44 @@ def motion_plot(stage, points, progress, heading, note, *, age="junior", focus=N
     """Draw a moving, equally sampled path in an undistorted side elevation."""
     from math import floor
 
-    from effects import gradient
-    from studio import arrow
-
     if len(points) < 2:
         raise ValueError("Sample at least two positions")
     xs, ys = zip(*points)
     dx, dy = max(xs) - min(xs), max(ys) - min(ys)
     if dx == dy == 0:
         raise ValueError("Static path")
-    scale = min(1020 / max(dx, 1e-9), 326 / max(dy, 1e-9))
+    scale = min(1020 / max(dx, 1e-9), 302 / max(dy, 1e-9))
     path = [
         (640 + (x - (max(xs) + min(xs)) / 2) * scale, 468 - (y - min(ys)) * scale)
         for x, y in points
     ]
-    warm = STYLES[age].accent
-    stage.image.paste(gradient("#071e37", "#154362"))
+    style = STYLES[age]
+    ink, mark = page(stage, age, heading)
     d = stage.d
-    d.text((640, 63), heading, font=alternate(44), fill="#f6f9ff", anchor="mm")
-    for y in range(148, 480, 64):
-        d.line((65, y, 1215, y), "#254b67", 2)
-    d.line((64, 482, 1216, 482), "#82a4b6", 3)
+    grid = Image.blend(
+        Image.new("RGB", (1, 1), style.wash), Image.new("RGB", (1, 1), ink), 0.19
+    ).getpixel((0, 0))
+    if not style.rounded:
+        for y in range(166, 480, 63):
+            d.line((65, y, 1215, y), grid, 2)
+    d.line((64, 482, 1216, 482), ink, 3)
     f = max(0, min(1, progress)) * (len(path) - 1)
     k = min(len(path) - 2, floor(f))
     p = tuple(a + (b - a) * (f - k) for a, b in zip(path[k], path[k + 1]))
     for x, y in path[: k + 1]:
-        d.line((x, y, x, 481), "#55809a", 2)
-    d.line(path[: k + 1] + [p], fill="#71d9de", width=5, joint="curve")
-    trail(stage, path, progress, warm, 11)
+        d.line((x, y, x, 481), grid, 3)
+    d.line(
+        path[: k + 1] + [p], fill=mark, width=8 if style.rounded else 5, joint="curve"
+    )
+    trail(stage, path, progress, style.accent, 13 if style.rounded else 11)
     x, y = p
-    for radius, c in [(21, "#ffffff"), (15, warm)]:
+    for radius, c in [(style.size * 0.55, ink), (style.size * 0.42, style.accent)]:
         d.ellipse((x - radius, y - radius, x + radius, y + radius), c)
     if focus is not None and f >= focus:
         x, y = path[focus]
-        d.ellipse((x - 28, y - 28, x + 28, y + 28), outline=warm, width=4)
-        arrow(d, (x + 34, y), (x + 227, y), warm, 7)
-    d.rounded_rectangle((70, 520, 1210, 606), 18, "#09243c")
-    d.text((640, 562), note, font=alternate(36), fill="#ffffff", anchor="mm")
+        d.ellipse((x - 28, y - 28, x + 28, y + 28), outline=mark, width=4)
+        arrow(d, (x + 34, y), (min(x + 227, 1225), y), mark, 7)
+    d.rounded_rectangle((70, 520, 1210, 606), style.radius, style.paper, mark, 3)
+    d.text(
+        (640, 562), note, font=style.face(note, style.size, 1080), fill=ink, anchor="mm"
+    )

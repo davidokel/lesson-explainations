@@ -47,5 +47,9 @@ def find(words):
     ][:5]
 
 
+from . import artifact as artifact
 from . import coast as coast
 from . import diagrams as diagrams
+from . import heritage as heritage
+from . import lens as lens
+from . import timeview as timeview
