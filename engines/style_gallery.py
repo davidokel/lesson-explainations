@@ -1,10 +1,13 @@
-"""Rebuild assets/style/gallery.jpg: real approved frames beside deliberate failures.
+"""Rebuild assets/style/gallery.jpg: cinematic 3D frames beside the failures they avoid.
 
-Good frames come from the reviewed public lessons in docs/. Bad frames are drawn
-here with the same tools so the contrast is fair. Run from the repository root:
+Good frames are rendered from the trusted Three.js films in engines/ (the same
+ones the volcano and heart lessons use) with kit labels on real geometry, or
+taken from the reviewed heart lesson. Bad frames are drawn with the same tools
+so the contrast is fair. Needs `npm ci` and Chromium. From the repository root:
     python engines/style_gallery.py
 """
 
+import os
 import subprocess
 import sys
 from io import BytesIO
@@ -14,49 +17,113 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from graphics import page
-from kit.diagrams import compare
-from motion import Stage, font
-from studio import STYLES, arrow
+from graphics import cue, page  # noqa: E402
+from motion import Stage, font  # noqa: E402
+from studio import STYLES, Layout, arrow  # noqa: E402
 
 W, H, CAPTION = 600, 338, 86
-
-# principle, (video, seconds, why it works), why the failure fails
-ROWS = [
-    (
-        "Show the mechanism, not a chain of boxes",
-        ("ridge", 99.0, "Junior Cycle. One marked piece of rock rises; arrows show pressure falling."),
-        "Boxes and arrows name the steps but show no cause. A child can recite it without understanding.",
-    ),
-    (
-        "A question must not leak its answer",
-        ("fractions", 15.1, "Fourth class. Both cuts have equal weight while the timer runs."),
-        "Tick and highlight on B during thinking time. The learner copies instead of reasons.",
-    ),
-    (
-        "Few labels, large, attached to the thing",
-        ("heart", 11.8, "Fifth class. Two labels with leaders to real parts of a detailed form."),
-        "Ten tiny floating labels. Unreadable on a phone, and nothing says which part moves.",
-    ),
-    (
-        "Art direction matches the learner's age",
-        ("ridge", 49.5, "Junior Cycle. Accurate documentary map, restrained type, plates named."),
-        "A smiling cartoon volcano for a 14-year-old. Patronising, and the shape teaches nothing.",
-    ),
-    (
-        "Objects before symbols, kept side by side",
-        ("fractions", 75.4, "Fourth class. The same cakes stay visible as 1/2 and 2/4 appear."),
-        "Bare notation with no object. Nothing shows that the two amounts are the same.",
-    ),
-]
+CHROME = "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome"
 
 
-def frame(video, seconds):
+def film(slug, frames, index):
+    """One frame of a 3D film, rendered fresh at full quality."""
+    env = dict(os.environ)
+    if "CHROME_PATH" not in env and Path(CHROME).is_file():
+        env["CHROME_PATH"] = CHROME
+    subprocess.run(["node", "engines/film.mjs", slug, str(frames), str(index)],
+                   check=True, env=env, capture_output=True)
+    return Image.open(f"out/{slug}-{frames}/preview.jpg").convert("RGB").resize((1280, 720))
+
+
+def video(name, seconds):
     data = subprocess.check_output(
-        ["ffmpeg", "-v", "error", "-ss", str(seconds), "-i", f"docs/{video}.mp4",
+        ["ffmpeg", "-v", "error", "-ss", str(seconds), "-i", f"docs/{name}.mp4",
          "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"]
     )
     return Image.open(BytesIO(data)).convert("RGB")
+
+
+def staged(image):
+    s = Stage("#000")
+    s.image.paste(image)
+    s.phrases = ()
+    return s
+
+
+def cutaway():
+    s = staged(film("section", 144, 45))
+    layout = Layout(s, "junior")
+    layout.label("Crust", 300, 400, anchor=(420, 340))
+    layout.label("Hot mantle", 1090, 640, anchor=(800, 560))
+    cue(s, 5, "Change the view", "Cut the island open", age="junior", corner="nw")
+    return s.image
+
+
+def eruption():
+    s = staged(film("lava", 240, 100))
+    layout = Layout(s, "junior")
+    layout.label("Vent", 360, 160, anchor=(640, 150))
+    layout.label("Lava flow", 1020, 470, anchor=(770, 440))
+    return s.image
+
+
+def heart():
+    return video("heart", 11.8)
+
+
+def kick(leak=False):
+    s = staged(film("flight_demo", 97, 80))
+    cue(s, 5, "Your turn", "Where will it land?", age="junior", corner="nw")
+    layout = Layout(s, "junior")
+    for name, x, y, focus in (("A", 1150, 590, leak), ("B", 995, 600, False)):
+        s.d.ellipse((x - 16, y - 8, x + 16, y + 8), "#ffda76" if focus else "#f5fcff", "#102135", 3)
+        layout.label(name + (" is right" if focus else ""), x, y - 70, anchor=(x, y), focus=focus)
+    s.pause(1.2, 4)
+    return s.image
+
+
+def gears():
+    s = staged(film("gears", 96, 30))
+    layout = Layout(s, "middle")
+    layout.label("36 teeth: 1 turn", 210, 60, anchor=(330, 170))
+    layout.label("18 teeth: 2 turns", 1090, 110, anchor=(1040, 215))
+    layout.label("36 : 18 = 2 : 1", 1120, 588, focus=True)
+    return s.image
+
+
+# principle, good-frame builder, why it works, why the failure fails
+ROWS = [
+    (
+        "Change the view to expose the mechanism",
+        cutaway, "section 3D",
+        "Junior Cycle. The island splits open: surface and inside stay linked in one object.",
+        "Boxes and arrows name the steps but show no cause. A child can recite it without understanding.",
+    ),
+    (
+        "A real, age-true setting",
+        eruption, "lava 3D",
+        "Junior Cycle. A lit, deep landscape a teenager respects, with two anchored labels.",
+        "A smiling cartoon volcano for a 14-year-old. Patronising, and the shape teaches nothing.",
+    ),
+    (
+        "Few labels, large, attached to the thing",
+        heart, "heart lesson 12s, cell 3D",
+        "Fifth class. Two labels with leaders to real parts of a detailed form.",
+        "Ten tiny floating labels. Unreadable on a phone, and nothing says which part moves.",
+    ),
+    (
+        "A question must not leak its answer",
+        kick, "flight_demo 3D",
+        "Both landing spots look identical while the timer runs. The traced path is the evidence.",
+        "The same shot with A highlighted and marked right. The learner copies instead of reasoning.",
+    ),
+    (
+        "Objects first, then symbols beside them",
+        gears, "gears 3D",
+        "Middle primary. Teeth and turns are countable on the object before the ratio appears.",
+        "Bare notation with no object. Nothing shows where 2 : 1 comes from.",
+    ),
+]
 
 
 def boxes():
@@ -73,10 +140,7 @@ def boxes():
 
 
 def leak():
-    s = Stage("#000")
-    compare(s, 6, "middle", "Which cut shares the cake fairly?", ["Cut A", "Cut B"], answer=1)
-    s.pause(1.2, 3)
-    return s.image
+    return kick(leak=True)
 
 
 def tiny():
@@ -110,8 +174,8 @@ def cartoon():
 
 def notation():
     s = Stage("#000")
-    ink, mark = page(s, "middle", "Equivalent fractions")
-    s.d.text((640, 360), "1/2 = 2/4", fill=ink, font=font(110), anchor="mm")
+    ink, mark = page(s, "middle", "Gear ratios")
+    s.d.text((640, 360), "2 : 1", fill=ink, font=font(130), anchor="mm")
     return s.image
 
 
@@ -136,14 +200,14 @@ def cell(image, title, text, good):
 
 
 def build(path=Path("assets/style/gallery.jpg")):
-    bad = [boxes(), leak(), tiny(), cartoon(), notation()]
+    bad = [boxes(), cartoon(), tiny(), leak(), notation()]
     head = 56
     sheet = Image.new("RGB", (2 * W + 36, len(ROWS) * (H + CAPTION + head) + 12), "#f2f4f6")
     d = ImageDraw.Draw(sheet)
-    for i, ((principle, (video, t, why), fault), wrong) in enumerate(zip(ROWS, bad)):
+    for i, ((principle, good, source, why, fault), wrong) in enumerate(zip(ROWS, bad)):
         y = i * (H + CAPTION + head) + 12
         d.text((12, y + 10), f"{i + 1}. {principle}", fill="#0d243b", font=font(28))
-        sheet.paste(cell(frame(video, t), f"DO  ({video} {t:.0f}s)", why, True), (12, y + head))
+        sheet.paste(cell(good(), f"DO  ({source})", why, True), (12, y + head))
         sheet.paste(cell(wrong, "DON'T", fault, False), (W + 24, y + head))
     path.parent.mkdir(exist_ok=True)
     sheet.save(path, quality=84, optimize=True)

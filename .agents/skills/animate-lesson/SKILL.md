@@ -16,7 +16,9 @@ craft, not more effects or a longer film.
 
 Read [DIRECTION.md](../../../DIRECTION.md) for this age and subject. Study
 [the style gallery](../../../assets/style/gallery.jpg): five principles, each a
-real approved frame beside the failure it avoids.
+cinematic 3D frame beside the failure it avoids. Match or beat it. Where space,
+scale or a real setting matters, give the central mechanism a 3D shot (see the
+Three.js section of DIRECTION.md) and spend the effort there first.
 
 - Write the final unfamiliar question and its acceptable reasoning before any
   other shot.

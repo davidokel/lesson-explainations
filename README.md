@@ -210,7 +210,7 @@ Before rendering, `python factory.py learner` and `python factory.py listen`
 write cards for stand-in viewers: a simulated child who meets each question in
 order, and a narration-only listener. After rendering, `python factory.py muted`
 makes a sound-off contact sheet. See [style gallery](assets/style/gallery.jpg)
-for approved frames beside common failures. Accurate maps of Ireland and Europe
+for cinematic 3D frames beside common failures. Accurate maps of Ireland and Europe
 come from the `ireland` recipe (`python engines/geo_ireland.py` rebuilds its data).
 
 After reviewing an export, use `python release.py --help` to record evidence

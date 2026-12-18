@@ -7,12 +7,15 @@ worth the second it is on screen.
 ## See what good looks like
 
 Open [assets/style/gallery.jpg](assets/style/gallery.jpg) before designing.
-It pairs real approved frames with the failures they avoid: a visible mechanism
-instead of a chain of boxes, questions that do not leak, few large anchored
-labels, art direction that fits the age, and objects kept beside symbols.
-Approved exemplars exist so far for 4th class, 5th class and Junior Cycle.
-The first early-primary, TY and Leaving Cert lessons to pass independent
-review should add a row (`python engines/style_gallery.py`).
+Each DO frame is a lit, deep 3D render from the films in `engines/` (section,
+lava, cell, flight_demo, gears) with kit labels on the real geometry, beside the
+failure it avoids: a chain of boxes, a patronising cartoon, tiny floating
+labels, a leaked answer, bare notation. That is the standard. Wherever space,
+scale or a real setting matters, the central mechanism of a lesson deserves a
+3D shot at this level: real light, depth, one tracked object and a camera move
+the explanation motivates. Use 2D where it is genuinely clearer, such as graphs,
+text and precise diagrams, never as the cheaper default. When a lesson produces
+a better frame than one in the gallery, replace it (`python engines/style_gallery.py`).
 
 Use studio.Layout(stage, AGE).label(text, x, y, anchor=(u,v)) for tracked,
 collision-checked labels on a 1280×720 full_bleed turn. Reuse one Layout per
