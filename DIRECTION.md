@@ -1,5 +1,19 @@
 # Choose one stage and one relevant visual technique
 
+Aim for frames a child would pause to look at and a teacher would screenshot
+for their own class. Every frame should be accurate, readable on a phone and
+worth the second it is on screen.
+
+## See what good looks like
+
+Open [assets/style/gallery.jpg](assets/style/gallery.jpg) before designing.
+It pairs real approved frames with the failures they avoid: a visible mechanism
+instead of a chain of boxes, questions that do not leak, few large anchored
+labels, art direction that fits the age, and objects kept beside symbols.
+Approved exemplars exist so far for 4th class, 5th class and Junior Cycle.
+The first early-primary, TY and Leaving Cert lessons to pass independent
+review should add a row (`python engines/style_gallery.py`).
+
 Use studio.Layout(stage, AGE).label(text, x, y, anchor=(u,v)) for tracked,
 collision-checked labels on a 1280×720 full_bleed turn. Reuse one Layout per
 frame. Set AGE in the lesson module. Include studio.py and any assets in
@@ -19,7 +33,8 @@ a tracked detail and arrow(draw, from_point, to_point, colour) for motion.
 
 Keep teenage styling when simplifying prerequisites. Match voice, cover,
 questions and practice to the same audience. Geography links accurate
-locations to oriented sections. Biology tracks the same structure across
+locations to oriented sections; use the `ireland` recipe for any Irish or
+European map, because its outlines and places are tested. Biology tracks the same structure across
 scales. Maths conserves quantities across transformations. History dates
 and attributes sources. Languages link sound to meaning. English ties
 claims to highlighted evidence. Choose a visible invariant for any subject.

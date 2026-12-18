@@ -44,6 +44,12 @@ readability instead of counting the number of effects.
   angular speeds. See tests/test_mechanics.py for alternate settings.
 
 
+- `ireland` draws accurate Natural Earth outlines of Ireland (26 counties,
+  Northern Ireland, provinces, loughs, the Shannon) or Europe. Highlight a
+  county, province or country, pin curated places or `[label, lat, lon]`,
+  trace a `route` on the second phrase, and use `"lang":"ga"` for Irish names.
+  It shows a scale bar and north arrow. Natural Earth has no county lines
+  inside Northern Ireland, so Ulster highlights it whole.
 - Use `detail` with an authorised photo, map, drawing or diagram and a
   normalised focus point. It tracks the leader through the zoom.
 - Use `film` with kick, cell, lava, section, gears, pendulum or flight_demo. Their nominal

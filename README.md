@@ -206,6 +206,13 @@ illustrative. The [Geography specification](https://www.curriculumonline.ie/getm
 covers formation and distribution in outcome 1.1. The heart example extends
 the primary Science human life strand with a simplified double circuit.
 
+Before rendering, `python factory.py learner` and `python factory.py listen`
+write cards for stand-in viewers: a simulated child who meets each question in
+order, and a narration-only listener. After rendering, `python factory.py muted`
+makes a sound-off contact sheet. See [style gallery](assets/style/gallery.jpg)
+for approved frames beside common failures. Accurate maps of Ireland and Europe
+come from the `ireland` recipe (`python engines/geo_ireland.py` rebuilds its data).
+
 After reviewing an export, use `python release.py --help` to record evidence
 and index reviewed files privately under out. Costs in build.json are unknown
 unless the runtime actually supplies them. Reusable shot caches invalidate

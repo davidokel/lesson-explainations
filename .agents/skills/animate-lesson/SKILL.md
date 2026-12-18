@@ -1,112 +1,130 @@
 ---
 name: animate-lesson
-description: Produce and review a narrated animation and player for a family lesson. Use after plan-lesson, including when a parent only asks for understanding.
+description: Produce, rehearse and review a narrated animation and player for a family lesson. Use after plan-lesson, including when a parent only asks for understanding.
 ---
 
-# One coordinator, focused specialists and an independent review
+# Make the picture do the explaining
 
-Use the parent brief. Search `python story.py ACTION` before writing code.
-Prefer a short lessons/personal_topic.json using existing recipes. See
-kit/README.md for fields, build and promotion. Python modules exporting
-SCENES and PRACTICE remain available for original compositions. Keep one
-script and the same timing source. Default to local tools.
+The standard: a child watching with the sound off can see *why* it happens, and
+a child listening with eyes elsewhere can hear why. Every shot either moves the
+reasoning forward or gives time to think. Hold each shot to the bar of the best
+science and history explainers you have seen, then ask what would make it
+clearer still for this one child. Ambition here means clarity, honesty and
+craft, not more effects or a longer film.
 
-For complex projects divide new components and specific research questions
-into anonymous cards with `python factory.py split PATH`. Add an education
-card only for a hard misconception. Check `python factory.py join out/NAME-jobs`
-before integrating, then inspect the evidence and run tests. Where permitted,
-use fresh agents in parallel for independent cards. Only the coordinator
-loads the full brief. Integrate only after tests, a visual check and a second
-use case. Keep the final critic independent. No recursive delegation.
+## 1. Direct the hardest shot first
 
-## Direct the hard shot first
+Read [DIRECTION.md](../../../DIRECTION.md) for this age and subject. Study
+[the style gallery](../../../assets/style/gallery.jpg): five principles, each a
+real approved frame beside the failure it avoids.
 
-Read DIRECTION.md. Write the final unfamiliar challenge and acceptable reasoning first. Prototype one hard transition before a full render. Keep each specialist focused on its acceptance check. Reuse verified extracts and cached pure shots. Never load FACTORY-PLAN.md in routine production.
+- Write the final unfamiliar question and its acceptable reasoning before any
+  other shot.
+- Sketch the key transformation at phone size. Establish a real setting, change
+  perspective to expose the mechanism, then return to the original puzzle.
+  Track one object across every change of view.
+- Prototype that one transition before a full render, and compare it with
+  `assets/benchmarks.jpg`. A row of arrows alone rarely explains a process.
+  For humanities, animate a map, timeline, source comparison or evidence in a
+  sentence. For any place in Ireland or Europe, use the `ireland` recipe: its
+  outlines and places are accurate and tested. Never draw Ireland by hand.
+- Hold details still for inspection. No decorative motion during thinking time.
 
-Sketch the key transformation at phone size. Can someone see why it happens
-with the sound off? Establish a real setting, change perspective to expose
-the mechanism, then return to the original puzzle. Compare the key shots
-with assets/benchmarks.jpg (sealed can and tomato). A row of arrows alone
-rarely explains a process. For humanities, animate a map, timeline, source
-comparison or evidence in a sentence. Hold details still for inspection.
+*Why:* the hardest shot decides whether the lesson works. Finding out it fails
+after a full render wastes the most effort of anything in this pipeline.
 
-Use visuals.py for camera, map routes, timelines, graphs, moving terms,
-molecules and wheels. Choose the clearest renderer per shot. See effects.py for paths, depth and
-cutaways, media.py for clips, lessons/sunlight.py for scale changes. Consult
-only the needed section of TOOLS.md for Three.js, Manim, SVG, GSAP, Remotion
-or another medium. For linked physics and graphs try engines/bounce.js. Use 3D where space matters. Preserve quantities, contrast,
-direction and scale cues. No irrelevant motion during thinking time.
+## 2. Build from the kit
 
-## Direct the voices
+Search `python story.py ACTION`. Prefer a short `lessons/personal_topic.json`
+built from existing recipes (fields, build and promotion are in
+[kit/README.md](../../../kit/README.md)). Use a Python module exporting SCENES and
+PRACTICE for an original composition. Keep one script and one timing source.
 
-Use dialogue.turn(title, paint, text, learner=True) for the curious second
-voice and omit learner for the teacher. Default to two voices. Let the learner
-raise a plausible doubt, question a hard transition and explain the result
-in their own words. Match age and tone. Avoid filler, forced banter and
-answer spoilers. Honour single-voice or silent requests. Use verified voices
-for other languages. Mark option names [[A]] and [[B]]. See README for per-turn speed,
-PRONUNCIATIONS and --recordings for local alternatives.
+Choose the clearest renderer for each shot: `visuals.py` for camera, routes,
+timelines, graphs, moving terms, molecules and wheels; `effects.py` for paths,
+depth and cutaways; `media.py` for clips; `lessons/sunlight.py` for changes of
+scale; `engines/bounce.js` for linked physics and graphs; 3D wherever space
+matters. Read only the needed section of [TOOLS.md](../../../TOOLS.md). Keep
+quantities, contrast, direction and scale cues true across every cut.
 
-Separate important phrases with a literal ` | ` and use stage.beat(1, fallback)
-to start an action with the second phrase. Use DRAWING_INPUTS and unique
-visual_key values as documented in README for reusable shots.
+For a complex lesson, split new components and disputed facts into anonymous
+cards with `python factory.py split PATH` and check returns with
+`python factory.py join out/NAME-jobs`. Where authorised, run independent cards
+in parallel with fresh agents. Integrate only after tests, a visual check and a
+second use case. No recursive delegation.
 
-Give viewer questions think=3, 4 or 5 seconds and hint="..." without leaking
-the answer. Keep them legible through the shrinking timer. The following
-shot explains the reasoning. Check speech against movement after synthesis.
+## 3. Direct the voices
+
+Use `dialogue.turn(title, paint, text, learner=True)` for the curious second
+voice; omit `learner` for the teacher. Default to two voices. The learner raises
+a plausible doubt, questions the hardest step and finally explains the result
+in their own words. Match age and tone. No filler, forced banter or spoiled
+answers. Honour single-voice or silent requests, and use verified voices for
+other languages. Mark option names `[[A]]` and `[[B]]`.
+
+Separate important phrases with a literal ` | ` and start actions on them with
+`stage.beat(1, fallback)`. Questions get `think=3`, `4` or `5` seconds and a
+hint that does not leak the answer, and the next shot explains the reasoning.
 Use stable end frames, 1280×720, large labels, redundant shape cues and a
-clear bottom 80 px. Do not rely on sound or colour alone for key facts.
+clear bottom 80 px. Never carry a key fact by sound or colour alone. Per-turn
+speed, PRONUNCIATIONS, DRAWING_INPUTS, `visual_key` and `--recordings` are in
+the README.
 
-## Produce and check
+## 4. Rehearse before rendering
 
-Use Python 3.10+, Pillow and FFmpeg. For English use the README voice setup
-once, then run `python render.py personal_topic`.
-The local cache reuses unchanged lines. If speech fails, adapt for reading,
-use --silent and disclose. Never send text or incur API charges without
-explicit authorisation. Run the tests and verify facts, units
-and answers. Open the player and test playback, hints, replay and answers.
+Run `python story.py --check lessons/personal_topic.json --sheet` and inspect the
+board. Then put the script in front of stand-in viewers. They are cheap, and
+they catch what the author can no longer see.
 
-## Mandatory adversarial review before delivery
+- `python factory.py learner personal_topic "starting skill" "misconception"`
+  writes one card per question. Send them **in order to one fresh agent, one
+  message at a time**, so it never sees an explanation before answering. The
+  last card asks tomorrow's questions.
+- `python factory.py listen personal_topic` writes a narration-only card and
+  automatic flags for lines that only point at the screen, and for screen words
+  that are never spoken.
 
-Every new lesson or substantive revision requires at least one critical pass
-on the rendered MP4. Use one independent agent with fresh context when
-available and authorised. Prefer a capable low-cost reviewer only when
-model selection is permitted. Otherwise use the default reviewer. If
-delegation is unavailable, do a separate self-review and disclose it.
-Use `python factory.py review out/NAME.mp4 "anonymous goal" "course source"`
-and send only the resulting card to the reviewer with no inherited history. No nested reviews. Ask for up to four prioritised timestamped
-findings with learner impact and fixes, under 180 words. Include all blockers.
-Apply the nine checks in QUALITY.md. Cover a pupil, teacher and animator's
-perspectives in that single pass. No automatic score or repeated polishing
-to chase a number.
+Fix every place where the stand-in child gets lost, guesses correctly for the
+wrong reason, or meets a word before it was taught. If delegation is not
+available, do the rehearsal yourself, strictly in order, and say so.
 
-Inspect page images and checks.txt first. Sample actual motion at the hardest
-cut, a countdown and the new application. Consult script.txt for timing.
-Try a likely wrong answer before feedback. Check accuracy, readability,
-voice changes, pronunciation when audible, misleading or static visuals,
-early reveals and quiet countdowns. For suspect questions use review.py on
-the MP4. Automated checks cannot replace judgement.
+## 5. Render and check
 
-Fix material problems together. Re-render and verify affected cuts and their
-neighbours. Reopen review only for unresolved blockers or substantial
-rewrites. Check the printable guide and record findings locally. Record known
-agent calls and revision rounds in build.json. Leave unknown costs null. Disclose remaining limits
-and never claim listening, independent review or learning gains without evidence.
+Use Python 3.10+, Pillow and FFmpeg. Set up English voices once (README), then
+`python render.py personal_topic`. The cache reuses unchanged lines and shots.
+If speech fails, adapt for reading, use `--silent` and say so. Never send text
+to a service or incur charges without explicit authorisation.
 
-Resolve checks.txt first. Include "flags" and the disposition in notes when
-warnings remain. Use npm ci and Chromium for the phone player check. After resolving blockers, run `python release.py out/NAME.mp4 --reviewer independent --notes "0:00 actual correction, checks, flag disposition and limits"`
-using the actual file and evidence. Choose self for a self-review. This
-checks the pack and records the reviewed version privately. Rebuilds need
-fresh evidence. Keep all private outputs outside docs/. Prefer one combined
-fix pass and smaller local previews over re-reading long exports.
+Run the tests. Verify facts, units and answers yourself. Open the player and
+test playback, hints, replay and answers. Then run
+`python factory.py muted out/NAME.mp4` and give the contact sheet to a fresh
+agent. If its account of what causes what differs from your goal, the pictures
+are not doing their job: fix them before review.
 
-Give the learner two or three targeted replay options with a module-level
-COACHING list of (difficulty, zero-based demonstration index, fresh task).
-Use the missed concept, never a judgement about the child. Check each link
-goes to the correct explanation. See coaching.py. Prioritise a sustained
-3D shot where it makes the mechanism clearer. Inspect actual frames and
-give the review agent only level, goal, output paths and unstable timestamps.
+## 6. One independent review, then release
 
-Release tests the local player automatically. For explicitly approved public
-demos use publish_demo.py after independent review. Keep private work local.
-If local Codex JSONL usage is available, use meter.py as documented in README.
+Every new lesson or substantive revision gets at least one critical pass on the
+rendered MP4. Run `python factory.py review out/NAME.mp4 "anonymous goal" "course source"`
+and send only that card to one fresh agent with no inherited history. If
+delegation is unavailable, do a separate self-review and say so. No nested
+reviews and no polishing to chase a score.
+
+The reviewer applies [QUALITY.md](../../../QUALITY.md) as pupil, teacher and
+animator in one pass, and returns up to four prioritised, timestamped findings
+plus every blocker. Fix material problems together in one pass, re-render, and
+check the changed cuts and their neighbours. Reopen review only for unresolved
+blockers or a substantial rewrite.
+
+Give the player two or three targeted replays with a module-level COACHING list
+of `(difficulty, zero-based demonstration index, fresh task)`. Name the missed
+concept, never a judgement about the child, and check that each link opens the
+right explanation (see `coaching.py`).
+
+Resolve `checks.txt` first and note the disposition of any remaining flags.
+Use `npm ci` and Chromium for the phone player check. Then run
+`python release.py out/NAME.mp4 --reviewer independent --notes "0:00 actual correction, checks, flag disposition and limits"`
+with the real file and evidence (`--reviewer self` for a self-review). Rebuilds
+need fresh evidence. Record known agent calls and revision rounds in
+`build.json`, and leave unknown costs null. Use `publish_demo.py` only for
+explicitly approved public demos after independent review. Keep private work
+local. If local usage logs exist, `meter.py` reports cost (see README).

@@ -1,6 +1,8 @@
 # What makes a clear animation?
 
-Start with the learner's reasoning. Before rendering, write a short storyboard
+The best explanations feel inevitable afterwards: the child cannot see the idea
+any other way, and can rebuild it from the picture in their head. Start with
+the learner's reasoning. Before rendering, write a short storyboard
 that connects each new idea to something the viewer can already do. For every
 shot note the learner's likely thought, the on-screen action, the sentence they
 should understand and how you will check it. Keep the storyboard in the work
@@ -71,15 +73,9 @@ unfamiliar application and invite a no-notes explanation the next day.
 
 ## Review before delivery
 
-- Check that the model is honest, units and counts survive movement, and the
-  learner can see what changes and what stays fixed.
-- Check that the first example is possible with the stated prior knowledge.
-  No question should require vocabulary taught only in its answer.
-- Watch or sample each change on a phone-sized canvas. Verify the words and
-  pictures agree in time. Slow the explanation or split a shot if needed.
-- Test the question stop, hint, replay and answer. Confirm the last scene plays
-  to completion. Check a wrong answer and a new example with the learner
-  when possible. Completion alone is not evidence of understanding.
+Rehearse with stand-in viewers (animate-lesson, step 4), then review with
+[QUALITY.md](QUALITY.md). Check a wrong answer and a new example with the
+learner when possible. Finishing the video is not evidence of understanding.
 
 Further reading
 [Educational video design](https://doi.org/10.1187/cbe.16-03-0125) ·

@@ -35,12 +35,16 @@ def critic(movie, goal, reference):
     if not goal.strip() or not reference.strip() or len(goal + reference) > 600:
         raise ValueError("Use a short anonymous goal and course reference")
     path = folder / "critic.txt"
-    path.write_text(f"""Review {movie}, its sibling HTML, VTT and ZIP and {folder} only, using QUALITY.md. Stage {report["age_profile"]}.
+    path.write_text(f"""You are the final, independent critic of a short narrated lesson for stage {report["age_profile"]}.
+A child will learn from it whether or not it is right, so be the most demanding reviewer it will ever meet.
+Review {movie}, its sibling HTML, VTT and ZIP and {folder} only, using QUALITY.md.
 Goal: {goal}
 Reference: {reference}
 Inspect actual cuts, one wrong answer, timing, hints, transfer, phone layout and practice.
-Return up to four timestamped issues with fixes, include all blockers and unverified checks.
-Under 180 words. No edits, delegation, publishing or access to the family brief.""")
+Ask of every shot: is this the clearest way any explainer could show it to this child?
+Return up to four timestamped issues, highest learner impact first, each with a concrete fix,
+then every blocker and every check you could not do. Under 180 words.
+No edits, delegation, publishing or access to the family brief.""")
     return path
 
 
@@ -53,8 +57,28 @@ if __name__ == "__main__":
         if mode == "review":
             sub.add_argument("goal")
             sub.add_argument("reference")
+    sub = subs.add_parser("learner", help="Before rendering: a stand-in child answers each question")
+    sub.add_argument("lesson")
+    sub.add_argument("start", help="What the learner can already do, anonymously")
+    sub.add_argument("mistake", help="What the learner currently believes")
+    sub = subs.add_parser("listen", help="Before rendering: narration alone")
+    sub.add_argument("lesson")
+    sub = subs.add_parser("muted", help="After rendering: frames alone")
+    sub.add_argument("path", type=Path)
+    sub.add_argument("--at", type=float, nargs="*", default=(), help="Seconds to sample instead")
     args = p.parse_args()
-    if args.mode == "review":
+    if args.mode in ("learner", "listen", "muted"):
+        import rehearse
+
+        if args.mode == "learner":
+            print("Send in order to one fresh agent, one message each:")
+            print("\n".join(map(str, rehearse.learner(args.lesson, args.start, args.mistake))))
+        elif args.mode == "listen":
+            card, found = rehearse.listen(args.lesson)
+            print(card, *found, sep="\n")
+        else:
+            print(*rehearse.muted(args.path, at=args.at), sep="\n")
+    elif args.mode == "review":
         print(critic(args.path, args.goal, args.reference))
     else:
         for row in (prepare if args.mode == "split" else handoffs)(args.path):

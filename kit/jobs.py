@@ -34,10 +34,10 @@ def split(source, folder):
             "fact": f"{folder}/{name}-source.txt",
         }[kind]
         task = {
-            "2d": "Return a parameterised @recipe, a second use case and a 390px preview. Import only your module for the isolated test.",
-            "3d": "Return reusable ES module geometry or motion with two settings and a 390px preview. Keep the lesson wrapper separate.",
-            "education": "Test one misconception, the wrong answer, rescue hint and transfer problem. Return corrections only.",
-            "fact": "Check the disputed claim against the official course and a primary source. Return URLs and a concise correction.",
+            "2d": "Return a parameterised @recipe, a second use case and a 390px preview. Import only your module for the isolated test. Make it the component future lessons reach for first: accurate, legible at phone size and beautiful.",
+            "3d": "Return reusable ES module geometry or motion with two settings and a 390px preview. Keep the lesson wrapper separate. Aim for a shot that makes the mechanism obvious with the sound off: clear silhouette, depth, motivated camera.",
+            "education": "Test one misconception, the wrong answer, rescue hint and transfer problem as the child who holds it. Return corrections only, each with the reason it would change what the child thinks.",
+            "fact": "Check the disputed claim against the official course and a primary source. Return URLs and a concise correction. Be as rigorous as an examiner: no secondary summaries as final evidence.",
         }[kind]
         goal = job["goal"].strip()
         test = job["check"].strip()
