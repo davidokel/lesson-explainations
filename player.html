@@ -19,10 +19,32 @@ aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
+
+#speech{color:#fff8e9;max-width:70ch;margin:12px auto;font-size:1.08rem}
+#practice{border-top:1px solid #495276;margin:32px 0;padding:26px 0}
+#practice h2{margin:.4em 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:20px 0}
+.days section,.adult{background:#222b52;padding:18px;border-radius:16px}
+.days h3{margin:0;color:#ffdc7f}
+ol{padding-left:1.4em}
+li+li{margin-top:24px}
+summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
+li details p{margin:0}
+#chapters{max-width:100%}
+@media print{
+ body{background:white;color:black;padding:0}
+ body>*:not(article),article button,summary{display:none}
+ #practice{margin:0;padding:0;border:none}
+ .days section,.adult{background:none;padding:0}
+ a,.days h3,small{color:black}
+ li{break-inside:avoid}
+ details p{font-style:italic}
+}
 </style>
 <header><small>LESSON MOTION</small><small id="progress"></small></header>
 <h1 id="heading"></h1>
 <video id="movie" playsinline controls preload="metadata" src="LESSON_FILE"></video>
+<p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
   Take your time. Try explaining your answer out loud.
   <div id="clue" hidden></div>
@@ -34,14 +56,27 @@ input{width:19px;height:19px;vertical-align:middle}
 <button id="previous">Previous step</button>
 </nav>
 <footer>
+<label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
 <label><input id="auto" type="checkbox"> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="LESSON_FILE">Download MP4</a>
 </footer>
+<label>Replay a step <select id="chapters"></select></label>
+<!--PRACTICE-->
 <script>
 const steps=LESSON_STEPS;
 const el=id=>document.getElementById(id);
 const movie=el("movie");
+steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
+el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
+el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
+el("showSpeech").onchange=update;
+let printClosed=[];
+window.addEventListener("beforeprint",()=>{
+  printClosed=Array.from(document.querySelectorAll("details:not([open])"));
+  printClosed.forEach(d=>d.open=true);
+});
+window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
@@ -57,6 +92,10 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
+  const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
+  el("speech").hidden=!el("showSpeech").checked;
+  el("speech").textContent=phrase ? step.speaker+" · "+phrase[2] : "";
   el("progress").textContent="Step "+(index+1)+" of "+steps.length;
   el("heading").textContent=step.title;
   el("previous").disabled=index===0;

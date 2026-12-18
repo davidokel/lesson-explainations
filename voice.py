@@ -51,7 +51,12 @@ def mix(scenes, dest, fps, synth):
     with wave.open(str(dest), "wb") as wav:
         wav.setparams((1, 2, rate, 0, "NONE", ""))
         for scene in scenes:
-            samples = synth(scene)
+            result_audio = synth(scene)
+            if isinstance(result_audio, tuple):
+                samples, phrases = result_audio
+            else:
+                samples = result_audio
+                phrases = ((0.25, 0.25 + len(samples) / rate, scene.narration),)
             if not samples.size:
                 raise ValueError("Empty audio")
             lead = rate // 4
@@ -62,7 +67,7 @@ def mix(scenes, dest, fps, synth):
                 else max(scene.seconds, spoken + 0.75)
             )
             frames = math.ceil(duration * fps)
-            result.append(replace(scene, seconds=frames / fps))
+            result.append(replace(scene, seconds=frames / fps, phrases=phrases))
             audio = np.zeros(frames * rate // fps)
             rms = np.sqrt(np.mean(samples.astype(float) ** 2))
             audio[lead : lead + len(samples)] = samples * (0.127 / max(0.025, rms))
@@ -128,7 +133,7 @@ def recorded(scenes, folder, dest, fps):
     return mix(scenes, dest, fps, synth)
 
 
-def speak(scenes, folder, dest, fps, pronunciations=None):
+def speak(scenes, folder, dest, fps, pronunciations=None, stats=None):
     from importlib.metadata import version
 
     import numpy as np
@@ -141,12 +146,12 @@ def speak(scenes, folder, dest, fps, pronunciations=None):
     model = None
     misses = 0
 
-    def synth(scene):
+    def line(scene, text):
         nonlocal model, misses
         if not scene.narration.strip():
             raise ValueError("Add narration for " + scene.title)
         speed = scene.speed or (1 if scene.speaker == "am_fenrir" else 0.92)
-        words = spoken_form(scene.narration, pronunciations)
+        words = spoken_form(text, pronunciations)
         signature = repr((key, scene.speaker, speed, words))
         path = cache / (hashlib.sha256(signature.encode()).hexdigest() + ".npy")
         if path.exists():
@@ -174,6 +179,28 @@ def speak(scenes, folder, dest, fps, pronunciations=None):
         misses += 1
         return samples
 
+    total = 0
+
+    def synth(scene):
+        nonlocal total
+        chunks = []
+        phrases = []
+        cursor = 6000
+        for part in scene.narration.split(" | "):
+            if not part.strip():
+                raise ValueError("Empty phrase in " + scene.title)
+            if chunks:
+                chunks.append(np.zeros(2880, dtype=np.float32))
+                cursor += 2880
+            samples = line(scene, part)
+            total += 1
+            phrases.append((cursor / 24000, (cursor + len(samples)) / 24000, part))
+            chunks.append(samples)
+            cursor += len(samples)
+        return np.concatenate(chunks), tuple(phrases)
+
     result = mix(scenes, dest, fps, synth)
-    print(f"Speech: {misses} generated, {len(result) - misses} reused")
+    if stats is not None:
+        stats.update(speech_generated=misses, speech_reused=total - misses)
+    print(f"Speech: {misses} generated, {total - misses} reused")
     return result

@@ -19,10 +19,32 @@ aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
+
+#speech{color:#fff8e9;max-width:70ch;margin:12px auto;font-size:1.08rem}
+#practice{border-top:1px solid #495276;margin:32px 0;padding:26px 0}
+#practice h2{margin:.4em 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:20px 0}
+.days section,.adult{background:#222b52;padding:18px;border-radius:16px}
+.days h3{margin:0;color:#ffdc7f}
+ol{padding-left:1.4em}
+li+li{margin-top:24px}
+summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
+li details p{margin:0}
+#chapters{max-width:100%}
+@media print{
+ body{background:white;color:black;padding:0}
+ body>*:not(article),article button,summary{display:none}
+ #practice{margin:0;padding:0;border:none}
+ .days section,.adult{background:none;padding:0}
+ a,.days h3,small{color:black}
+ li{break-inside:avoid}
+ details p{font-style:italic}
+}
 </style>
 <header><small>LESSON MOTION</small><small id="progress"></small></header>
 <h1 id="heading"></h1>
 <video id="movie" playsinline controls preload="metadata" src="fractions.mp4"></video>
+<p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
   Take your time. Try explaining your answer out loud.
   <div id="clue" hidden></div>
@@ -34,14 +56,36 @@ input{width:19px;height:19px;vertical-align:middle}
 <button id="previous">Previous step</button>
 </nav>
 <footer>
+<label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
 <label><input id="auto" type="checkbox"> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="fractions.mp4">Download MP4</a>
 </footer>
+<label>Replay a step <select id="chapters"></select></label>
+<article id="practice"><small>AFTER THE LESSON</small>
+<h2>Can you explain it without notes?</h2>
+<p>Explain why the same share can have different fraction names.</p><p>Try each question aloud before opening the answer.</p>
+<div class="days"><section><h3>Tomorrow</h3><ol><li>A sandwich has two unequal pieces. Is each a half?<details><summary>Check the reasoning</summary><p>No. Both must be equal shares of the same whole.</p></details></li><li>Fold each half of a page in two. How many quarters cover one half?<details><summary>Check the reasoning</summary><p>Two. The page has four equal parts and two cover the original half.</p></details></li><li>Is half of a small cake always as much as half of a large cake?<details><summary>Check the reasoning</summary><p>No. The fractions match but the wholes have different sizes.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>A ribbon has three equal parts. Colour two, then halve each part. How many sixths are coloured?<details><summary>Check the reasoning</summary><p>Four of six. Each coloured third became two sixths.</p></details></li><li>Which is larger, three quarters or six eighths of the same strip?<details><summary>Check the reasoning</summary><p>They match. Each quarter splits into two eighths.</p></details></li><li>Draw a line from zero to one. Show why two fourths and four eighths meet.<details><summary>Check the reasoning</summary><p>Both are halfway. Each fourth spans two eighth-size steps.</p></details></li></ol></section></div>
+<details class="adult"><summary>Parent guide</summary>
+<h3>A good explanation</h3><p>When each piece is split equally, both counts grow in the same proportion. Two quarters still cover the same amount as one half of the same whole.</p>
+<h3>Listen for this mistake</h3><p>If they count pieces alone, ask whether the pieces are equal and the whole stayed the same.</p>
+<h3>If they get stuck, ask Codex</h3><p>Show equivalent fractions with a folded ribbon. Ask me to predict before making each fold.</p></details>
+<p><a href="https://www.curriculumonline.ie/" rel="noreferrer">Primary Mathematics · Number</a></p>
+<button onclick="window.print()">Print practice &amp; answers</button></article>
 <script>
-const steps=[{"start": 0.0, "end": 5.916666666666667, "stop": null, "title": "Double the cake?", "hint": ""}, {"start": 5.916666666666667, "end": 17.625, "stop": 14.625, "title": "Cake for two", "hint": "Would you be equally happy with either piece?"}, {"start": 17.625, "end": 28.625, "stop": null, "title": "Two pieces or two halves?", "hint": ""}, {"start": 28.625, "end": 33.416666666666664, "stop": null, "title": "Two pieces must mean more, right?", "hint": ""}, {"start": 33.416666666666664, "end": 47.666666666666664, "stop": 43.666666666666664, "title": "You keep all the gold", "hint": "Did anyone add or take away any cake?"}, {"start": 47.666666666666664, "end": 59.041666666666664, "stop": null, "title": "Watch what changes", "hint": ""}, {"start": 59.041666666666664, "end": 64.16666666666667, "stop": null, "title": "More pieces. Same cake!", "hint": ""}, {"start": 64.16666666666667, "end": 75.16666666666667, "stop": null, "title": "How do we write your share?", "hint": ""}, {"start": 75.16666666666667, "end": 86.41666666666667, "stop": null, "title": "Same size cakes, same share", "hint": ""}, {"start": 86.41666666666667, "end": 95.58333333333333, "stop": null, "title": "Can we show it on paper?", "hint": ""}, {"start": 95.58333333333333, "end": 106.25, "stop": null, "title": "Where is one half?", "hint": ""}, {"start": 106.25, "end": 118.125, "stop": 114.125, "title": "Try one step", "hint": "Draw three equal parts. Make one extra cut in each."}, {"start": 118.125, "end": 129.125, "stop": null, "title": "Count the whole first", "hint": ""}, {"start": 129.125, "end": 137.66666666666666, "stop": 134.66666666666666, "title": "Now count your share", "hint": "Count the gold pieces only. Keep the whole count underneath."}, {"start": 137.66666666666666, "end": 146.66666666666666, "stop": null, "title": "Two groups of two", "hint": ""}, {"start": 146.66666666666666, "end": 162.83333333333334, "stop": 157.83333333333334, "title": "Your turn with a pizza", "hint": "Mark each old tomato slice with two small dots."}, {"start": 162.83333333333334, "end": 174.95833333333334, "stop": null, "title": "Four quarters become eight eighths", "hint": ""}, {"start": 174.95833333333334, "end": 180.875, "stop": null, "title": "Two quarters. One half!", "hint": ""}];
+const steps=[{"start": 0.0, "end": 5.916666666666667, "stop": null, "title": "Double the cake?", "hint": "", "speaker": "Learner", "phrases": [[0.25, 5.716666666666667, "I've worked out how to get twice as much birthday cake. Just cut my slice in two!"]]}, {"start": 5.916666666666667, "end": 17.625, "stop": 14.625, "title": "Cake for two", "hint": "Would you be equally happy with either piece?", "speaker": "Teacher", "phrases": [[6.166666666666667, 14.425, "Imagine it's your birthday. You're sharing a cake with your best friend. Look at these two ways of cutting it. Which one is fair, A or B? Why?"]]}, {"start": 17.625, "end": 28.625, "stop": null, "title": "Two pieces or two halves?", "hint": "", "speaker": "Teacher", "phrases": [[17.875, 28.425, "A is fair. Both pieces are the same size. B has two pieces too, but one is bigger. Two halves must be equal. Let's call the gold half yours."]]}, {"start": 28.625, "end": 33.416666666666664, "stop": null, "title": "Two pieces must mean more, right?", "hint": "", "speaker": "Learner", "phrases": [[28.875, 33.21666666666667, "Hang on. If I get two pieces instead of one, surely I've got more?"]]}, {"start": 33.416666666666664, "end": 47.666666666666664, "stop": 43.666666666666664, "title": "You keep all the gold", "hint": "Did anyone add or take away any cake?", "speaker": "Teacher", "phrases": [[33.666666666666664, 43.46666666666667, "Suppose I cut across the cake along the dotted line. You keep both gold pieces. Will you get more cake, less cake, or exactly the same amount? Why?"]]}, {"start": 47.666666666666664, "end": 59.041666666666664, "stop": null, "title": "Watch what changes", "hint": "", "speaker": "Teacher", "phrases": [[47.916666666666664, 58.84166666666667, "Watch your gold half. Here comes the second cut. Now you have two pieces. But when we slide them back together, they fit exactly where your half was. No extra cake!"]]}, {"start": 59.041666666666664, "end": 64.16666666666667, "stop": null, "title": "More pieces. Same cake!", "hint": "", "speaker": "Learner", "phrases": [[59.291666666666664, 63.96666666666666, "Oh! I've doubled the number of pieces. But each one is only half as big!"]]}, {"start": 64.16666666666667, "end": 75.16666666666667, "stop": null, "title": "How do we write your share?", "hint": "", "speaker": "Teacher", "phrases": [[64.41666666666667, 74.96666666666667, "First count all the equal pieces. Four. That's the bottom number. How many are yours? Two. That's the top number. We say two quarters."]]}, {"start": 75.16666666666667, "end": 86.41666666666667, "stop": null, "title": "Same size cakes, same share", "hint": "", "speaker": "Teacher", "phrases": [[75.41666666666667, 86.21666666666667, "Imagine the same cake cut two ways. One half covers just as much as two quarters. We call these equivalent fractions. Equivalent means equal in value."]]}, {"start": 86.41666666666667, "end": 95.58333333333333, "stop": null, "title": "Can we show it on paper?", "hint": "", "speaker": "Teacher", "phrases": [[86.66666666666667, 95.38333333333334, "Let's change the shape. Fold a paper strip in the middle. The ends match. Just like the cake, one of the two equal parts is a half."]]}, {"start": 95.58333333333333, "end": 106.25, "stop": null, "title": "Where is one half?", "hint": "", "speaker": "Teacher", "phrases": [[95.83333333333333, 106.05, "Imagine walking half the distance from zero to one. Now travel two quarters instead. You reach exactly the same point. That's what equivalent means."]]}, {"start": 106.25, "end": 118.125, "stop": 114.125, "title": "Try one step", "hint": "Draw three equal parts. Make one extra cut in each.", "speaker": "Teacher", "phrases": [[106.5, 113.925, "Now two thirds are gold. Imagine splitting every third in two. First, how many pieces will the whole bar have?"]]}, {"start": 118.125, "end": 129.125, "stop": null, "title": "Count the whole first", "hint": "", "speaker": "Teacher", "phrases": [[118.375, 128.925, "Each of the three sections splits into two. Count them with me. One, two, three, four, five, six. The pieces are called sixths."]]}, {"start": 129.125, "end": 137.66666666666666, "stop": 134.66666666666666, "title": "Now count your share", "hint": "Count the gold pieces only. Keep the whole count underneath.", "speaker": "Teacher", "phrases": [[129.375, 134.46666666666667, "Six pieces altogether. How many of those sixths are gold? Say the whole fraction."]]}, {"start": 137.66666666666666, "end": 146.66666666666666, "stop": null, "title": "Two groups of two", "hint": "", "speaker": "Teacher", "phrases": [[137.91666666666666, 146.46666666666667, "One, two, three, four. Two gold thirds give us four gold sixths. We split every piece, so both numbers doubled."]]}, {"start": 146.66666666666666, "end": 162.83333333333334, "stop": 157.83333333333334, "title": "Your turn with a pizza", "hint": "Mark each old tomato slice with two small dots.", "speaker": "Teacher", "phrases": [[146.91666666666666, 157.63333333333333, "Three of the four equal slices have tomato. Imagine cutting every slice in half. How many eighths will have tomato? Explain why. Pause if you'd like more time."]]}, {"start": 162.83333333333334, "end": 174.95833333333334, "stop": null, "title": "Four quarters become eight eighths", "hint": "", "speaker": "Teacher", "phrases": [[163.08333333333334, 174.75833333333335, "Now each slice becomes two smaller ones. Three pairs of slices have tomato. That's six out of eight. Three quarters and six eighths describe the same share of this pizza."]]}, {"start": 174.95833333333334, "end": 180.875, "stop": null, "title": "Two quarters. One half!", "hint": "", "speaker": "Learner", "phrases": [[175.20833333333334, 180.675, "So much for my extra cake trick! Two quarters and one half give me the same amount."]]}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
+steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
+el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
+el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
+el("showSpeech").onchange=update;
+let printClosed=[];
+window.addEventListener("beforeprint",()=>{
+  printClosed=Array.from(document.querySelectorAll("details:not([open])"));
+  printClosed.forEach(d=>d.open=true);
+});
+window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
@@ -57,6 +101,10 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
+  const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
+  el("speech").hidden=!el("showSpeech").checked;
+  el("speech").textContent=phrase ? step.speaker+" · "+phrase[2] : "";
   el("progress").textContent="Step "+(index+1)+" of "+steps.length;
   el("heading").textContent=step.title;
   el("previous").disabled=index===0;

@@ -2,6 +2,7 @@
 
 from lessons.bakery import beat
 from lessons.cake import cut, fair, half, match, notation, predict
+from lessons.fractions_practice import PRACTICE  # noqa: F401
 from lessons.illustrations import fold, number_line, pizza
 from motion import GOLD, INK, LILAC, MINT, WHITE, Scene, tween
 

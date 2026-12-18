@@ -19,6 +19,12 @@ downloadable MP4 and a self-paced player. No commands or skill names needed.
    until you choose **Show explanation**. Try **Give me a hint** or
    **Replay this step** first. The MP4 alone has timed thinking breaks.
 
+4. In the player, use **Show dialogue** to follow the voices or jump back
+   with **Replay a step**. Below the video are three questions for tomorrow
+   and three for next week. Open each answer after trying it. The parent
+   guide includes a model explanation, a mistake to watch for and a prompt
+   for extra help. You can print them together.
+
 Try one of these requests.
 
 > I want my daughter to understand why two quarters equal one half. She's in fourth class and thinks two pieces are always more than one.
@@ -89,6 +95,13 @@ lines can be reused after artwork changes. Changing the voice, words,
 model or speech code forces fresh synthesis. Delete that folder to clear it.
 Caching saves synthesis time. Actual Codex usage depends on the run.
 
+Private video segments live in `out/.shots/`. The report in
+`out/<lesson>-review/build.json` measures speech, rendering, build duration,
+question counts and reuse. Build time excludes planning and agent review.
+The creating session may supply observed `agent_calls`, `revision_rounds`,
+`codex_tokens` and `cost` via `out/<module>-usage.json`. Remove stale usage
+between runs. Null means unavailable. This is not a billing meter.
+
 ## Run locally
 
 Use Python 3.10+ and FFmpeg on PATH with libx264. From the repository root
@@ -96,36 +109,24 @@ in a virtual environment run
 
 ```sh
 python -m pip install -r requirements.txt
-python render.py fractions --sheet
-python render.py fractions
-python render.py diffusion
+python -m pip install kokoro-onnx==0.6.1
+python models.py
+python render.py sunlight
 python -m unittest discover -s tests
 ```
 
-Outputs go in `out/`. Each full render also creates a ZIP containing the player and MP4. The JPG shows the beginning, middle and end of each
-scene. The matching HTML player uses a relative link, so keep it beside the MP4.
-The silent MP4 is 1280 × 720 at 24 fps. No API keys are required.
-Read code before running third-party lessons. They are executable Python.
+The same command works with `fractions`, `diffusion` or your own lesson.
+The local English voice setup downloads about 116 MB of
+[Kokoro ONNX assets](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
+and verifies their hashes. Check voice and model terms. No API key is needed.
+Read third-party modules before running them. They are executable Python.
 
-## Optional English narration
-
-Use a supported Python environment with network access for the initial setup.
-The helper downloads about 116 MB of [Kokoro ONNX assets](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
-and verifies both SHA-256 hashes. Review the upstream model and voice terms
-for your intended use. The speech model and individual voice files stay local.
-
-```sh
-python -m pip install kokoro-onnx==0.6.1
-python models.py
-python render.py fractions --voice out/models
-python render.py sunlight --voice out/models
-```
-
-This writes `out/fractions-voiced.mp4` and `out/sunlight-voiced.mp4`, plus
-their WAVs, review files, HTML players and ZIPs. After
-setup, generation is local. The example uses synthetic US English. Check
-pronunciation. For Irish-language work use silent visuals or bring a suitable
-voice. If downloads are blocked, use the silent renderer.
+Open `out/sunlight-voiced.mp4` or its HTML player. Its ZIP contains the
+two files together, including the practice guide in the HTML. Audio,
+intermediate material and checks stay under `out/`. Use `--sheet` for a
+quick storyboard, `--sheet --voice out/models` for measured timings, or
+`--silent` for an explicitly silent export. Adapt for reading first.
+The default voices speak US English. For Irish, provide suitable recordings.
 
 ### Two voices and alternative recordings
 
@@ -142,13 +143,32 @@ scene in `out/lines/`, named 001.wav, 002.wav and so on. Omit countdown
 silence. Install NumPy and run `python render.py sunlight --recordings out/lines`.
 This uses the same timing and export code. No paid provider is contacted.
 
+Use `"Watch the water. | Now follow the carbon."` for measured phrase
+boundaries with local speech. Animate from `stage.beat(1, 2.0)` to use
+the second phrase's start or the fallback at two seconds. A supplied
+recording is one complete turn. Check the timing against its actual speech.
+
+An optional [external speech adapter](TOOLS.md#external-speech) is available
+only on explicit request. It is never invoked by a standard build.
+
 ## Adapt a lesson
 
-Copy `lessons/fractions.py` to a new module in the same folder. Set
+Create `lessons/personal_topic.py`. Supply PRACTICE as in
+`lessons/sunlight_practice.py`. Use the parent's answers to choose the
+mistake, examples and follow-up. Omit all identifying details. Set
 `SCENES` to a list of `Scene(title, seconds, paint, background, narration, pause, hint)`.
 The drawing callback receives a fresh stage and seconds since the scene
 began. A pause is part of the duration. Voiced questions fit the measured speech plus the countdown. Keep prompts and solutions in separate scenes.
 A non-zero pause draws a timer and enables the optional stop. Supply a short hint and put the answer in the following scene.
+
+For pure shots set `DRAWING_INPUTS = ()` in the lesson module, listing
+any extra source files and assets read by the drawing code, and set a
+unique `visual_key` in each turn including all paint arguments. See
+`lessons/sunlight.py`. Cache keys include timing, dialogue, scene fields,
+shared drawing code, declared files and module source excluding the SCENES
+assignment. Change the key when changing a closure or inline drawing.
+Shared code changes invalidate all dependent shots. Leave caching disabled
+for nondeterministic or undeclared inputs. Clear `out/.shots/` if uncertain.
 
 ![The same gold area expressed in thirds and sixths](assets/thirds.png)
 

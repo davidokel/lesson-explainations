@@ -4,6 +4,7 @@ from functools import lru_cache
 from math import cos, sin
 
 from lessons.bakery import beat
+from lessons.diffusion_practice import PRACTICE  # noqa: F401
 from lessons.illustrations import collision, pipette
 from motion import BLUE, GOLD, INK, MINT, ROSE, WHITE, Scene, tween
 

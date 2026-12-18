@@ -6,7 +6,7 @@ description: Produce and review a narrated animation and player for a family les
 # One creator, one focused review
 
 Use the parent check-in and brief from plan-lesson. Keep one working script
-in a trusted lessons/personal_topic.py module exporting SCENES. Reuse it for
+in a trusted lessons/personal_topic.py module exporting SCENES and PRACTICE. Reuse it for
 speech, timing and review. Avoid long transcripts in chat and repeated tool
 logs. Read selected functions only. Use local tools unless authorised otherwise.
 
@@ -19,7 +19,8 @@ with assets/benchmarks.jpg (sealed can and tomato). A row of arrows alone
 rarely explains a process. For humanities, animate a map, timeline, source
 comparison or evidence in a sentence. Hold details still for inspection.
 
-Choose the clearest renderer per shot. See effects.py for paths, depth and
+Use visuals.py for camera, map routes, timelines, graphs, moving terms,
+molecules and wheels. Choose the clearest renderer per shot. See effects.py for paths, depth and
 cutaways, media.py for clips, lessons/sunlight.py for scale changes. Consult
 only the needed section of TOOLS.md for Three.js, Manim, SVG, GSAP, Remotion
 or another medium. For linked physics and graphs try engines/bounce.js. Use 3D where space matters. Preserve quantities, contrast,
@@ -35,6 +36,10 @@ answer spoilers. Honour single-voice or silent requests. Use verified voices
 for other languages. Mark option names [[A]] and [[B]]. See README for per-turn speed,
 PRONUNCIATIONS and --recordings for local alternatives.
 
+Separate important phrases with a literal ` | ` and use stage.beat(1, fallback)
+to start an action with the second phrase. Use DRAWING_INPUTS and unique
+visual_key values as documented in README for reusable shots.
+
 Give viewer questions think=3, 4 or 5 seconds and hint="..." without leaking
 the answer. Keep them legible through the shrinking timer. The following
 shot explains the reasoning. Check speech against movement after synthesis.
@@ -44,16 +49,19 @@ clear bottom 80 px. Do not rely on sound or colour alone for key facts.
 ## Produce and check
 
 Use Python 3.10+, Pillow and FFmpeg. For English use the README voice setup
-once, then run `python render.py personal_topic --voice out/models`.
+once, then run `python render.py personal_topic`.
 The local cache reuses unchanged lines. If speech fails, adapt for reading,
-render without --voice and disclose. Run the tests and verify facts, units
+use --silent and disclose. Never send text or incur API charges without
+explicit authorisation. Run the tests and verify facts, units
 and answers. Open the player and test playback, hints, replay and answers.
 
 ## Mandatory adversarial review before delivery
 
 Every new lesson or substantive revision requires at least one critical pass
 on the rendered MP4. Use one independent agent with fresh context when
-available and authorised. Otherwise do a separate self-review and disclose it.
+available and authorised. Prefer a capable low-cost reviewer only when
+model selection is permitted. Otherwise use the default reviewer. If
+delegation is unavailable, do a separate self-review and disclose it.
 Give only anonymised level, goal, reference and paths to the movie and its
 -review folder. No nested reviews. Ask for up to four prioritised timestamped
 findings with learner impact and fixes, under 180 words. Include all blockers.
@@ -70,5 +78,6 @@ the MP4. Automated checks cannot replace judgement.
 
 Fix material problems together. Re-render and verify affected cuts and their
 neighbours. Reopen review only for unresolved blockers or substantial
-rewrites. Keep findings and verification in out/. Disclose remaining limits
+rewrites. Check the printable guide and record findings locally. Record known
+agent calls and revision rounds in build.json. Leave unknown costs null. Disclose remaining limits
 and never claim listening, independent review or learning gains without evidence.

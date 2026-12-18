@@ -5,7 +5,10 @@ from pathlib import Path
 
 from dialogue import turn
 from effects import along, cutaway, flow, oval, sky, star
+from lessons.sunlight_practice import PRACTICE  # noqa: F401
 from motion import CREAM, GOLD, INK, MINT, ROSE, WHITE, tween
+
+DRAWING_INPUTS = ("assets/chloroplast-turn.webp",)
 
 
 def shot(key, title, text, learner=False, think=0, hint="", cue=""):
@@ -18,7 +21,8 @@ def shot(key, title, text, learner=False, think=0, hint="", cue=""):
         hint=hint,
         cue=cue,
         full_bleed=True,
-        seconds=4 + think,
+        visual_key=key,
+        seconds=13 if key == "recipe" else 4 + think,
     )
 
 
@@ -40,7 +44,7 @@ SCENES = [
     shot(
         "roots",
         "Follow the water",
-        "The plant makes its own sugar. Watch the blue water enter the roots. It travels up tiny tubes in the stem, all the way to a leaf. Water is one of the ingredients.",
+        "The plant makes its own sugar. | Watch the blue water enter the roots. | It travels up tiny tubes in the stem, all the way to a leaf. Water is one of the ingredients.",
     ),
     shot(
         "missing",
@@ -51,7 +55,7 @@ SCENES = [
     shot(
         "pore",
         "A doorway in the leaf",
-        "Let's zoom in under the leaf. See that tiny opening? It's called a stoma. Carbon dioxide gas from the air slips through. That's where the carbon comes from.",
+        "Let's zoom in under the leaf. See that tiny opening? It's called a stoma. | Carbon dioxide gas from the air slips through. That's where the carbon comes from.",
     ),
     shot(
         "light",
@@ -64,17 +68,17 @@ SCENES = [
     shot(
         "cell",
         "Inside a leaf cell",
-        "Light supplies energy. Inside a leaf cell are tiny green structures called chloroplasts. A green pigment inside them, called chlorophyll, captures light energy.",
+        "Light supplies energy. Inside a leaf cell are tiny green structures called chloroplasts. | A green pigment inside them, called chlorophyll, captures light energy.",
     ),
     shot(
         "join",
         "Two materials and one energy source",
-        "Watch the blue water and purple carbon dioxide. Using energy from light, the plant rearranges atoms from these materials to make a sugar called glucose. Oxygen is released too. This is a simplified model.",
+        "Watch the blue water and purple carbon dioxide. | Using energy from light, the plant rearranges atoms from these materials to make a sugar called glucose. | Oxygen is released too. This is a simplified model.",
     ),
     shot(
         "return",
         "Photosynthesis",
-        "That process is called photosynthesis. The plant can use the sugar to grow. It can also transport sugar from the leaf to the fruit. That's why our tomato tastes sweet.",
+        "That process is called photosynthesis. The plant can use the sugar to grow. | It can also transport sugar from the leaf to the fruit. That's why our tomato tastes sweet.",
         cue="pop",
     ),
     shot(
@@ -100,7 +104,7 @@ SCENES = [
     shot(
         "recipe",
         "Read the word equation",
-        "Carbon dioxide supplies carbon. Water and carbon dioxide are the materials. Light supplies the energy. The products are glucose and oxygen.",
+        "Carbon dioxide supplies carbon. Water and carbon dioxide are the materials. Light supplies the energy. | The products are glucose and oxygen.",
     ),
     shot(
         "pond",
@@ -112,7 +116,7 @@ SCENES = [
     shot(
         "restore",
         "Energy cannot replace carbon",
-        "No. More light can supply more energy, but it can't supply carbon. Now let's put carbon dioxide back. With both materials and light, the plant can make sugar again.",
+        "No. More light can supply more energy, but it can't supply carbon. | Now let's put carbon dioxide back. With both materials and light, the plant can make sugar again.",
     ),
     shot(
         "finish",
@@ -249,7 +253,9 @@ def orchard(s, t, key):
             ]
             s.d.line(route, JADE, 13)
             for i in range(6):
-                u = tween(t, 1.7 + 0.51 * i, 6.6 + 0.51 * i, 0, 1)
+                u = tween(
+                    t, s.beat(1, 1.7) + 0.51 * i, s.beat(2, 4.1) + 2.5 + 0.51 * i, 0, 1
+                )
                 if 0 < u < 1:
                     x, y = along(route, u)
                     s.dot(x, y, 16, BLUE)
@@ -259,7 +265,9 @@ def orchard(s, t, key):
         if key == "return":
             path = [(840, 165), (640, 237), (640, 267), (771, 292), (767, 361)]
             for j in range(3):
-                u = tween(t, 2 + j * 1.25, 5.3 + j * 1.25, 0, 1)
+                u = tween(
+                    t, s.beat(1, 2) + j * 1.25, s.beat(1, 2) + 3.3 + j * 1.25, 0, 1
+                )
                 if 0 < u < 1:
                     s.d.regular_polygon((*along(path, u), 21), 6, 30, GOLD, INK, 3)
             s.badge(1030, 286, "Sugar", GOLD)
@@ -309,12 +317,12 @@ def micro(s, t, key):
             s.badge(281, 359, "Stoma", LIME)
             s.d.line((367, 359, 612, 359), WHITE, 4)
             oval(s, 612, 359, 7, 7, WHITE)
-            if t > 4.5:
+            if t > s.beat(1, 4.5):
                 s.badge(988, 186, "Carbon dioxide", PURPLE)
                 flow(
                     s,
                     [(864, 196), (683, 257), (640, 347), (640, 404)],
-                    t - 4.5,
+                    t - s.beat(1, 4.5),
                     PURPLE,
                     4,
                     19,
@@ -336,7 +344,7 @@ def micro(s, t, key):
         else:
             cutaway(s, MODEL, t - 3.8, 640, 342)
             s.badge(230, 260, "Chloroplast", LIME)
-            if t > 6:
+            if t > s.beat(1, 6):
                 rays(s, t, 965, 123, 740, 302)
                 s.badge(1028, 490, "Light energy", GOLD)
     else:
@@ -371,9 +379,28 @@ def carbon(s, t):
         for i in range(1, 6):
             a = pi + i * pi / 3
             s.dot(935 + 37 * cos(a), 273 + 37 * sin(a), 15, PURPLE)
+        # A tally of atoms, not a structural formula. Track the hydrogen from water.
+        for j in range(6):
+            a = pi / 6 + j * pi / 3
+            s.dot(935 + 55 * cos(a), 273 + 55 * sin(a), 10, ROSE)
+        for j in range(12):
+            a = j * pi / 6
+            p = tween(t, 7.5 + j * 0.06, 8.5 + j * 0.06, 0, 1)
+            hx, hy = along(
+                [(734, 314), (824, 249), (935 + 73 * cos(a), 273 + 73 * sin(a))], p
+            )
+            oval(s, hx, hy, 8, 8, BLUE)
     s.dot(x, y, 23, PURPLE)
     s.text(x, y - 2, "C", 30)
-    s.text(640, 515, "Follow one carbon atom into glucose", 36, WHITE)
+    s.text(
+        640,
+        515,
+        "Water supplies hydrogen for glucose."
+        if t >= 8.4
+        else "Follow one carbon atom into glucose",
+        36,
+        WHITE,
+    )
 
 
 def recipe(s, t, key):
@@ -400,7 +427,9 @@ def recipe(s, t, key):
         for i, (y, label, c) in enumerate(
             [(273, "Glucose", GOLD), (443, "Oxygen", MINT)]
         ):
-            start = ([6.7, 8.2] if key == "join" else [5.8, 5.8])[i]
+            start = ([6.7, s.beat(2, 8.2)] if key == "join" else [s.beat(1, 5.8)] * 2)[
+                i
+            ]
             if t > start:
                 if i or key != "join":
                     flow(s, [(750, 361), (854, y), (955, y)], t, c, 3, 13, 2.4)
@@ -413,7 +442,7 @@ def recipe(s, t, key):
             )
     if key == "join":
         carbon(s, t)
-    if key == "recipe" and t > 6:
+    if key == "recipe" and t > 4.5:
         s.text(640, 513, "Water + carbon dioxide  make  glucose + oxygen", 37, WHITE)
 
 
@@ -464,7 +493,7 @@ def pond(s, t, key):
             xx = x + 11 * sin(t + i * 0.6 + j)
             s.d.line((x, 543, xx, y), JADE, 6)
             leaf(s, xx, y, 0.26, (-1) ** i)
-    back = on and t > 4.8
+    back = on and t > s.beat(1, 4.8)
     s.badge(
         955,
         309,
@@ -473,10 +502,13 @@ def pond(s, t, key):
     )
     if back:
         flow(s, [(934, 381), (783, 409), (648, 429)], t, PURPLE, 5, 14)
-        if t > 7:
+        if t > s.beat(1, 4.8) + 2:
             s.badge(329, 398, "Glucose", GOLD)
             for j in range(3):
-                x, y = along([(650, 427), (447, 420)], ((t - 7) * 0.4 + j / 3) % 1)
+                x, y = along(
+                    [(650, 427), (447, 420)],
+                    ((t - s.beat(1, 4.8) - 2) * 0.4 + j / 3) % 1,
+                )
                 s.d.regular_polygon((x, y, 15), 6, 30, GOLD, INK, 3)
 
 

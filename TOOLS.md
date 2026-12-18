@@ -152,3 +152,29 @@ the actual fixed frame rate. Match frame boundaries and verify the stops.
 Bundling the HTML and identically named MP4 together keeps offline playback
 working. Run the same accuracy, legibility, pacing and playback checks.
 Call `player.bundle(path_to_mp4)` after the HTML is written to create the ZIP.
+
+## Shortcuts for illustrated scenes
+
+Use camera coordinates to draw sharp layers with parallax. In visuals.py,
+Camera.move interpolates a view, route traces a supplied map path, timeline
+reveals ordered events at equal intervals, transform tracks matching terms,
+graph links numeric ranges to display coordinates, molecule labels atoms
+and wheel marks rotation. Supply correct units, dates and geography. Use
+effects.flow for a schematic flow and effects.cutaway for transparent 3D.
+Reuse character acting from lessons/bakery.py or lessons/sunlight.py only
+when appropriate. Adjust expression and gesture to the line.
+
+## External speech
+
+The standard build uses local speech. Only use the external adapter if the
+user explicitly authorises both sending the non-identifying script and
+paying the API charges. Keep keys outside the repo. Review the script and
+[API terms and pricing](https://openai.com/api/pricing/) first.
+
+`python speech_export.py sunlight` previews counts locally. With explicit
+authorisation and OPENAI_API_KEY set, add `--send-and-bill` to send each
+spoken turn to the OpenAI speech API. It requests an Irish English accent
+by default. British and US are also accepted via `--accent`. Check the
+actual pronunciation and disclose the synthetic voices. Reuse matching
+recordings by running `python render.py sunlight --recordings out/sunlight-speech`.
+Keep paid recordings private. Never retry a billable request blindly.

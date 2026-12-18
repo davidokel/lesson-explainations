@@ -80,6 +80,12 @@ class Stage:
     def dot(self, x, y, r, colour):
         self.d.ellipse((x - r, y - r, x + r, y + r), colour, INK, 4)
 
+    phrases = ()
+
+    def beat(self, index, fallback):
+        """Start of a zero-based spoken phrase, with silent timing fallback."""
+        return self.phrases[index][0] if 0 <= index < len(self.phrases) else fallback
+
     def pause(self, t, seconds):
         """Count down only the quiet interval after the question."""
         if 0 <= t < seconds:
@@ -105,8 +111,13 @@ class Scene:
     full_bleed: bool = False
     speed: float | None = None
 
+    visual_key: str = ""
+    # Elapsed seconds for each spoken phrase, excluding the quiet countdown.
+    phrases: tuple[tuple[float, float, str], ...] = ()
+
     def frame(self, t):
         stage = Stage(self.background)
+        stage.phrases = self.phrases
         if not self.full_bleed:
             # One short title entrance, followed by a stable reading position.
             stage.text(640, 88 + tween(t, 0, 0.36, -17, 0), self.title, 62)

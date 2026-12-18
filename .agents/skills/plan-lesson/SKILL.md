@@ -20,8 +20,9 @@ topic, tailor these two questions to concrete actions at that school stage.
 2. Where do they get stuck, or what should they be able to explain afterwards?
    Offer specific misconceptions or tasks. Accept the learner's own words.
 
-If it changes the approach, add one optional question about the purpose
-(exam, understanding, catch-up), interests or preferred presentation.
+Select up to three more questions only if useful. Ask about purpose (exam,
+understanding or catch-up), familiar interests and preferred presentation.
+Usually three questions suffice. Never pad the batch.
 Apply volunteered accessibility preferences without asking for diagnoses.
 Offer “Unsure” for both and allow free text. Never request identifying or
 sensitive details. No questions about software or approval of the plan.
@@ -31,6 +32,10 @@ an answer. If optional answers are unavailable, say what you assume and
 start with a low-stakes prediction that tests the prerequisite.
 
 ## Plan once
+
+Reuse a recent verified course extract in out/ when the cohort and outcome
+match. Keep URL, date, exact outcome and level beside it. Recheck uncertain
+or changing requirements. Avoid reading full specifications repeatedly.
 
 Verify the relevant Irish cohort, level and outcome on curriculumonline.ie
 and examinations.ie when applicable. Check transition dates. Never invent
@@ -51,6 +56,12 @@ prerequisites. Split a whole chapter into coherent parts.
 4. Remove one step for guided practice. Explain the answer and why.
 5. Test the same reasoning in a fresh context. Reserve a different no-notes
    question for tomorrow. A completed video cannot establish understanding.
+
+Cover diagnosis, prediction, misconception, guided application and transfer.
+A single good question can do two jobs. Write PRACTICE using practice.Practice
+(see lessons/sunlight_practice.py). Three short questions for tomorrow,
+three varied applications for next week, answers with reasons, model
+explanation, likely mistake and follow-up prompt. Explain any new terms.
 
 Use oral prompts for younger pupils, objects before symbols for primary
 maths, labelled mechanisms for Junior Cycle and course-specific applications

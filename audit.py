@@ -23,9 +23,55 @@ def checks(scenes):
     return warnings
 
 
+def check_audio(video, steps):
+    """Check decoded audio against player timings, without a network service."""
+    import sys
+    from array import array
+
+    raw = subprocess.check_output(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-i",
+            str(video),
+            "-vn",
+            "-ac",
+            "1",
+            "-ar",
+            "8000",
+            "-f",
+            "s16le",
+            "-",
+        ]
+    )
+    data = array("h", raw)
+    if sys.byteorder != "little":
+        data.byteswap()
+    alerts = []
+    if abs(len(data) / 8000 - steps[-1]["end"]) > 0.10:
+        alerts.append("Sound and video lengths differ. Check the last cut.")
+    for i, step in enumerate(steps, 1):
+        a, b, c = step["start"], step["stop"], step["end"]
+        if max(map(abs, data[int(8000 * a) : int(8000 * (b or c))]), default=0) < 100:
+            alerts.append(f"{i} missing or very quiet narration")
+        if (
+            b is not None
+            and max(
+                map(abs, data[int(8000 * (b + 0.06)) : int(8000 * (c - 0.06))]),
+                default=0,
+            )
+            > 100
+        ):
+            alerts.append(f"{i} sound during countdown")
+    return alerts
+
+
 def packet(scenes, video, fps, *, voiced=True):
     steps = timeline(scenes, fps)
     warnings = checks(scenes)
+    if voiced:
+        warnings.extend(check_audio(video, steps))
     out = video.parent / (video.stem + "-review")
     out.mkdir(exist_ok=True)
     index = 0

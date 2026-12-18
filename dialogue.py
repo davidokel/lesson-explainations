@@ -19,6 +19,7 @@ def turn(
     full_bleed=False,
     seconds=None,
     speed=None,
+    visual_key="",
 ):
     if speed is not None and not 0.5 <= speed <= 2:
         raise ValueError("Choose a speech speed between 0.5 and 2")
@@ -38,4 +39,5 @@ def turn(
         cue,
         full_bleed,
         speed,
+        visual_key,
     )
