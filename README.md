@@ -210,3 +210,12 @@ and index reviewed files privately under out. Costs in build.json are unknown
 unless the runtime actually supplies them. Reusable shot caches invalidate
 on changes to shared drawing dependencies. Declare every input including
 external art and helper modules.
+
+### Cinematic shots
+
+The Geography and heart lessons use local Three.js renders. After installing
+the [graphics tools](TOOLS.md), run `python render.py ridge` or
+`python render.py heart`. The first build creates the required frames under
+out. Further builds reuse completed sequences and unchanged encoded shots.
+See [direction](DIRECTION.md) for the component interface and specialist rules.
+The renderer records how many frames it actually rendered in build.json.

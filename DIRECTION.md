@@ -23,3 +23,51 @@ locations to oriented sections. Biology tracks the same structure across
 scales. Maths conserves quantities across transformations. History dates
 and attributes sources. Languages link sound to meaning. English ties
 claims to highlighted evidence. Choose a visible invariant for any subject.
+
+## Select a medium and test the hard shot
+
+Run `python direction.py junior geography "Predict the volcanic zone"` with
+the actual stage, subject and observable goal. Use `--help` for available
+subjects. Use these short outputs as the brief, then add the starting skill,
+mistake and transfer question. Clause and label lengths are prompts for
+judgement. Keep the learner's age and prerequisite knowledge independent.
+
+If spatial relationships remain unclear in the prototype, use
+`--problem spatial`. Use accuracy for a disputed causal claim, access for
+an unreadable or inaccessible representation. When permitted, commission
+one specialist using fresh context. Ask for one module, one preview and a
+check of the invariant. The creator owns integration and full renders.
+Exclude parent identifiers, entire chats, unrelated files and logs.
+The independent critic must be separate from any specialist.
+
+## Three.js scenes
+
+Install the locked Node dependencies and Chromium as described in TOOLS.md.
+With trusted local source only, add engines/slug.js exporting
+`build(T,scene,camera)` returning a function of elapsed seconds and fraction
+0 to 1. Set absolute transforms on each call so random frame access works.
+Three.js colour output is sRGB, the perspective camera is 16:9, time is
+24 fps. Use seeded randomness, a clear silhouette, foreground and depth,
+lighting that reveals form, and a camera move motivated by the explanation.
+The frame renderer blocks network requests. Any borrowed assets still need
+licence checks. Inspect a single sample with
+`node engines/film.mjs slug 120 60`. Open out/slug-120/preview.jpg. Inspect
+first, middle and last poses before committing to long expensive shots.
+
+In the lesson declare FILMS = {"slug":120} and SHOT_FILMS = {"key":"slug"}.
+Supply visual_key="key" on the relevant turn and call
+`film.plate(stage,"slug",120,elapsed_seconds)` before drawing labels.
+For a 5 second shot, use 120 frames. Synchronise to measured speech using
+stage.beat. Use labels attached to the projected point, carry one object
+through the transition and return to a stable view. Explain stylised colours,
+cutaways and time compression. See lessons/ridge.py and lessons/heart.py.
+Put shared dependencies in DRAWING_INPUTS and scene-only assets in
+SHOT_INPUTS = {"key":["assets/example.png"]}. Include every file that affects
+the drawing. Change visual_key if a closure changes without changing the
+script. Shared painter edits still invalidate all consumers.
+
+Reuse engines/landscape.js for deterministic relief, light and mist.
+Use engines/section.js for an exposed section, engines/cell.js for curved
+organic forms. Check for holes, geometry popping, false connections, text
+covering the mechanism and missed endpoints. Prefer a precise still diagram
+when a moving view would make evidence harder to inspect.

@@ -4,13 +4,55 @@ from dialogue import turn
 from practice import Practice
 
 AGE = "junior"
-DRAWING_INPUTS = ["studio.py", "terrain.py", "assets/atlantic.png", "assets/andes.png"]
+DRAWING_INPUTS = ["studio.py"]
+FILMS = {"lava": 240, "section": 144}
+SHOT_FILMS = {"ridge-0": "lava", "ridge-4": "section"}
+SHOT_INPUTS = {f"ridge-{i}": ["terrain.py"] for i in range(1, 22)}
+for index in (2, 3, 4, 20, 21):
+    SHOT_INPUTS[f"ridge-{index}"].append("assets/atlantic.png")
+SHOT_INPUTS["ridge-14"].append("assets/andes.png")
 
 
 def shot(i, title, line, learner=False, hint="", think=5):
     def draw(s, t):
         from terrain import paint
 
+        from film import plate
+        from studio import Layout, arrow
+        from motion import ease, Stage
+        from PIL import Image
+
+        if i == 0:
+            plate(s, "lava", 240, t)
+            if t > 1:
+                Layout(s, AGE).label("Iceland", 176, 548, focus=True)
+            return
+        if i == 4 and t >= 1.8:
+            a = Stage("#112331")
+            plate(a, "section", 144, t - 1.8)
+            if t < 2.4:
+                paint(s, 1.7, i)
+                s.image.paste(Image.blend(s.image, a.image, ease((t - 1.8) / 0.6)))
+                return
+            s.image.paste(a.image)
+            layout = Layout(s, AGE)
+            layout.label("Across Iceland   /   Model", 640, 59, size=38)
+            if t > 5.8:
+                layout.label("West", 167, 152)
+                layout.label("East", 1113, 152)
+                layout.label("Plate", 304, 301)
+                layout.label("Mantle", 636, 474, focus=True)
+                for side in [-1, 1]:
+                    arrow(
+                        s.d,
+                        (640 + side * 57, 236),
+                        (640 + side * 169, 236),
+                        "#ffffff",
+                        8,
+                    )
+            if t > s.beat(2, 8):
+                layout.label("Mostly solid rock", 636, 551)
+            return
         paint(s, t, i)
 
     return turn(
@@ -42,7 +84,7 @@ SCENES = [
         2,
         "Two islands",
         "Here's your first clue. The rigid outer shell of Earth is broken into huge moving pieces called plates. | Watch the line where two plates meet. | Which island is on that boundary?",
-        hint="Trace the line from south to north.",
+        hint="Trace the line from south to north. || Which island does the line cross?",
         think=3,
     ),
     shot(
@@ -60,7 +102,7 @@ SCENES = [
         "A crack in Ireland",
         "So if a deep crack opened in Ireland, would lava come straight out of it?",
         True,
-        "What would have to be underneath the crack?",
+        "What would have to be underneath the crack? || Is there a supply of molten rock?",
         4,
     ),
     shot(
@@ -98,7 +140,7 @@ SCENES = [
         12,
         "Test the rule",
         "Here are two boundaries from above. At [[A]], plates slide past each other. At [[B]], they move apart. | Where would you expect hot rock to rise and start melting? Explain your choice.",
-        hint="Which motion makes room for rock to rise?",
+        hint="Which motion makes room for rock to rise? || Look at the space between the moving plates.",
     ),
     shot(
         13,
@@ -125,7 +167,7 @@ SCENES = [
         17,
         "An unfamiliar coastline",
         "Now the ocean is on the right. | Where would you expect volcanoes to form? At the trench, or further inland? | Pause if you need time to explain why.",
-        hint="Trace the oceanic plate down. Where will it be deep enough to release water?",
+        hint="Trace the oceanic plate down. Where will it be deep enough to release water? || Which surface lies above that deep part of the plate?",
     ),
     shot(
         18,
@@ -142,7 +184,7 @@ SCENES = [
         20,
         "Back to the Atlantic",
         "Back to our two islands. | Without any labels, explain to someone why eruptions are much more likely in Iceland than in Ireland today.",
-        hint="Where are plates spreading? What happens to pressure as rock rises?",
+        hint="Where are plates spreading? What happens to pressure as rock rises? || Which island also has a hotspot?",
     ),
     shot(
         21,

@@ -236,7 +236,8 @@ def spread(s, t, i, l, b, c):
             INK,
             16,
         )
-        l("Crack", 390, 305, (630, 279))
+        if i == 6 or t >= 1.15:
+            l("Crack", 390, 305, (612, 279))
         if i == 6 and t > b:
             l("Solid mantle", 652, 499, focus=True)
         return

@@ -22,7 +22,8 @@ def timeline(scenes, fps):
                 "end": end,
                 "stop": end - scene.pause if scene.pause else None,
                 "title": scene.title,
-                "hint": scene.hint,
+                "hint": scene.hint.partition(" || ")[0],
+                "followup": scene.hint.partition(" || ")[2],
                 "speaker": "Learner" if scene.speaker == "am_fenrir" else "Teacher",
                 "phrases": [
                     [
@@ -37,18 +38,26 @@ def timeline(scenes, fps):
     return result
 
 
-def write_player(scenes, video, fps, practice=None):
+def write_player(scenes, video, fps, practice=None, age=None, coaching=()):
+    from direction import AGES, theme
+    from coaching import panel
+
     data = timeline(scenes, fps)
     if any(item["phrases"] for item in data):
         video.with_suffix(".vtt").write_text(captions(data))
     steps = json.dumps(data).replace("<", "\\u003c")
     template = Path(__file__).with_name("player.html").read_text()
+    if age:
+        template = template.replace("</style>", "</style>" + theme(age), 1).replace(
+            "Try explaining your answer out loud.", AGES[age][2]
+        )
     video.with_suffix(".html").write_text(
         template.replace("LESSON_FILE", html.escape(video.name, quote=True))
         .replace("LESSON_STEPS", steps)
         .replace(
             "<!--PRACTICE-->",
-            transcript(data)
+            panel(coaching, data)
+            + transcript(data)
             + (
                 practice.html().replace(
                     '<details class="adult"',

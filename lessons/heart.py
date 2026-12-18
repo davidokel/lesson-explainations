@@ -1,11 +1,14 @@
-from math import pi, sin, cos
+from math import pi, sin, cos, tan
+from film import plate
 from dialogue import turn
 from motion import WHITE, GOLD, INK, tween, alternate
 from studio import Layout, arrow
 from practice import Practice
 
 AGE = "senior"
-DRAWING_INPUTS = ("studio.py",)
+DRAWING_INPUTS = ("studio.py", "film.py", "engines/cell.js")
+FILMS = {"cell": 120}
+SHOT_FILMS = {"deliver": "cell"}
 PRACTICE = Practice(
     "Trace one red blood cell on a full trip and explain what changes at each stop.",
     "Fifth and sixth classes · Science · Living things · Human life",
@@ -140,8 +143,24 @@ def kick(s, t):
         oval(d, u + (i > 0) * 53 * cos(b), v + (i > 0) * 53 * sin(b), 17, 17, INK)
 
 
+def close_up(s, t, duration):
+    # End on the three dots just before the map shows two leaving for the muscle.
+    frame = round(119 * min(1, t / duration))
+    plate(s, "cell", 120, frame / 24)
+    layout = Layout(s, AGE)
+    layout.label("Red blood cell", 202, 176, anchor=(382, 325), size=38)
+    # Perspective projection of the rightmost dot in engines/cell.js.
+    angle = -0.87 + 0.51 * sin(frame / 119 * pi * 0.76)
+    scale = 360 / tan(pi / 10) / (8 - 0.66 * cos(angle))
+    edge = (640 + 0.635 * scale, 360 - (0.25 - 0.66 * sin(angle)) * scale)
+    layout.label("Oxygen", 1075, 216, anchor=edge, size=38)
+
+
 def shot(key, title, lines, text, learner=False, think=0, hint=""):
     def draw(s, t):
+        if key == "deliver" and t < s.beat(1, 2.9):
+            close_up(s, t, s.beat(1, 2.9))
+            return
         d = s.d
         d.rounded_rectangle((38, 38, 510, 604), 34, "#143450")
         d.text((78, 100), title, fill=GOLD, font=alternate(34), anchor="lm")
@@ -205,11 +224,11 @@ SCENES = [
         "Does the leg/use up the/blood?",
         "You kick a ball. Your leg muscles use oxygen carried by your blood. Do they use up the blood too? What do you think?",
         think=4,
-        hint="Picture what would have to happen before your next kick.",
+        hint="Picture what would have to happen before your next kick. || Would the muscle need a new red blood cell every time?",
     ),
     shot(
         "deliver",
-        "Inside the leg",
+        "One red blood cell",
         "Watch the dots/and the cell.",
         "The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen. | Some oxygen passes out into the muscle. It helps the muscle release energy from food.",
     ),
@@ -245,7 +264,7 @@ SCENES = [
         "Can the cell go straight from the lungs to my leg? Trace the tube. Which stop comes next, and why?",
         True,
         4,
-        "Follow the arrow down from the lungs.",
+        "Follow the arrow down from the lungs. || What gives blood the push to reach a muscle?",
     ),
     shot(
         "left",
@@ -272,7 +291,7 @@ SCENES = [
         "From the arm/back to the arm./Trace the trip.",
         "A drummer's arm has just taken oxygen from the blood. Follow the ring with your finger for another delivery to that arm. Where does more oxygen come from?",
         think=5,
-        hint="Look for two visits to the pump.",
+        hint="Look for two visits to the pump. || Where can blood pick up oxygen from the air?",
     ),
     shot(
         "arm",

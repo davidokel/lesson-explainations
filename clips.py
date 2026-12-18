@@ -42,7 +42,28 @@ def drawing_version(module, fps):
         with path.open("rb") as f:
             for data in iter(lambda: f.read(1024 * 1024), b""):
                 h.update(data)
-    return h.hexdigest()
+    base = h.hexdigest()
+    uses = getattr(module, "SHOT_FILMS", {})
+    local = getattr(module, "SHOT_INPUTS", {})
+    if not uses and not local:
+        return base
+    versions = {"": base}
+    hashes = {}
+    for key in set(uses) | set(local):
+        if not key or key not in {s.visual_key for s in module.SCENES}:
+            raise ValueError(f"Unknown visual key {key!r}")
+        digest = h.copy()
+        deps = list(local.get(key, ()))
+        if key in uses:
+            film = uses[key]
+            deps.extend(["film.py", f"out/{film}-{module.FILMS[film]}/version"])
+        for dep in deps:
+            if dep not in hashes:
+                hashes[dep] = hashlib.sha256((root / dep).read_bytes()).digest()
+            digest.update(str(dep).encode())
+            digest.update(hashes[dep])
+        versions[key] = digest.hexdigest()
+    return versions
 
 
 def encode(scene, path, fps):
@@ -91,7 +112,12 @@ def assemble(scenes, video, audio, fps, version, stats):
             values = {
                 k: v for k, v in vars(scene).items() if k not in ("paint", "hint")
             }
-            key = hashlib.sha256(repr((version, values)).encode()).hexdigest()
+            stamp = (
+                version.get(scene.visual_key, version[""])
+                if isinstance(version, dict)
+                else version
+            )
+            key = hashlib.sha256(repr((stamp, values)).encode()).hexdigest()
             clip = cache / (key + ".mp4") if reuse else base / f"{i}.mp4"
             if clip.exists() and clip.stat().st_size:
                 hits += 1

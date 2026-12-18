@@ -1,11 +1,28 @@
 """Rebuild Pages from approved demos in docs. Never scan family outputs."""
 
 import json, re
+from zipfile import ZipFile, BadZipFile
 from pathlib import Path
 from companion import captions, transcript
 from player import bundle
 
 PUBLIC = ("fractions", "diffusion", "sunlight", "volcanoes", "ridge", "heart")
+
+
+def unchanged(movie):
+    """Avoid repackaging identical assets just because their timestamps changed."""
+    try:
+        with ZipFile(movie.with_suffix(".zip")) as archive:
+            files = [
+                movie.with_suffix(s)
+                for s in (".html", ".mp4", ".vtt")
+                if movie.with_suffix(s).is_file()
+            ]
+            return sorted(archive.namelist()) == sorted(p.name for p in files) and all(
+                archive.read(p.name) == p.read_bytes() for p in files
+            )
+    except (BadZipFile, FileNotFoundError):
+        return False
 
 
 def build(root):
@@ -19,12 +36,15 @@ def build(root):
         practice = re.search('<article id="practice">.*?</article>', page, re.S)
         if not practice:
             raise ValueError("Missing practice for " + name)
+        support = re.search('<section class="coaching">.*?</section>', page, re.S)
         track = captions(steps)
         if len(track) > 10:
             movie.with_suffix(".vtt").write_text(track)
-        bundle(movie)
+        if not unchanged(movie):
+            bundle(movie)
         catalog[name] = dict(
             steps=steps,
+            support=support[0] if support else "",
             practice=practice[0],
             transcript=transcript(steps),
             captions=len(track) > 10,

@@ -89,3 +89,14 @@ using the actual file and evidence. Choose self for a self-review. This
 checks the pack and records the reviewed version privately. Rebuilds need
 fresh evidence. Keep all private outputs outside docs/. Prefer one combined
 fix pass and smaller local previews over re-reading long exports.
+
+Give the learner two or three targeted replay options with a module-level
+COACHING list of (difficulty, zero-based demonstration index, fresh task).
+Use the missed concept, never a judgement about the child. Check each link
+goes to the correct explanation. See coaching.py. Prioritise a sustained
+3D shot where it makes the mechanism clearer. Inspect actual frames and
+give the review agent only level, goal, output paths and unstable timestamps.
+
+For lessons using the local graphics tools run
+`node engines/check-player.mjs out/NAME.mp4` against the trusted final player.
+This exercises the 390px layout, pauses, both hints and replay links offline.

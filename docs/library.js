@@ -70,9 +70,9 @@ function watch(l,version){
  const i=library.indexOf(l),prev=library[(i+library.length-1)%library.length],next=library[(i+1)%library.length];
  const data=catalog[file]||{},steps=data.steps|| (file==='lesson'?['Cold can','Three states','Diffusion','Quick quiz'].map((title,j)=>({title,start:[0,49,149.6,249][j],end:[49,149.6,249,280][j],stop:null})):[]);
  document.title=l.title+' · Lesson Motion';
- main.innerHTML=`<div class="viewer"><a class="back" href="#home">${icon('back')}Lesson library</a>
+ main.innerHTML=`<div class="viewer ${l.year.endsWith('class')?'primary-view':'secondary-view'}"><a class="back" href="#home">${icon('back')}Lesson library</a>
  <div class="year">${l.subject} · ${l.year}</div><h1>${l.title}</h1>
- <video controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="captions.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
+ <video ${['heart','ridge'].includes(file)?`poster="${file}.jpg"`:''} controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="captions.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
  <div id="caption" hidden></div><div id="clue" hidden></div>
  <div class="tools" id="think" hidden><button class="button primary" id="answer">Show explanation</button><button class="button" id="hint">Give me a hint</button></div>
  <div class="tools" ${steps.length?'':'hidden'}><select id="steps" aria-label="Jump to a step">${steps.map((s,j)=>`<option value="${j}">${j+1}. ${s.title}</option>`).join('')}</select>
@@ -85,7 +85,7 @@ function watch(l,version){
  ${l.id==='lesson'?'<a class="button" href="particle-review.pdf">Worksheet &amp; answers</a>':''}</div>
  ${l.old.length?`<details ${file!==l.id?'open':''}><summary>Lesson versions</summary><select aria-label="Choose lesson version" id="version">${[[l.id,'Latest lesson · '+l.time],...l.old].map(([id,name])=>`<option value="${id}" ${id===file?'selected':''}>${name}</option>`).join('')}</select></details>`:''}
  <nav class="more"><a class="link" href="#${prev.id}">← ${prev.title}</a><a class="link" href="#${next.id}">${next.title} →</a></nav>
- ${data.transcript||''}${data.practice||''}${l.id==='lesson'?'<div class="worksheet"><h2>Try the six questions</h2><img src="review-1.png" alt="Particle theory worksheet"><details><summary>Check answers</summary><img src="review-2.png" alt="Answers"></details></div>':''}
+ ${data.support||''}${data.transcript||''}${data.practice||''}${l.id==='lesson'?'<div class="worksheet"><h2>Try the six questions</h2><img src="review-1.png" alt="Particle theory worksheet"><details><summary>Check answers</summary><img src="review-2.png" alt="Answers"></details></div>':''}
  </div>`;
  const el=id=>document.getElementById(id),v=main.querySelector('video');
  let index=0,held=false;
@@ -99,15 +99,16 @@ function watch(l,version){
  if(document.activeElement!==el('steps'))el('steps').value=index;
  const thinking=s.stop!=null&&t>=s.stop;
  el('think').hidden=!thinking;
- if(!thinking){held=false;el('clue').hidden=true}
+ if(!thinking){held=false;el('clue').hidden=true;el('hint').hidden=false;el('hint').textContent='Give me a hint'}
  if(thinking&&el('wait')?.checked&&!held){v.pause();held=true}
  const line=el('dialogue')?.checked&&s.phrases?.find(([a,b])=>t>=a&&t<b);
  el('caption').hidden=!line;
  if(line)el('caption').textContent=s.speaker+' · '+line[2]
  }
+ main.querySelectorAll('[data-revisit]').forEach(btn=>btn.onclick=()=>{v.scrollIntoView({block:"center"});jump(steps[+btn.dataset.revisit].start+.01)});
  v.ontimeupdate=v.onseeked=sync;
  v.onplay=()=>{if(held&&!v.seeking)jump(steps[index].end+.01)};
- el('hint').onclick=()=>{v.pause();held=true;el('clue').hidden=false;el('clue').textContent=steps[index].hint};
+ el('hint').onclick=()=>{v.pause();held=true;const next=!el('clue').hidden&&steps[index].followup;el('clue').hidden=false;el('clue').textContent=next||steps[index].hint;el('hint').hidden=!!next||!steps[index].followup;el('hint').textContent='Another hint'};
  el('answer').onclick=()=>jump(steps[index].end+.01);
  el('steps').onchange=e=>{jump(steps[+e.target.value].start+.01);e.target.blur()};
  el('replay').onclick=()=>jump(steps[index].start+.01);

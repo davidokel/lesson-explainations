@@ -69,6 +69,9 @@ li details p{margin:0}
 const steps=LESSON_STEPS;
 const el=id=>document.getElementById(id);
 const movie=el("movie");
+document.querySelectorAll('[data-revisit]').forEach(btn=>btn.onclick=()=>{
+ movie.scrollIntoView({block:"center"});go(steps[+btn.dataset.revisit].start+.01)
+});
 steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
 el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
 el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
@@ -82,7 +85,7 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
-  if(!value)hintOpen=false;
+  if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -115,7 +118,8 @@ function go(t){
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{const next=hintOpen&&steps[index].followup;hintOpen=true;movie.pause();hold(true);el("clue").textContent=next||steps[index].hint;el("clue").hidden=false;
+el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another hint"};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);

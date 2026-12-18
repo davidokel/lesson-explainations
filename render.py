@@ -60,6 +60,9 @@ def main():
         "speech_generated": 0,
         "speech_reused": 0,
     }
+    from film import prepare
+
+    prepare(module, stats)
     audio = None
     name = args.lesson
     if args.recordings:
@@ -92,9 +95,25 @@ def main():
     assemble(scenes, video, audio, FPS, drawing_version(module, FPS), stats)
     rendered = perf_counter()
     practice = getattr(module, "PRACTICE", None)
-    write_player(scenes, video, FPS, practice)
+    age = getattr(module, "AGE", None)
+    from coaching import DEMOS
+
+    write_player(
+        scenes,
+        video,
+        FPS,
+        practice,
+        age,
+        getattr(module, "COACHING", DEMOS.get(args.lesson)),
+    )
     bundle(video)
     review = packet(scenes, video, FPS, voiced=audio is not None)
+    from direction import notes
+
+    checks = notes(scenes, age)
+    if checks:
+        with (review / "checks.txt").open("a") as f:
+            f.write("\n" + "\n".join(checks))
     stats.update(
         practice=bool(practice),
         runtime_seconds=round(timeline(scenes, FPS)[-1]["end"], 2),

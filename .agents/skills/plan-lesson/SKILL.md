@@ -68,3 +68,10 @@ maths, labelled mechanisms for Junior Cycle and course-specific applications
 for Leaving Cert. Use Irish English, correct fadas and metric units. Respect
 the requested language. Consult the relevant section of TEACHING.md for
 age-specific guidance, accessibility and research. Continue to animate-lesson.
+
+Select AGE and a subject using `python direction.py --help`. Run it once with
+the goal, stage and subject. Keep just the relevant output in the brief.
+If a previous answer is available, teach the missing reasoning and test it
+on a new example. Give questions a cue and then a more specific clue in
+`hint="cue || next clue"`. Never reveal the answer in either. The player
+shows the second clue only on request.
