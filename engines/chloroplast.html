@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8">
+<script type="module">
+import * as T from './three.module.js';
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(672,440);
+document.body.append(renderer.domElement);
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,2.62,-2.62,.1,50);
+const light=new T.DirectionalLight(0xfff3d9,2.4);
+light.position.set(-4,8,2);
+scene.add(light,new T.HemisphereLight(0xfafff7,0x12665c,1.7));
+const group=new T.Group();
+scene.add(group);
+function mesh(geometry,color,x,y,z){
+  const obj=new T.Mesh(geometry,new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.48}));
+  group.add(obj);obj.position.set(x,y,z);return obj;
+}
+const {PI,cos,sin}=Math;
+const lower=new T.SphereGeometry(1,72,32,0,2*PI,PI/2,PI/2);
+mesh(lower,0x087258,0,0,0).scale.set(3.45,1.32,2.18);
+mesh(lower,0xb7e969,0,.03,0).scale.set(3.27,1.04,2);
+for(const [r,c] of [[3.44,0x35cc84],[3.26,0x9be16a]]){
+ const rim=mesh(new T.TorusGeometry(r,.065,10,96),c,0,0,0);
+ rim.rotation.x=PI/2;rim.scale.y=.63;
+}
+for(let j=-1;j<2;j++){
+ const z=j*1.03, span=j?1.49:2.25;
+ mesh(new T.BoxGeometry(span*2,.09,.38),0x51bf41,0,-.12,z);
+ for(let i=0;i<4;i++){
+  const x=span*(i*2/3-1);
+  mesh(new T.BoxGeometry(.37,.08,Math.abs(z)+.1),0x40b865,x,-.3,z/2);
+  for(let n=0;n<6;n++){
+   const height=-.48+n*.143;
+   mesh(new T.CylinderGeometry(.456,.456,.136,28),n%2?0x12955a:0x0b774a,x,height,z);
+   mesh(new T.TorusGeometry(.435,.028,8,28),0x7ae552,x,height+.061,z).rotation.x=PI/2;
+  }
+ }
+}
+for(let i=0;i<65;i++){
+ const a=i*2.39;
+ mesh(new T.SphereGeometry(.04,8,6),0xf2fbc5,2.91*cos(a),-.19+.14*sin(i),1.69*sin(a));
+}
+window.draw=t=>{
+ const p=t/4,theta=-.55+.85*p,h=.34+.52*p;
+ camera.position.set(10*sin(theta)*cos(h),10*sin(h),10*cos(theta)*cos(h));
+ camera.lookAt(0,-.17,0);renderer.render(scene,camera);
+};
+</script>

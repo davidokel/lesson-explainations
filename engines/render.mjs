@@ -6,9 +6,9 @@ import {chromium} from 'playwright-core';
 
 const shot = process.argv[2];
 const count = Number(process.argv[3] ?? 96);
-if (!['svg', 'three', 'cake', 'remotion'].includes(shot) ||
+if (!['bounce', 'svg', 'three', 'cake', 'chloroplast', 'remotion'].includes(shot) ||
     !Number.isSafeInteger(count) || count < 1 || count > 96) {
-  throw Error('Usage: npm run preview -- svg|three|cake|remotion [frames 1-96]');
+  throw Error('Usage: npm run preview -- bounce|svg|three|cake|chloroplast|remotion [frames 1-96]');
 }
 const chrome = [process.env.CHROME_PATH, '/usr/bin/chromium',
   '/usr/bin/google-chrome', chromium.executablePath()].find(p => p && existsSync(p));
@@ -33,6 +33,12 @@ if (shot === 'remotion') {
       ['/three.module.js','node_modules/three/build/three.module.js'],
       ['/three.core.js','node_modules/three/build/three.core.js'],
     ]);
+    if(shot==='bounce'){
+      const {build}=await import('esbuild');
+      const output=resolve(dir,'bounce.js');
+      await build({entryPoints:['engines/bounce.js'],bundle:true,format:'esm',outfile:output});
+      assets.set('/bounce.js',output);
+    }
     await page.route('**/*', async route=>{
       const url = new URL(route.request().url());
       if(url.origin!=='https://shot.test'||!assets.has(url.pathname))return route.abort();
@@ -44,7 +50,7 @@ if (shot === 'remotion') {
     await page.waitForFunction(()=>!!window.draw,null,{timeout:10000});
     for(let frame=0;frame<count;frame++){
       await page.evaluate(t=>{window.draw(t);},frame/24);
-      const data = shot === 'cake' ? Buffer.from(await page.evaluate(() => document.querySelector('canvas').toDataURL().split(',')[1]),'base64') : await page.screenshot({omitBackground:true});
+      const data = ['cake','chloroplast'].includes(shot) ? Buffer.from(await page.evaluate(() => document.querySelector('canvas').toDataURL().split(',')[1]),'base64') : await page.screenshot({omitBackground:true});
       await writeFile(resolve(dir,String(frame).padStart(4,'0')+'.png'),data);
     }
   } finally {await browser.close();}

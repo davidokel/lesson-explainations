@@ -103,6 +103,7 @@ class Scene:
     speaker: str = "af_heart"
     cue: str = ""
     full_bleed: bool = False
+    speed: float | None = None
 
     def frame(self, t):
         stage = Stage(self.background)

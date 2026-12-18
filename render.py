@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from audit import packet
 from player import bundle, write_player
 
 FPS = 24
@@ -78,26 +79,40 @@ def main():
     parser.add_argument(
         "--sheet", action="store_true", help="Draw the review sheet only"
     )
-    parser.add_argument("--voice", type=Path, help="Local Kokoro model directory")
+    narration = parser.add_mutually_exclusive_group()
+    narration.add_argument(
+        "--recordings", type=Path, help="Directory of 001.wav, 002.wav, etc."
+    )
+    narration.add_argument("--voice", type=Path, help="Local Kokoro model directory")
     args = parser.parse_args()
     if not args.lesson.isidentifier():
         parser.error("Give a lesson name, e.g. fractions")
-    scenes = importlib.import_module("lessons." + args.lesson).SCENES
+    module = importlib.import_module("lessons." + args.lesson)
+    scenes = module.SCENES
     out = Path("out")
     out.mkdir(exist_ok=True)
     audio = None
     name = args.lesson
-    if args.voice:
+    if args.recordings:
+        from voice import recorded
+
+        name += "-recorded"
+        audio = out / (name + ".wav")
+        scenes = recorded(scenes, args.recordings, audio, FPS)
+    elif args.voice:
         from voice import speak
 
         name += "-voiced"
         audio = out / (name + ".wav")
-        scenes = speak(scenes, args.voice, audio, FPS)
+        scenes = speak(
+            scenes, args.voice, audio, FPS, getattr(module, "PRONUNCIATIONS", None)
+        )
     sheet(scenes, out / (name + ".jpg"))
     if not args.sheet:
         movie(scenes, out / (name + ".mp4"), audio)
         write_player(scenes, out / (name + ".mp4"), FPS)
         bundle(out / (name + ".mp4"))
+        packet(scenes, out / (name + ".mp4"), FPS, voiced=audio is not None)
     print(
         "Created",
         out / name,

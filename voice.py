@@ -1,9 +1,12 @@
 """Local dialogue with measured pauses and optional original sound accents."""
 
+import hashlib
 import math
 import re
+import tempfile
 import wave
 from dataclasses import replace
+from pathlib import Path
 
 
 def phonemes(tokenizer, text):
@@ -68,23 +71,109 @@ def mix(scenes, dest, fps, synth):
     return result
 
 
-def speak(scenes, folder, dest, fps):
-    from kokoro_onnx import Kokoro
+def fingerprint(paths):
+    digest = hashlib.sha256()
+    for path in paths:
+        with path.open("rb") as file:
+            for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                digest.update(chunk)
+    return digest.hexdigest()
 
-    model = Kokoro(str(folder / "model.onnx"), str(folder / "voices.bin"))
+
+def spoken_form(text, pronunciations):
+    """Expand only complete words and symbols. Preserve original display text."""
+    if not pronunciations:
+        return text
+    if any(not name or not word.strip() for name, word in pronunciations.items()):
+        raise ValueError("Empty pronunciation")
+    pattern = "|".join(
+        re.escape(key) for key in sorted(pronunciations, key=len, reverse=True)
+    )
+    return re.sub(
+        r"(?<!\w)(?:" + pattern + r")(?!\w)", lambda m: pronunciations[m[0]], text
+    )
+
+
+def recorded(scenes, folder, dest, fps):
+    """Bring your own voice. Offline conversion supports recordings at any rate."""
+    import subprocess
+
+    import numpy as np
+
+    paths = iter(folder / f"{i:03}.wav" for i in range(1, len(scenes) + 1))
 
     def synth(scene):
-        if not scene.narration:
+        path = next(paths)
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        data = subprocess.check_output(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-nostdin",
+                "-i",
+                str(path),
+                "-f",
+                "f32le",
+                "-ar",
+                "24000",
+                "-ac",
+                "1",
+                "-",
+            ]
+        )
+        return np.frombuffer(data, dtype="<f4")
+
+    return mix(scenes, dest, fps, synth)
+
+
+def speak(scenes, folder, dest, fps, pronunciations=None):
+    from importlib.metadata import version
+
+    import numpy as np
+    from kokoro_onnx import Kokoro
+
+    files = (folder / "model.onnx", folder / "voices.bin")
+    key = fingerprint(files + (Path(__file__),)) + version("kokoro-onnx")
+    cache = dest.parent / ".speech"
+    cache.mkdir(exist_ok=True)
+    model = None
+    misses = 0
+
+    def synth(scene):
+        nonlocal model, misses
+        if not scene.narration.strip():
             raise ValueError("Add narration for " + scene.title)
+        speed = scene.speed or (1 if scene.speaker == "am_fenrir" else 0.92)
+        words = spoken_form(scene.narration, pronunciations)
+        signature = repr((key, scene.speaker, speed, words))
+        path = cache / (hashlib.sha256(signature.encode()).hexdigest() + ".npy")
+        if path.exists():
+            try:
+                samples = np.load(path, allow_pickle=False)
+                if samples.ndim == 1 and samples.size and np.isfinite(samples).all():
+                    return samples
+            except (OSError, ValueError, EOFError):
+                pass
+        if model is None:
+            model = Kokoro(*map(str, files))
         samples, rate = model.create(
-            phonemes(model.tokenizer, scene.narration),
+            phonemes(model.tokenizer, words),
             is_phonemes=True,
             voice=scene.speaker,
-            speed=1 if scene.speaker == "am_fenrir" else 0.92,
+            speed=speed,
             lang="en-us",
         )
         if rate != 24000:
             raise ValueError("Unexpected sample rate")
+        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+            tmpfile = Path(tmp) / path.name
+            np.save(tmpfile, samples, allow_pickle=False)
+            tmpfile.replace(path)
+        misses += 1
         return samples
 
-    return mix(scenes, dest, fps, synth)
+    result = mix(scenes, dest, fps, synth)
+    print(f"Speech: {misses} generated, {len(result) - misses} reused")
+    return result

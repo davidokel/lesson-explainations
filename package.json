@@ -5,9 +5,14 @@
         "preview": "node engines/render.mjs"
     },
     "dependencies": {
+        "@motion-canvas/core": "3.17.2",
         "@remotion/bundler": "4.0.550",
         "@remotion/renderer": "4.0.550",
+        "d3": "7.9.0",
+        "esbuild": "0.25.12",
         "gsap": "3.15.1",
+        "matter-js": "0.20.0",
+        "pixi.js": "8.9.2",
         "playwright-core": "1.66.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",

@@ -1,0 +1,113 @@
+import importlib.util
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from audit import checks
+from dialogue import LEARNER, TEACHER, turn
+from effects import along
+from lessons.sunlight import SCENES
+
+
+class Studio(unittest.TestCase):
+    def test_motion_path(self):
+        points = [(0, 0), (0, 0), (3, 0), (3, 1)]
+        self.assertEqual(along(points, 0.5), (2, 0))
+        self.assertEqual(along(points, 1.1), (3, 1))
+        self.assertEqual(along(points, -0.2), (0, 0))
+
+    def test_roles_and_prompts(self):
+        self.assertEqual({s.speaker for s in SCENES}, {LEARNER, TEACHER})
+        self.assertEqual(checks(SCENES), [])
+        for i, s in enumerate(SCENES):
+            if s.pause:
+                self.assertEqual(SCENES[i + 1].speaker, TEACHER)
+                self.assertFalse(SCENES[i + 1].pause)
+            for t in (0, 3.9, 8.2):
+                self.assertEqual(s.frame(t).size, (1280, 720))
+
+    def test_review_flags(self):
+        with self.assertRaises(ValueError):
+            turn("Question", None, "Why?", think=4)
+        s = turn("Question", None, "Why?", think=12, hint="Look")
+        self.assertEqual(len(checks([s])), 3)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("kokoro_onnx"), "optional voice dependencies"
+    )
+    def test_speech_cache(self):
+        import numpy as np
+
+        from voice import speak
+
+        with tempfile.TemporaryDirectory() as tmp, patch("kokoro_onnx.Kokoro") as model:
+            folder = Path(tmp)
+            for f in ["model.onnx", "voices.bin"]:
+                (folder / f).write_bytes(b"stub")
+            synth = model.return_value.create
+            model.return_value.tokenizer.phonemize.return_value = "test"
+            synth.return_value = (np.ones(800), 24000)
+            scenes = [turn("a", None, "Why?", learner=True), turn("b", None, "Why?")]
+            for _ in range(2):
+                speak(scenes, folder, folder / "voice.wav", 24)
+            self.assertEqual(synth.call_count, 2)
+            speak(
+                [scenes[0], turn("b", None, "Water.")], folder, folder / "voice.wav", 24
+            )
+            self.assertEqual(synth.call_count, 3)
+            (folder / "voices.bin").write_bytes(b"changed")
+            speak(scenes, folder, folder / "voice.wav", 24)
+            self.assertEqual(synth.call_count, 5)
+
+    def test_pronunciation_and_pace(self):
+        from voice import spoken_form
+
+        self.assertEqual(
+            spoken_form(
+                "CO2 and 5 m, not cm", {"CO2": "carbon dioxide", "m": "metres"}
+            ),
+            "carbon dioxide and 5 metres, not cm",
+        )
+        self.assertEqual(turn("Slow", None, "Two", speed=0.8).speed, 0.8)
+        with self.assertRaises(ValueError):
+            turn("Invalid", None, "Two", speed=0)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("numpy") and shutil.which("ffmpeg"),
+        "optional recorded speech",
+    )
+    def test_recorded_audio(self):
+        import wave
+
+        from voice import recorded
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with wave.open(str(folder / "001.wav"), "wb") as w:
+                w.setparams((1, 2, 12000, 0, "NONE", ""))
+                w.writeframes(b"\x00\x10" * 12000)
+            scenes = recorded(
+                [turn("First", None, "Ready?", think=4, hint="Think")],
+                folder,
+                folder / "mixed.wav",
+                24,
+            )
+            self.assertAlmostEqual(scenes[0].seconds, 5.5)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "movie export")
+    def test_decoded_review_packet(self):
+        from PIL import Image
+
+        from audit import packet
+        from render import movie
+
+        scenes = [turn("Water", lambda s, t: None, "A question", seconds=1)]
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "lesson.mp4"
+            movie(scenes, video)
+            out = packet(scenes, video, 24, voiced=False)
+            with Image.open(out / "page-1.jpg") as page:
+                self.assertEqual(page.size, (768, 166))
+            self.assertIn("A question", (out / "script.txt").read_text())

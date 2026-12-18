@@ -32,6 +32,15 @@ request. It can adapt the drawings and pacing. Check important facts against
 the current course or with a teacher, particularly during curriculum changes.
 Keep names, school details, textbook scans and personalised output out of public commits.
 
+## Hear the questions a learner might ask
+
+A second voice can interrupt the teacher with a genuine puzzle. Where does
+the carbon in a tomato come from if water contains none? The lesson follows
+water from the roots, zooms through a leaf pore and tracks a carbon atom into
+sugar. A pond plant then tests whether extra light can replace carbon dioxide.
+
+![From a sealed cold can to inside a leaf, two illustrated lessons](assets/benchmarks.jpg)
+
 ## How it works
 
 [AGENTS.md](AGENTS.md) routes requests to two repo skills. You can also call
@@ -45,6 +54,7 @@ them by name in Codex.
 Codex chooses tools for the topic. It can combine illustrated 2D scenes,
 3D renders, simulations, maps, animated text and graphs. The [tool guide](TOOLS.md)
 includes runnable Manim, Remotion, SVG, GSAP, Three.js and Python examples.
+A physics example links Matter.js, PixiJS, D3 and Motion Canvas Core.
 The included media bridge accepts stills, PNG sequences and video clips.
 Availability depends on the environment. If speech is unavailable Codex should
 supply a silent lesson and explain the limitation.
@@ -61,6 +71,23 @@ notation, folded paper and the number line. Try a pizza without hints.
 **Diffusion · Second year** moves from a drop of dye to a collision close-up,
 a particle trail, a worked count and a fresh problem in still air.
 The animation uses a simplified counting model to explain net movement.
+
+## Keeping generation economical
+
+One creator plans and renders the lesson. One reviewer checks the actual
+export against [nine criteria](QUALITY.md) when independent review is
+available and permitted. The creator fixes and verifies findings. A separate
+self-review is the fallback. The parent never has to coordinate agents.
+
+Local Python generates small review sheets, timing notes and motion flags
+under `out/<lesson>-review/`. It uses no model calls. The creator and reviewer
+can inspect just the relevant clips. Low motion can be useful for thinking.
+A clean report cannot establish that the lesson works for a particular pupil.
+
+The speech cache under `out/.speech/` contains private audio. Identical
+lines can be reused after artwork changes. Changing the voice, words,
+model or speech code forces fresh synthesis. Delete that folder to clear it.
+Caching saves synthesis time. Actual Codex usage depends on the run.
 
 ## Run locally
 
@@ -91,12 +118,29 @@ for your intended use. The speech model and individual voice files stay local.
 python -m pip install kokoro-onnx==0.6.1
 python models.py
 python render.py fractions --voice out/models
+python render.py sunlight --voice out/models
 ```
 
-This writes `out/fractions-voiced.mp4`, a WAV and a review sheet, plus the HTML player. After
+This writes `out/fractions-voiced.mp4` and `out/sunlight-voiced.mp4`, plus
+their WAVs, review files, HTML players and ZIPs. After
 setup, generation is local. The example uses synthetic US English. Check
 pronunciation. For Irish-language work use silent visuals or bring a suitable
 voice. If downloads are blocked, use the silent renderer.
+
+### Two voices and alternative recordings
+
+Use `dialogue.turn("A puzzle", paint, "But where did the carbon come from?", learner=True)`
+for a learner turn. Use the teacher by default. Give the viewer time with
+`think=4` and a short `hint`. Place a separate explanation immediately after it.
+Set `speed=0.9` on a turn for slower delivery. For a pronunciation dictionary,
+define `PRONUNCIATIONS = {"CO2": "carbon dioxide", "cm": "centimetres"}`
+in the lesson module. Only full terms are replaced, case sensitively.
+Check the spoken result. Write units separately from numbers.
+
+For a different language or preferred voice, put one authorised WAV per
+scene in `out/lines/`, named 001.wav, 002.wav and so on. Omit countdown
+silence. Install NumPy and run `python render.py sunlight --recordings out/lines`.
+This uses the same timing and export code. No paid provider is contacted.
 
 ## Adapt a lesson
 

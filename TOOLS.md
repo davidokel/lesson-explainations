@@ -40,6 +40,8 @@ without Node. For new browser shots use Node 22+, npm and Chromium. Set
 npm ci --ignore-scripts
 npm run preview -- svg 96       # GSAP timeline and SVG
 npm run preview -- three 96     # Three.js rotation
+npm run preview -- bounce 96    # ball and matching height graph
+npm run preview -- chloroplast 96 # 3D biology cutaway
 npm run preview -- cake 96      # lit layers and moving camera
 npm run preview -- remotion 96  # React composition
 ```
@@ -49,6 +51,14 @@ Start with 10 frames for a smoke test. Each example takes 1–96 frames at
 `Visual.clip("out/remotion-96/word.mp4")`. For the cake see
 `engines/cake.html` and `lessons/cake.py`. Rebuild the shipped transparent
 asset with `python engines/pack_cake.py` after rendering all 96 frames.
+Use `python engines/pack_chloroplast.py` to package the biology cutaway.
+The bounce example uses a fixed-step Matter.js simulation, D3 scales and
+SVG lines, PixiJS for the ball and Motion Canvas Core easing for text.
+Use `Visual.sequence("out/bounce-96", fps=24)` in a lesson. Its graph uses
+relative height and simulated time. For quantitative teaching, add calibrated
+units and validate the model. This uses the Core library only, without
+the Motion Canvas editor. Browser bundles are local and optional.
+
 Check the [Remotion licence](https://www.remotion.dev/license) before use.
 
 For geometry install Manim in an isolated Python environment with Cairo and
