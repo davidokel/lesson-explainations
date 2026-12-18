@@ -219,3 +219,13 @@ the [graphics tools](TOOLS.md), run `python render.py ridge` or
 out. Further builds reuse completed sequences and unchanged encoded shots.
 See [direction](DIRECTION.md) for the component interface and specialist rules.
 The renderer records how many frames it actually rendered in build.json.
+
+### Reusing scenes on a new topic
+
+[Searchable scene recipes](kit/README.md) cover illustrated settings, evidence,
+comparisons, sequences, maps, paths, 3D footage and local models. Try
+`python story.py --check lessons/imagery.json --sheet` for an English
+storyboard. See the [silent ball-flight study](https://davidokel.github.io/lesson-explainations/flight-study.mp4) for
+an example of using the heart lesson's pitch and ball to teach physics.
+[Sculta](engines/sculta.md) is an optional native tool for precise geometry.
+Watch the [silent Sculta model study](https://davidokel.github.io/lesson-explainations/plate-study.mp4) to see a generated part animated in Three.js.

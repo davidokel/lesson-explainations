@@ -50,7 +50,13 @@ def main():
     if not args.lesson.isidentifier():
         parser.error("Provide a lesson module name")
     start = perf_counter()
-    module = importlib.import_module("lessons." + args.lesson)
+    story_path=Path('lessons')/(args.lesson+'.json')
+    if story_path.is_file():
+        from story import load,check
+        module=load(story_path)
+        check(module)
+    else:
+        module = importlib.import_module("lessons." + args.lesson)
     scenes = module.SCENES
     out = Path("out")
     out.mkdir(exist_ok=True)

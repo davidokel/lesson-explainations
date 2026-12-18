@@ -1,14 +1,16 @@
 from math import pi, sin, cos, tan
 from film import plate
+from graphics import cue
 from dialogue import turn
 from motion import WHITE, GOLD, INK, tween, alternate
 from studio import Layout, arrow
 from practice import Practice
 
 AGE = "senior"
-DRAWING_INPUTS = ("studio.py", "film.py", "engines/cell.js")
-FILMS = {"cell": 120}
-SHOT_FILMS = {"deliver": "cell"}
+DRAWING_INPUTS = ("studio.py",)
+FILMS = {"cell": 120, "kick": 96}
+SHOT_FILMS = {"deliver": "cell", "kick": "kick", "again": "kick"}
+SHOT_INPUTS = {k: ["graphics.py"] for k in ("kick", "again")}
 PRACTICE = Practice(
     "Trace one red blood cell on a full trip and explain what changes at each stop.",
     "Fifth and sixth classes · Science · Living things · Human life",
@@ -122,25 +124,20 @@ def map_view(s, p, n, drop, load, pulse, arm, ask):
             oxygen(d, x + i * 22 + f * (i * 60 - 30), y - 3 + f * (69 if drop else -80))
 
 
-def kick(s, t):
-    d = s.d
-    d.rounded_rectangle((540, 44, 1220, 604), 60, "#b4ebdb")
-    d.rectangle((540, 475, 1220, 540), "#68c9a0")
-    a = tween(t, 0, 1.45, -0.7, 0.48)
-    x, y = 816 + 210 * sin(a), 257 + 210 * cos(a)
-    d.line([(737, 53), (816, 257), (x, y)], "#b96142", 103, joint="curve")
-    oval(d, 816, 257, 51, 51, "#b96142")
-    d.polygon([(620, 45), (842, 45), (882, 170), (683, 217)], INK)
-    d.line([(816 + 68 * sin(a), 257 + 68 * cos(a)), (x, y)], WHITE, 102)
-    d.rounded_rectangle((x - 55, y - 22, x + 110, y + 52), 32, INK)
-    d.line([(x - 40, y + 29), (x + 90, y + 29)], GOLD, 10)
-    f = tween(t, 1.24, 1.85, 0, 1)
-    u, v = 1055 + 91 * f, 443 - 116 * f
-    oval(d, u, v, 65, 65, INK)
-    oval(d, u, v, 59, 59, WHITE)
-    for i in range(6):
-        b = i * 2 * pi / 5 + f
-        oval(d, u + (i > 0) * 53 * cos(b), v + (i > 0) * 53 * sin(b), 17, 17, INK)
+def kick(s, t, again):
+    plate(s, "kick", 96, min(3.22, t))
+    if again:
+        cue(
+            s,
+            t,
+            "Another delivery",
+            "The muscle uses oxygen.",
+            "The blood keeps moving.",
+            age=AGE,
+            at=3.25,
+        )
+    else:
+        cue(s, t, "One kick", "Does the leg use", "up the blood?", age=AGE, at=3.25)
 
 
 def close_up(s, t, duration):
@@ -158,6 +155,9 @@ def close_up(s, t, duration):
 
 def shot(key, title, lines, text, learner=False, think=0, hint=""):
     def draw(s, t):
+        if key in ("kick", "again"):
+            kick(s, t, key == "again")
+            return
         if key == "deliver" and t < s.beat(1, 2.9):
             close_up(s, t, s.beat(1, 2.9))
             return
@@ -173,9 +173,6 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             start = s.beat(k, k * 2.9)
             return tween(t, start, start + duration, 0, 1)
 
-        if key in ("kick", "again"):
-            kick(s, t if key == "kick" else 2)
-            return
         cell(d, 117, 448)
         oxygen(d, 117, 548)
         for name, y in (("Red blood cell", 448), ("Oxygen", 548)):

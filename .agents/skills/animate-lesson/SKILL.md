@@ -3,16 +3,23 @@ name: animate-lesson
 description: Produce and review a narrated animation and player for a family lesson. Use after plan-lesson, including when a parent only asks for understanding.
 ---
 
-# One creator, one focused review
+# One coordinator, focused specialists and an independent review
 
-Use the parent check-in and brief from plan-lesson. Keep one working script
-in a trusted lessons/personal_topic.py module exporting SCENES and PRACTICE. Reuse it for
-speech, timing and review. Avoid long transcripts in chat and repeated tool
-logs. Read selected functions only. Use local tools unless authorised otherwise.
+Use the parent brief. Search `python story.py ACTION` before writing code.
+Prefer a short lessons/personal_topic.json using existing recipes. See
+kit/README.md for fields, build and promotion. Python modules exporting
+SCENES and PRACTICE remain available for original compositions. Keep one
+script and the same timing source. Default to local tools.
+
+For complex projects divide new components and specific research questions
+into separate job cards with `python story.py --jobs PATH`. Where permitted,
+use fresh agents in parallel for independent cards. Only the coordinator
+loads the full brief. Integrate only after tests, a visual check and a second
+use case. Keep the final critic independent. No recursive delegation.
 
 ## Direct the hard shot first
 
-Read DIRECTION.md. Write the final unfamiliar challenge and acceptable reasoning first. Prototype one hard transition before a full render. Use a specific subject or graphics specialist only for an unresolved problem when authorised. Send only the relevant example and acceptance check. Keep one creator and one fresh review. Reuse verified extracts and cached pure shots. Never load FACTORY-PLAN.md in routine production.
+Read DIRECTION.md. Write the final unfamiliar challenge and acceptable reasoning first. Prototype one hard transition before a full render. Keep each specialist focused on its acceptance check. Reuse verified extracts and cached pure shots. Never load FACTORY-PLAN.md in routine production.
 
 Sketch the key transformation at phone size. Can someone see why it happens
 with the sound off? Establish a real setting, change perspective to expose

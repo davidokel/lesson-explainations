@@ -35,7 +35,7 @@ judgement. Keep the learner's age and prerequisite knowledge independent.
 If spatial relationships remain unclear in the prototype, use
 `--problem spatial`. Use accuracy for a disputed causal claim, access for
 an unreadable or inaccessible representation. When permitted, commission
-one specialist using fresh context. Ask for one module, one preview and a
+one specialist per independent component using fresh context. Ask for one module, one preview and a
 check of the invariant. The creator owns integration and full renders.
 Exclude parent identifiers, entire chats, unrelated files and logs.
 The independent critic must be separate from any specialist.

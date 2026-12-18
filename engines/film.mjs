@@ -6,17 +6,19 @@ import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const [name,n,index]=process.argv.slice(2), count=Number(n);
 if(!/^[a-z][a-z0-9_]+$/.test(name)||!Number.isInteger(count)||count<2||count>1440)throw Error('Use a module name and 2–1440 frames');
-const dir='out/'+name+'-'+count;
+const model=name.startsWith('model_')?name.slice(6):null;
+const entry=model?`import {model} from './engines/kit/model.js';import data from './out/sculta/${model}.glb';`:`import {build} from './engines/${name}.js';`;
+const dir='out/' +name+'-'+count;
 await mkdir(dir,{recursive:true});
-const {outputFiles:[bundle]}=await build({stdin:{contents:`import * as T from 'three';import {build} from './engines/${name}.js';
+const {outputFiles:[bundle]}=await build({stdin:{contents:`import * as T from 'three';${entry}
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(960,540);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,16/9,.05,300);
-const draw=build(T,scene,camera);
-window.frame=(i,n)=>{
- draw(i/24,i/(n-1));renderer.render(scene,camera);
+const draw=${model?'model(T,scene,camera,data)':'build(T,scene,camera)'};
+window.frame=async(i,n)=>{
+ (await draw)(i/24,i/(n-1));renderer.render(scene,camera);
  return renderer.domElement.toDataURL('image/jpeg',.96).split(',')[1];
-};`,resolveDir:process.cwd()},bundle:true,write:false});
+};`,resolveDir:process.cwd()},loader:{".glb":"binary"},bundle:true,write:false});
 const hash=createHash('sha256').update(bundle.contents).update(await readFile(import.meta.filename||new URL(import.meta.url))).digest('hex');
 const file=i=>dir+'/'+String(i).padStart(4,'0')+'.jpg';
 const manifest=dir+'/version';

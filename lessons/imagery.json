@@ -1,0 +1,64 @@
+{
+  "age": "junior",
+  "shots": [
+    {
+      "show": "compare",
+      "heading": "Which harbour feels calmer?",
+      "items": [
+        "A mirror",
+        "A boiling pot"
+      ],
+      "say": "Imagine two busy harbours. | Which image suggests still water? What made you choose it?",
+      "hint": "Think about the surface of each object. || Could you see your reflection clearly?"
+    },
+    {
+      "show": "coast",
+      "waves": 0.04,
+      "heading": "Look at the reflection",
+      "caption": "What can you see?",
+      "say": "Look at the sun and the lighthouse. You can make out their shapes in the water."
+    },
+    {
+      "show": "evidence",
+      "heading": "A metaphor",
+      "text": "The harbour was a mirror.",
+      "focus": "mirror",
+      "note": "Still enough to reflect the sky",
+      "say": "The harbour was a mirror. | Picture the smooth surface of a mirror. | You can almost see the sky reflected in the still water. Calling one thing another like this creates a metaphor."
+    },
+    {
+      "show": "evidence",
+      "heading": "Can a harbour boil?",
+      "text": "The harbour was a boiling pot.",
+      "focus": "boiling pot",
+      "note": "What might be moving?",
+      "voice": "learner",
+      "say": "The harbour was a boiling pot. | Does that mean the water was hot? | Or could the boats be bobbing about like bubbles?"
+    },
+    {
+      "show": "coast",
+      "waves": 0.93,
+      "heading": "Same harbour",
+      "caption": "What has changed?",
+      "say": "See the boats tossing about. The movement reminds us of bubbling water. The metaphor gives us that restless feeling."
+    },
+    {
+      "show": "compare",
+      "heading": "Explain a new image",
+      "items": [
+        "A blanket",
+        "A drum"
+      ],
+      "say": "Try describing rain on a roof. | Which image would suggest a strong repeated sound? Explain why.",
+      "hint": "Think about what you hear. || What happens when you tap each object?"
+    },
+    {
+      "show": "evidence",
+      "heading": "Sound and rhythm",
+      "text": "The roof was a drum.",
+      "focus": "drum",
+      "note": "Drops beat out a rhythm",
+      "say": "The roof was a drum. | Each drop strikes like a drumstick. | A blanket suggests softness instead. When you explain a metaphor, name the shared quality and show what it makes you imagine."
+    }
+  ]
+}

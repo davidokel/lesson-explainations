@@ -8,3 +8,4 @@ __pycache__/
 .env*
 lessons/personal_*.py
 node_modules/
+lessons/personal_*.json

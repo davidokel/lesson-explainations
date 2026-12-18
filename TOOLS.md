@@ -178,3 +178,10 @@ by default. British and US are also accepted via `--accent`. Check the
 actual pronunciation and disclose the synthetic voices. Reuse matching
 recordings by running `python render.py sunlight --recordings out/sunlight-speech`.
 Keep paid recordings private. Never retry a billable request blindly.
+
+### Native geometry and mixed scenes
+
+For precise cuts, solids, bores and manufactured objects, use
+[Sculta](engines/sculta.md) with the native CLI and verify dimensions and
+topology. Use the GLB in a story with show=model. For organic forms and
+animated motion see [the shared kit](kit/README.md). Query story.py first.
