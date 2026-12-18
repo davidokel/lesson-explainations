@@ -35,4 +35,5 @@ PRACTICE = Practice(
     "If they add both crossing counts, ask them to match opposite trips in pairs.",
     "Use a new pair of crossing counts. Let me work out the net direction before the answer.",
     "Particles move randomly in both directions. More start on the crowded side, so on average more cross from there until the concentration evens out.",
+    partial='“More particles means higher concentration.” Ask them to draw the same six dots in a small box and in a box twice as big. Which is more crowded?',
 )

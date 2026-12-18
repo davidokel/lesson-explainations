@@ -16,6 +16,7 @@ button:disabled{opacity:.5}
 button:focus-visible{outline:3px solid #aff1d5}
 nav{margin:16px 0;justify-content:flex-start}
 aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#prompt{display:block;margin-bottom:5px}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
@@ -42,6 +43,24 @@ li details p{margin:0}
  li{break-inside:avoid}
  details p{font-style:italic}
 }
+.challenge {margin:24px auto;padding:clamp(16px,3vw,30px);border-radius:20px;background:#eef6f7;color:#122e43;max-width:820px;line-height:1.5;text-align:left}
+.challenge small{color:#245d65;font:bold 13px system-ui;letter-spacing:.1em}
+.challenge h2,.challenge h3{color:#122e43;margin:.35em 0 .6em}
+.challenge svg{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:14px}
+.challenge p{margin:10px 0}
+.challenge .question{font-size:1.12em;font-weight:650}
+.challenge .options{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.challenge button{font:600 16px/1.35 system-ui;background:white;color:#153950;border:2px solid #99b7bf;border-radius:12px;min-height:46px;padding:11px 14px}
+.challenge .pick{flex:1 1 170px;text-align:left}
+.challenge .pick[aria-pressed=true]{background:#134d63;color:white;border-color:#134d63;box-shadow:inset 5px 0 #ffd063}
+.challenge button:focus-visible{outline:3px solid #ae5216;outline-offset:3px}
+.challenge .result{margin-top:16px}
+.challenge .result [role=status]{padding:12px 14px;background:white;border-left:5px solid #168378;border-radius:6px}
+.challenge .result h3{margin-top:20px}
+.challenge .result summary{color:#075e64;padding:12px 0}
+.challenge .restart{border:none;background:transparent;text-decoration:underline}
+.challenge [hidden]{display:none!important}
+@media print{.challenge{display:none}}
 </style><style>@media screen{
  body{background:#effafa;color:#113552}
  small,a,summary,.days h3,#clue,#speech{color:#113552}
@@ -54,7 +73,8 @@ li details p{margin:0}
 <video id="movie" playsinline controls preload="metadata" src="heart.mp4"></video>
 <p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
-  Take your time. Trace the journey and explain each stop.
+  <strong id="prompt"></strong>
+  Paused. Trace the journey and explain each stop.
   <div id="clue" hidden></div>
 </aside>
 <nav>
@@ -65,32 +85,85 @@ li details p{margin:0}
 </nav>
 <footer>
 <label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
-<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="heart.mp4">Download MP4</a>
 </footer>
 <label>Replay a step <select id="chapters"></select></label>
-<section class="coaching"><h3>What would you like to practise?</h3><details><summary>What leaves the blood cell?</summary><p>Point to the gold ring. After the muscle gets oxygen, which part keeps moving?</p><button type="button" data-revisit="1">Replay One red blood cell</button></details><details><summary>How the heart gives blood a push</summary><p>Use your hand as a pump. When must you open your hand to let more blood in?</p><button type="button" data-revisit="4">Replay A heartbeat</button></details><details><summary>How to trace a whole trip</summary><p>Start in a toe instead of an arm. Trace your way back to the toe and name both visits to the heart.</p><button type="button" data-revisit="11">Replay One possible trip</button></details></section><details class="transcript"><summary>Read the transcript</summary><p><b>Teacher</b> You kick a ball. Your leg muscles use oxygen carried by your blood. Do they use up the blood too? What do you think?</p><p><b>Teacher</b> The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen. Some oxygen passes out into the muscle. It helps the muscle release energy from food.</p><p><b>Learner</b> I thought the blood got used up. I can still see the cell! Where does it go now?</p><p><b>Teacher</b> Look at the tube on the left of our map. Blood flows back to the heart through tubes called blood vessels. Our cell goes with it.</p><p><b>Teacher</b> Your heart is a muscle. It relaxes so blood can fill it. Then it squeezes, pushing blood towards the lungs. Both sides pump together. We&#x27;re following just one cell.</p><p><b>Teacher</b> When you breathe in, fresh air enters your lungs. Oxygen passes from that air into the blood. Our cell can carry more oxygen again.</p><p><b>Learner</b> Can the cell go straight from the lungs to my leg? Trace the tube. Which stop comes next, and why?</p><p><b>Teacher</b> Blood returns to the other side of the heart. Here it can get the push it needs to reach the body.</p><p><b>Teacher</b> Watch the ring. A squeeze sends blood out to the body. Our cell could reach that leg again. This map leaves out the many branches it could take.</p><p><b>Learner</b> So my leg uses oxygen. The blood keeps going round, carrying more oxygen for the next kick.</p><p><b>Teacher</b> A drummer&#x27;s arm has just taken oxygen from the blood. Follow the ring with your finger for another delivery to that arm. Where does more oxygen come from?</p><p><b>Teacher</b> From the arm, blood flows back to the heart. A squeeze sends it to the lungs. It picks up oxygen from the air we breathe. Back to the heart for another push. Then out to the arm, ready to deliver again.</p></details><article id="practice"><small>AFTER THE LESSON</small>
+<section class="challenge" aria-labelledby="case-title">
+<small>AFTER WATCHING</small><h2 id="case-title">Try a new case</h2>
+<svg aria-hidden="true" viewBox="0 0 340 142" width="510" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="case-bg" x2="0.6" y2="1"><stop stop-color="#21485a"/><stop offset="1" stop-color="#112539"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#73bdca"/><stop offset=".33" stop-color="#ddf7f4"/><stop offset="1" stop-color="#5486a0"/></linearGradient></defs>
+<rect width="340" height="142" fill="url(#case-bg)"/>
+<g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="600" font-size="15"><g fill="none" stroke-width="5" stroke="#91dadc"><path d="M85 70V37H255V70"/><path stroke="#ffbb88" d="M255 70V108H85V70"/></g><text x="170" y="27">Pump 1 →</text><text x="170" y="132">← Pump 2</text><rect x="14" y="48" width="99" height="44" rx="13" fill="#285870"/><rect x="227" y="48" width="99" height="44" rx="13" fill="#285870"/><text x="63" y="76">Body</text><text x="276" y="76">Lungs</text><circle cx="170" cy="108" r="12" fill="#a0373c"/><path d="M165 103l10 10m0 -10l-10 10" stroke="white" stroke-width="3"/></g></svg><p class="question">Imagine a model with two pumps. One sends blood to the lungs. The other sends it to the body. The second pump stops. Can blood still make complete trips in this model?</p>
+<p>Give a reason aloud, then choose.</p>
+<div class="options"><button type="button" class="pick" aria-pressed="false" data-pick="0">Yes, the lungs take over</button><p hidden data-feedback="0">The lungs can put oxygen into blood. That is a different job from pushing the blood around the body.</p><button type="button" class="pick" aria-pressed="false" data-pick="1">No, it needs both pumps</button><p hidden data-feedback="1">Right. Both pushes are needed. Oxygen in the blood is only useful to the toe if the blood can reach it.</p></div>
+<div class="result" hidden><p role="status"></p><p>Blood coming back from the lungs needs a push to reach the body. In you, the two sides of one heart do the two pumping jobs.</p>
+<button type="button" class="revisit" data-revisit="7">Watch the example again</button>
+<h3>Now try without choices</h3><p>Start at your ear. Trace a red blood cell to the lungs and back to your ear. How many times did it pass through your heart?</p>
+<details><summary>Check my explanation</summary><p>Twice. Ear to heart, then lungs. Lungs to heart, then ear. The cell picked up oxygen in the lungs.</p></details>
+<button type="button" class="restart">Try again</button></div></section><section class="coaching"><h3>What would you like to practise?</h3><details><summary>What leaves the blood cell?</summary><p>Point to the gold ring. After the muscle gets oxygen, which part keeps moving?</p><button type="button" data-revisit="1">Replay One red blood cell</button></details><details><summary>How the heart gives blood a push</summary><p>Use your hand as a pump. When must you open your hand to let more blood in?</p><button type="button" data-revisit="4">Replay A heartbeat</button></details><details><summary>How to trace a whole trip</summary><p>Start in a toe instead of an arm. Trace your way back to the toe and name both visits to the heart.</p><button type="button" data-revisit="11">Replay One possible trip</button></details></section><details class="transcript"><summary>Read the transcript</summary><p><b>Teacher</b> You kick a ball. Your leg muscles use oxygen carried by your blood. Do they use up the blood too? What do you think?</p><p><b>Teacher</b> The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen. Some oxygen passes out into the muscle. It helps the muscle release energy from food.</p><p><b>Learner</b> I thought the blood got used up. I can still see the cell! Where does it go now?</p><p><b>Teacher</b> Look at the tube on the left of our map. Blood flows back to the heart through tubes called blood vessels. Our cell goes with it.</p><p><b>Teacher</b> Your heart is a muscle. It relaxes so blood can fill it. Then it squeezes, pushing blood towards the lungs. Both sides pump together. We&#x27;re following just one cell.</p><p><b>Teacher</b> When you breathe in, fresh air enters your lungs. Oxygen passes from that air into the blood. Our cell can carry more oxygen again.</p><p><b>Learner</b> Can the cell go straight from the lungs to my leg? Trace the tube. Which stop comes next, and why?</p><p><b>Teacher</b> Blood returns to the other side of the heart. Here it can get the push it needs to reach the body.</p><p><b>Teacher</b> Watch the ring. A squeeze sends blood out to the body. Our cell could reach that leg again. This map leaves out the many branches it could take.</p><p><b>Learner</b> So my leg uses oxygen. The blood keeps going round, carrying more oxygen for the next kick.</p><p><b>Teacher</b> A drummer&#x27;s arm has just taken oxygen from the blood. Follow the ring with your finger for another delivery to that arm. Where does more oxygen come from?</p><p><b>Teacher</b> From the arm, blood flows back to the heart. A squeeze sends it to the lungs. It picks up oxygen from the air we breathe. Back to the heart for another push. Then out to the arm, ready to deliver again.</p></details><article id="practice"><small>AFTER THE LESSON</small>
 <h2>Can you explain it without notes?</h2>
 <p>Trace one red blood cell on a full trip and explain what changes at each stop.</p><p>Try each question aloud before opening the answer.</p>
 <div class="days"><section><h3>Tomorrow</h3><ol><li>Start in the lungs. Trace a trip to a toe and back.<details><summary>Check the reasoning</summary><p>Lungs, heart, toe, heart, lungs. Each visit to the heart gives blood another push.</p></details></li><li>What does a muscle take from blood?<details><summary>Check the reasoning</summary><p>Oxygen helps the muscle release energy from food. Red blood cells keep travelling.</p></details></li><li>Why must the heart relax?<details><summary>Check the reasoning</summary><p>Its pumping spaces need to fill with blood before the next squeeze.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>A friend draws a line from heart to hand and stops. Repair the picture.<details><summary>Check the reasoning</summary><p>Draw the return to the heart, then the trip to the lungs and back to the heart. Blood keeps moving in a circuit.</p></details></li><li>Would squeezing faster replace breathing?<details><summary>Check the reasoning</summary><p>No. Squeezing moves blood. Breathing brings in fresh air so oxygen can pass into the blood.</p></details></li><li>Show the trip with a button and a pea. Which would you leave at a working muscle?<details><summary>Check the reasoning</summary><p>If the button is the cell and the pea is oxygen, leave the pea there. Bring the button back through the heart to the lungs for another pea.</p></details></li></ol></section></div>
 <div class="answerkey"><h2>Answer guide</h2><h3>Tomorrow</h3><ol><li>Lungs, heart, toe, heart, lungs. Each visit to the heart gives blood another push.</li><li>Oxygen helps the muscle release energy from food. Red blood cells keep travelling.</li><li>Its pumping spaces need to fill with blood before the next squeeze.</li></ol><h3>Next week</h3><ol><li>Draw the return to the heart, then the trip to the lungs and back to the heart. Blood keeps moving in a circuit.</li><li>No. Squeezing moves blood. Breathing brings in fresh air so oxygen can pass into the blood.</li><li>If the button is the cell and the pea is oxygen, leave the pea there. Bring the button back through the heart to the lungs for another pea.</li></ol></div><details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>The heart fills and squeezes blood to the lungs. Blood picks up oxygen and returns to the heart. Another squeeze sends it to a muscle. Some oxygen leaves, and the blood returns to the heart to go round again.</p>
-<h3>Listen for this mistake</h3><p>If blood disappears in their story, ask what returns to fill the heart.</p>
+<h3>Almost there</h3><p>“The blood goes to the lungs for oxygen.” Ask what gives it the push to get from there to a toe.</p><h3>Listen for this mistake</h3><p>If blood disappears in their story, ask what returns to fill the heart.</p>
 <h3>If they get stuck, ask Codex</h3><p>Show me how one red blood cell could deliver oxygen twice to your shoulder.</p></details>
 <p><a href="https://www.curriculumonline.ie/primary/curriculum-areas/social-environmental-and-scientific-education/science/" rel="noreferrer">Fifth and sixth classes · Science · Living things · Human life</a></p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>
 <script>
-const steps=[{"start": 0.0, "end": 11.291666666666666, "stop": 7.291666666666666, "title": "One kick", "hint": "Picture what would have to happen before your next kick.", "followup": "Would the muscle need a new red blood cell every time?", "speaker": "Teacher", "phrases": [[0.25, 7.034, "You kick a ball. Your leg muscles use oxygen carried by your blood. Do they use up the blood too? What do you think?"]]}, {"start": 11.291666666666666, "end": 25.208333333333332, "stop": null, "title": "One red blood cell", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[11.541666666666666, 17.429666666666666, "The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen."], [17.549666666666667, 23.011, "Some oxygen passes out into the muscle. It helps the muscle release energy from food."]]}, {"start": 25.208333333333332, "end": 33.125, "stop": null, "title": "A puzzle", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[25.458333333333332, 29.490333333333332, "I thought the blood got used up. I can still see the cell! Where does it go now?"]]}, {"start": 33.125, "end": 44.625, "stop": null, "title": "The way back", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[33.375, 35.50833333333333, "Look at the tube on the left of our map."], [35.62833333333333, 40.599000000000004, "Blood flows back to the heart through tubes called blood vessels. Our cell goes with it."]]}, {"start": 44.625, "end": 57.333333333333336, "stop": null, "title": "A heartbeat", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[44.875, 48.437666666666665, "Your heart is a muscle. It relaxes so blood can fill it."], [48.55766666666667, 55.19233333333334, "Then it squeezes, pushing blood towards the lungs. Both sides pump together. We're following just one cell."]]}, {"start": 57.333333333333336, "end": 68.04166666666667, "stop": null, "title": "In the lungs", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[57.583333333333336, 60.22866666666667, "When you breathe in, fresh air enters your lungs."], [60.34866666666667, 65.49000000000001, "Oxygen passes from that air into the blood. Our cell can carry more oxygen again."]]}, {"start": 68.04166666666667, "end": 78.375, "stop": 74.375, "title": "Your turn", "hint": "Follow the arrow down from the lungs.", "followup": "What gives blood the push to reach a muscle?", "speaker": "Learner", "phrases": [[68.29166666666667, 74.09433333333334, "Can the cell go straight from the lungs to my leg? Trace the tube. Which stop comes next, and why?"]]}, {"start": 78.375, "end": 87.875, "stop": null, "title": "Another stop", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[78.625, 81.01433333333334, "Blood returns to the other side of the heart."], [81.13433333333333, 83.90766666666667, "Here it can get the push it needs to reach the body."]]}, {"start": 87.875, "end": 100.20833333333333, "stop": null, "title": "Full circle", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[88.125, 89.19166666666666, "Watch the ring."], [89.31166666666667, 96.73566666666667, "A squeeze sends blood out to the body. Our cell could reach that leg again. This map leaves out the many branches it could take."]]}, {"start": 100.20833333333333, "end": 107.70833333333333, "stop": null, "title": "Another kick", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[100.45833333333333, 106.36766666666666, "So my leg uses oxygen. The blood keeps going round, carrying more oxygen for the next kick."]]}, {"start": 107.70833333333333, "end": 122.58333333333333, "stop": 117.58333333333333, "title": "A drummer", "hint": "Look for two visits to the pump.", "followup": "Where can blood pick up oxygen from the air?", "speaker": "Teacher", "phrases": [[107.95833333333333, 117.32366666666667, "A drummer's arm has just taken oxygen from the blood. Follow the ring with your finger for another delivery to that arm. Where does more oxygen come from?"]]}, {"start": 122.58333333333333, "end": 141.29166666666666, "stop": null, "title": "One possible trip", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[122.83333333333333, 125.26533333333333, "From the arm, blood flows back to the heart."], [125.38533333333334, 127.13466666666666, "A squeeze sends it to the lungs."], [127.25466666666667, 129.72933333333333, "It picks up oxygen from the air we breathe."], [129.84933333333333, 131.72666666666666, "Back to the heart for another push."], [131.84666666666666, 134.59866666666667, "Then out to the arm, ready to deliver again."]]}];
+const steps=[{"start": 0.0, "end": 11.291666666666666, "stop": 7.291666666666666, "title": "One kick", "hint": "Picture what would have to happen before your next kick.", "followup": "Would the muscle need a new red blood cell every time?", "speaker": "Teacher", "phrases": [[0.25, 7.034, "You kick a ball. Your leg muscles use oxygen carried by your blood. Do they use up the blood too? What do you think?"]], "prompt": "Your muscles use oxygen. Do they use up the blood too?"}, {"start": 11.291666666666666, "end": 25.208333333333332, "stop": null, "title": "One red blood cell", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[11.541666666666666, 17.429666666666666, "The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen."], [17.549666666666667, 23.011, "Some oxygen passes out into the muscle. It helps the muscle release energy from food."]]}, {"start": 25.208333333333332, "end": 33.125, "stop": null, "title": "A puzzle", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[25.458333333333332, 29.490333333333332, "I thought the blood got used up. I can still see the cell! Where does it go now?"]]}, {"start": 33.125, "end": 44.625, "stop": null, "title": "The way back", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[33.375, 35.50833333333333, "Look at the tube on the left of our map."], [35.62833333333333, 40.599000000000004, "Blood flows back to the heart through tubes called blood vessels. Our cell goes with it."]]}, {"start": 44.625, "end": 57.333333333333336, "stop": null, "title": "A heartbeat", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[44.875, 48.437666666666665, "Your heart is a muscle. It relaxes so blood can fill it."], [48.55766666666667, 55.19233333333334, "Then it squeezes, pushing blood towards the lungs. Both sides pump together. We're following just one cell."]]}, {"start": 57.333333333333336, "end": 68.04166666666667, "stop": null, "title": "In the lungs", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[57.583333333333336, 60.22866666666667, "When you breathe in, fresh air enters your lungs."], [60.34866666666667, 65.49000000000001, "Oxygen passes from that air into the blood. Our cell can carry more oxygen again."]]}, {"start": 68.04166666666667, "end": 78.375, "stop": 74.375, "title": "Your turn", "hint": "Follow the arrow down from the lungs.", "followup": "What gives blood the push to reach a muscle?", "speaker": "Learner", "phrases": [[68.29166666666667, 74.09433333333334, "Can the cell go straight from the lungs to my leg? Trace the tube. Which stop comes next, and why?"]], "prompt": "Where does blood go after the lungs? Why?"}, {"start": 78.375, "end": 87.875, "stop": null, "title": "Another stop", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[78.625, 81.01433333333334, "Blood returns to the other side of the heart."], [81.13433333333333, 83.90766666666667, "Here it can get the push it needs to reach the body."]]}, {"start": 87.875, "end": 100.20833333333333, "stop": null, "title": "Full circle", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[88.125, 89.19166666666666, "Watch the ring."], [89.31166666666667, 96.73566666666667, "A squeeze sends blood out to the body. Our cell could reach that leg again. This map leaves out the many branches it could take."]]}, {"start": 100.20833333333333, "end": 107.70833333333333, "stop": null, "title": "Another kick", "hint": "", "followup": "", "speaker": "Learner", "phrases": [[100.45833333333333, 106.36766666666666, "So my leg uses oxygen. The blood keeps going round, carrying more oxygen for the next kick."]]}, {"start": 107.70833333333333, "end": 122.58333333333333, "stop": 117.58333333333333, "title": "A drummer", "hint": "Look for two visits to the pump.", "followup": "Where can blood pick up oxygen from the air?", "speaker": "Teacher", "phrases": [[107.95833333333333, 117.32366666666667, "A drummer's arm has just taken oxygen from the blood. Follow the ring with your finger for another delivery to that arm. Where does more oxygen come from?"]], "prompt": "Trace another delivery to the arm. Where does the oxygen come from?"}, {"start": 122.58333333333333, "end": 141.29166666666666, "stop": null, "title": "One possible trip", "hint": "", "followup": "", "speaker": "Teacher", "phrases": [[122.83333333333333, 125.26533333333333, "From the arm, blood flows back to the heart."], [125.38533333333334, 127.13466666666666, "A squeeze sends it to the lungs."], [127.25466666666667, 129.72933333333333, "It picks up oxygen from the air we breathe."], [129.84933333333333, 131.72666666666666, "Back to the heart for another push."], [131.84666666666666, 134.59866666666667, "Then out to the arm, ready to deliver again."]]}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
-document.querySelectorAll('[data-revisit]').forEach(btn=>btn.onclick=()=>{
- movie.scrollIntoView({block:"center"});go(steps[+btn.dataset.revisit].start+.01)
-});
 steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
 el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
 el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
 el("showSpeech").onchange=update;
+function startChallenge(parent,video){
+  const box=parent.querySelector('.challenge');
+  if(!box)return;
+  const result=box.querySelector('.result'), status=result.querySelector('[role=status]');
+  const choices=box.querySelectorAll('.pick'), reasoning=result.querySelector('details');
+  function select(pick){
+    video.pause();
+    reasoning.open=false;
+    for(const button of choices)button.setAttribute('aria-pressed',String(button===pick));
+    result.hidden=!pick;
+    status.textContent=pick?pick.nextElementSibling.textContent:'';
+    if(!pick)choices[0].focus();
+  }
+  for(const button of choices)button.onclick=()=>select(button);
+  box.querySelector('.restart').onclick=()=>select(null);
+}
+
+// A coaching replay stops after its example. Scrubbing elsewhere cancels the return.
+function bindReplays(parent,video,steps,playFrom){
+  let active=null;
+  for(const button of parent.querySelectorAll('[data-revisit]')){
+    button.onclick=()=>{
+      const step=steps[Number(button.dataset.revisit)];
+      active={button,step};
+      video.scrollIntoView({block:'center'});
+      playFrom(step.start+.01);
+    };
+  }
+  video.addEventListener('seeking',()=>{
+    if(active&&(video.currentTime<active.step.start-.05||video.currentTime>=active.step.end))active=null;
+  });
+  video.addEventListener('timeupdate',()=>{
+    if(!active||!video.isConnected||video.seeking||video.currentTime<active.step.end-.04)return;
+    const {button}=active;
+    active=null;
+    video.pause();
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:'center'});
+  });
+}
+
+startChallenge(document,movie);
+bindReplays(document,movie,steps,go);
 let printClosed=[];
 window.addEventListener("beforeprint",()=>{
   printClosed=Array.from(document.querySelectorAll("details:not([open])"));
@@ -112,6 +185,7 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(el("prompt").textContent!==(step.prompt||""))el("prompt").textContent=step.prompt||"";
   if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
   const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
   el("speech").hidden=!el("showSpeech").checked;
@@ -138,7 +212,7 @@ el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);
-el("auto").onchange=update;
+el("auto").onchange=()=>{if(held&&!el("auto").checked)go(steps[index].end+.01);else update()};
 el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
 movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
 movie.addEventListener("timeupdate",update);

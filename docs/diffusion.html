@@ -16,6 +16,7 @@ button:disabled{opacity:.5}
 button:focus-visible{outline:3px solid #aff1d5}
 nav{margin:16px 0;justify-content:flex-start}
 aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#prompt{display:block;margin-bottom:5px}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
@@ -31,7 +32,9 @@ li+li{margin-top:24px}
 summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
 li details p{margin:0}
 #chapters{max-width:100%}
+.answerkey{display:none}
 @media print{
+ .answerkey{display:block;break-before:page} .days details{display:none}
  body{background:white;color:black;padding:0}
  body>*:not(article),article button,summary{display:none}
  #practice{margin:0;padding:0;border:none}
@@ -40,13 +43,38 @@ li details p{margin:0}
  li{break-inside:avoid}
  details p{font-style:italic}
 }
-</style>
+.challenge {margin:24px auto;padding:clamp(16px,3vw,30px);border-radius:20px;background:#eef6f7;color:#122e43;max-width:820px;line-height:1.5;text-align:left}
+.challenge small{color:#245d65;font:bold 13px system-ui;letter-spacing:.1em}
+.challenge h2,.challenge h3{color:#122e43;margin:.35em 0 .6em}
+.challenge svg{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:14px}
+.challenge p{margin:10px 0}
+.challenge .question{font-size:1.12em;font-weight:650}
+.challenge .options{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.challenge button{font:600 16px/1.35 system-ui;background:white;color:#153950;border:2px solid #99b7bf;border-radius:12px;min-height:46px;padding:11px 14px}
+.challenge .pick{flex:1 1 170px;text-align:left}
+.challenge .pick[aria-pressed=true]{background:#134d63;color:white;border-color:#134d63;box-shadow:inset 5px 0 #ffd063}
+.challenge button:focus-visible{outline:3px solid #ae5216;outline-offset:3px}
+.challenge .result{margin-top:16px}
+.challenge .result [role=status]{padding:12px 14px;background:white;border-left:5px solid #168378;border-radius:6px}
+.challenge .result h3{margin-top:20px}
+.challenge .result summary{color:#075e64;padding:12px 0}
+.challenge .restart{border:none;background:transparent;text-decoration:underline}
+.challenge [hidden]{display:none!important}
+@media print{.challenge{display:none}}
+</style><style>@media screen{
+ body{background:#0a1927;color:#f5fcff}
+ small,a,summary,.days h3,#clue,#speech{color:#ffda76}
+ aside,.days section,.adult{background:color-mix(in srgb,#f5fcff 8%,#0a1927);border-radius:6px}
+ button,select,video{border-radius:6px}
+ #answer{background:#ffda76;color:#142338}
+ }</style>
 <header><small>LESSON MOTION</small><small id="progress"></small></header>
 <h1 id="heading"></h1>
 <video id="movie" playsinline controls preload="metadata" src="diffusion.mp4"></video>
 <p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
-  Take your time. Try explaining your answer out loud.
+  <strong id="prompt"></strong>
+  Paused. Make a prediction and explain the evidence.
   <div id="clue" hidden></div>
 </aside>
 <nav>
@@ -57,29 +85,85 @@ li details p{margin:0}
 </nav>
 <footer>
 <label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
-<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="diffusion.mp4">Download MP4</a>
 </footer>
 <label>Replay a step <select id="chapters"></select></label>
-<article id="practice"><small>AFTER THE LESSON</small>
+<section class="challenge" aria-labelledby="case-title">
+<small>AFTER WATCHING</small><h2 id="case-title">Try a new case</h2>
+<svg aria-hidden="true" viewBox="0 0 340 142" width="510" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="case-bg" x2="0.6" y2="1"><stop stop-color="#21485a"/><stop offset="1" stop-color="#112539"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#73bdca"/><stop offset=".33" stop-color="#ddf7f4"/><stop offset="1" stop-color="#5486a0"/></linearGradient></defs>
+<rect width="340" height="142" fill="url(#case-bg)"/>
+<g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="600" font-size="15"><text x="55" y="27">1 litre</text><text x="219" y="27">2 litres</text><rect x="10" y="38" width="320" height="88" rx="12" fill="#285a77" stroke="#b6ecec" stroke-width="2"/><path d="M116.7 38v88" stroke="white" stroke-dasharray="6 5"/><circle cx="34" cy="64" r="8" fill="#fcaa83"/><circle cx="32" cy="61" r="2.7"/><circle cx="34" cy="98" r="8" fill="#fcaa83"/><circle cx="32" cy="95" r="2.7"/><circle cx="76" cy="64" r="8" fill="#fcaa83"/><circle cx="74" cy="61" r="2.7"/><circle cx="76" cy="98" r="8" fill="#fcaa83"/><circle cx="74" cy="95" r="2.7"/><circle cx="136" cy="64" r="8" fill="#fcaa83"/><circle cx="134" cy="61" r="2.7"/><circle cx="136" cy="98" r="8" fill="#fcaa83"/><circle cx="134" cy="95" r="2.7"/><circle cx="193" cy="64" r="8" fill="#fcaa83"/><circle cx="191" cy="61" r="2.7"/><circle cx="193" cy="98" r="8" fill="#fcaa83"/><circle cx="191" cy="95" r="2.7"/><circle cx="247" cy="64" r="8" fill="#fcaa83"/><circle cx="245" cy="61" r="2.7"/><circle cx="247" cy="98" r="8" fill="#fcaa83"/><circle cx="245" cy="95" r="2.7"/><circle cx="296" cy="64" r="8" fill="#fcaa83"/><circle cx="294" cy="61" r="2.7"/><circle cx="296" cy="98" r="8" fill="#fcaa83"/><circle cx="294" cy="95" r="2.7"/></g></svg><p class="question">Four particles in one litre. Eight in two litres. The dashed line is imaginary. Each side is well mixed. Which way would dye spread overall, on average?</p>
+<p>Give a reason aloud, then choose.</p>
+<div class="options"><button type="button" class="pick" aria-pressed="false" data-pick="0">Towards the left</button><p hidden data-feedback="0">Eight is a larger count. But it is spread through twice as much water. Compare one litre on each side.</p><button type="button" class="pick" aria-pressed="false" data-pick="1">Neither way on average</button><p hidden data-feedback="1">Yes. Both sides have four particles per litre. Random crossings can still differ in a single trial.</p></div>
+<div class="result" hidden><p role="status"></p><p>Concentration compares amount per unit volume. The two sides have equal concentrations, so there is no preferred direction overall. Individual particles keep moving.</p>
+<button type="button" class="revisit" data-revisit="6">Watch the example again</button>
+<h3>Now try without choices</h3><p>Now there are six particles in the left litre and eight in the right two litres. Predict the overall direction and explain why.</p>
+<details><summary>Check my explanation</summary><p>From left to right on average. Six per litre is higher than four per litre, even though there are fewer particles on the left in total.</p></details>
+<button type="button" class="restart">Try again</button></div></section><section class="coaching"><h3>What would you like to practise?</h3><details><summary>What makes a particle turn?</summary><p>Trace one particle. Would it have to know which side has less dye to change direction?</p><button type="button" data-revisit="4">Replay Follow just one dye particle</button></details><details><summary>How do I find net movement?</summary><p>Draw five arrows to the left and three to the right. Cross out pairs going opposite ways. What remains?</p><button type="button" data-revisit="11">Replay What counts as overall?</button></details><details><summary>Does an even colour mean no movement?</summary><p>Move one counter each way between two equal groups. What changed and what stayed the same?</p><button type="button" data-revisit="17">Replay Movement continues</button></details></section><details class="transcript"><summary>Read the transcript</summary><p><b>Learner</b> I can smell cinnamon from over here! How did a bit of that bun get all the way to my nose?</p><p><b>Teacher</b> Aha! Tiny scent molecules travel through the air. Let&#x27;s see how that can happen, even without a draught.</p><p><b>Teacher</b> A drop of dye starts at one end of a narrow tank. Nobody stirs. Could the colour reach the other end? What might make it move?</p><p><b>Teacher</b> Zoom in. Even in still water, water molecules move. Watch these blue molecules bump into the pink dye particle. Each knock changes its direction. This is a simplified view.</p><p><b>Teacher</b> Trace the pink particle&#x27;s path with your finger. Sometimes it goes back on itself. We call this random motion. So how can the colour spread overall?</p><p><b>Learner</b> If each particle just gets knocked about, how can the dye spread in one direction overall?</p><p><b>Teacher</b> Let&#x27;s count just the dye particles. That dotted line is imaginary. It splits the water into two equal volumes. Concentration tells us how much dye there is per unit of volume.</p><p><b>Teacher</b> Which side has the higher concentration? Use the numbers in your explanation.</p><p><b>Teacher</b> The left. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left.</p><p><b>Teacher</b> Let&#x27;s slow things down. Imagine half of each group happens to cross. Watch both directions. Four go right. One goes left. The fraction can be different each time.</p><p><b>Learner</b> I counted five crossings. Why isn&#x27;t the answer five?</p><p><b>Teacher</b> Match one journey to the right with one to the left. Those two balance. That leaves three more going right. We call that overall change the net movement.</p><p><b>Teacher</b> Try a different count. Six go right and two go left. What&#x27;s the net movement? Say how many, and which way.</p><p><b>Teacher</b> Pair off two going right with the two going left. That leaves four going right. Eight is the total number of crossings. Four to the right is the net movement.</p><p><b>Teacher</b> The dye has no preferred direction. But more particles start on the crowded side. Random motion produces a net movement from higher to lower concentration. That&#x27;s diffusion.</p><p><b>Teacher</b> Back to our tank. We&#x27;ve sped up the motion and hidden the water. Each dye particle moves randomly. Together, the particles spread through the water without stirring.</p><p><b>Teacher</b> Here is a snapshot taken later. Someone says the particles must have stopped because the colour looks even. What would you say?</p><p><b>Teacher</b> They still move. Follow the two yellow particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even.</p><p><b>Teacher</b> Imagine scent particles in still air. The two halves have equal volumes. The scent is more concentrated on the right. Predict the net direction. Could an individual particle move the other way?</p><p><b>Teacher</b> The net movement is to the left, from the higher concentration towards the lower one. An individual particle can still go right. Random motion explains both observations.</p><p><b>Learner</b> Now I get it. One particle can go either way. But at first, more scent particles spread out from the bun!</p><p><b>Teacher</b> That&#x27;s diffusion. In a kitchen, air currents help carry the scent too. Can you explain the difference to someone else?</p></details><article id="practice"><small>AFTER THE LESSON</small>
 <h2>Can you explain it without notes?</h2>
 <p>Explain how random motion can produce an overall spread.</p><p>Try each question aloud before opening the answer.</p>
 <div class="days"><section><h3>Tomorrow</h3><ol><li>What makes a dye particle change direction in still water?<details><summary>Check the reasoning</summary><p>Collisions with moving water molecules.</p></details></li><li>Seven particles cross left and three cross right. What is the net movement?<details><summary>Check the reasoning</summary><p>Four left. Three pairs of opposite journeys cancel.</p></details></li><li>Equal volumes contain two and eight dye particles. Where is the concentration higher?<details><summary>Check the reasoning</summary><p>On the side with eight. It has more dye in the same volume.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>If the colour looks even, have particles stopped?<details><summary>Check the reasoning</summary><p>No. They move both ways with no net movement on average.</p></details></li><li>A scent is concentrated by a window. Can one particle travel back towards it?<details><summary>Check the reasoning</summary><p>Yes. Individual motion is random even while the net spread is away from the window.</p></details></li><li>A fan blows the scent across a room. Does this show only diffusion?<details><summary>Check the reasoning</summary><p>No. Moving air also carries the scent. Diffusion can occur without a bulk air current.</p></details></li></ol></section></div>
-<details class="adult"><summary>Parent guide</summary>
+<div class="answerkey"><h2>Answer guide</h2><h3>Tomorrow</h3><ol><li>Collisions with moving water molecules.</li><li>Four left. Three pairs of opposite journeys cancel.</li><li>On the side with eight. It has more dye in the same volume.</li></ol><h3>Next week</h3><ol><li>No. They move both ways with no net movement on average.</li><li>Yes. Individual motion is random even while the net spread is away from the window.</li><li>No. Moving air also carries the scent. Diffusion can occur without a bulk air current.</li></ol></div><details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>Particles move randomly in both directions. More start on the crowded side, so on average more cross from there until the concentration evens out.</p>
-<h3>Listen for this mistake</h3><p>If they add both crossing counts, ask them to match opposite trips in pairs.</p>
+<h3>Almost there</h3><p>“More particles means higher concentration.” Ask them to draw the same six dots in a small box and in a box twice as big. Which is more crowded?</p><h3>Listen for this mistake</h3><p>If they add both crossing counts, ask them to match opposite trips in pairs.</p>
 <h3>If they get stuck, ask Codex</h3><p>Use a new pair of crossing counts. Let me work out the net direction before the answer.</p></details>
 <p><a href="https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/science/" rel="noreferrer">Junior Cycle Science · Chemical World</a></p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>
 <script>
-const steps=[{"start": 0.0, "end": 6.166666666666667, "stop": null, "title": "How can I smell that?", "hint": "", "speaker": "Learner", "phrases": [[0.25, 5.966666666666667, "I can smell cinnamon from over here! How did a bit of that bun get all the way to my nose?"]]}, {"start": 6.166666666666667, "end": 13.041666666666666, "stop": null, "title": "A clue in the air", "hint": "", "speaker": "Teacher", "phrases": [[6.416666666666667, 12.841666666666667, "Aha! Tiny scent molecules travel through the air. Let's see how that can happen, even without a draught."]]}, {"start": 13.041666666666666, "end": 25.5, "stop": 21.5, "title": "A drop of dye in still water", "hint": "Think about what is moving even when there is no current.", "speaker": "Teacher", "phrases": [[13.291666666666666, 21.3, "A drop of dye starts at one end of a narrow tank. Nobody stirs. Could the colour reach the other end? What might make it move?"]]}, {"start": 25.5, "end": 38.5, "stop": null, "title": "A closer look", "hint": "", "speaker": "Teacher", "phrases": [[25.75, 38.3, "Zoom in. Even in still water, water molecules move. Watch these blue molecules bump into the pink dye particle. Each knock changes its direction. This is a simplified view."]]}, {"start": 38.5, "end": 48.583333333333336, "stop": null, "title": "Follow just one dye particle", "hint": "", "speaker": "Teacher", "phrases": [[38.75, 48.38333333333333, "Trace the pink particle's path with your finger. Sometimes it goes back on itself. We call this random motion. So how can the colour spread overall?"]]}, {"start": 48.583333333333336, "end": 54.875, "stop": null, "title": "Random\u2026 so why does it spread?", "hint": "", "speaker": "Learner", "phrases": [[48.833333333333336, 54.675000000000004, "If each particle just gets knocked about, how can the dye spread in one direction overall?"]]}, {"start": 54.875, "end": 68.125, "stop": null, "title": "Where is the dye crowded?", "hint": "", "speaker": "Teacher", "phrases": [[55.125, 67.925, "Let's count just the dye particles. That dotted line is imaginary. It splits the water into two equal volumes. Concentration tells us how much dye there is per unit of volume."]]}, {"start": 68.125, "end": 76.29166666666667, "stop": 73.29166666666667, "title": "Compare equal volumes", "hint": "The two halves are the same size. Compare their dye counts.", "speaker": "Teacher", "phrases": [[68.375, 73.09166666666667, "Which side has the higher concentration? Use the numbers in your explanation."]]}, {"start": 76.29166666666667, "end": 86.75, "stop": null, "title": "Eight compared with two", "hint": "", "speaker": "Teacher", "phrases": [[76.54166666666667, 86.55000000000001, "The left. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left."]]}, {"start": 86.75, "end": 98.79166666666667, "stop": null, "title": "One possible exchange", "hint": "", "speaker": "Teacher", "phrases": [[87.0, 98.59166666666667, "Let's slow things down. Imagine half of each group happens to cross. Watch both directions. Four go right. One goes left. The fraction can be different each time."]]}, {"start": 98.79166666666667, "end": 102.95833333333333, "stop": null, "title": "Five crossings. How many overall?", "hint": "", "speaker": "Learner", "phrases": [[99.04166666666667, 102.75833333333334, "I counted five crossings. Why isn't the answer five?"]]}, {"start": 102.95833333333333, "end": 113.04166666666667, "stop": null, "title": "What counts as overall?", "hint": "", "speaker": "Teacher", "phrases": [[103.20833333333333, 112.84166666666667, "Match one journey to the right with one to the left. Those two balance. That leaves three more going right. We call that overall change the net movement."]]}, {"start": 113.04166666666667, "end": 124.25, "stop": 120.25, "title": "Another moment in a tank", "hint": "Match one trip in each direction. Repeat until only one direction remains.", "speaker": "Teacher", "phrases": [[113.29166666666667, 120.05000000000001, "Try a different count. Six go right and two go left. What's the net movement? Say how many, and which way."]]}, {"start": 124.25, "end": 134.83333333333334, "stop": null, "title": "Match opposite journeys", "hint": "", "speaker": "Teacher", "phrases": [[124.5, 134.63333333333333, "Pair off two going right with the two going left. That leaves four going right. Eight is the total number of crossings. Four to the right is the net movement."]]}, {"start": 134.83333333333334, "end": 147.08333333333334, "stop": null, "title": "Diffusion", "hint": "", "speaker": "Teacher", "phrases": [[135.08333333333334, 146.88333333333335, "The dye has no preferred direction. But more particles start on the crowded side. Random motion produces a net movement from higher to lower concentration. That's diffusion."]]}, {"start": 147.08333333333334, "end": 158.33333333333334, "stop": null, "title": "Back to the tank", "hint": "", "speaker": "Teacher", "phrases": [[147.33333333333334, 158.13333333333335, "Back to our tank. We've sped up the motion and hidden the water. Each dye particle moves randomly. Together, the particles spread through the water without stirring."]]}, {"start": 158.33333333333334, "end": 170.375, "stop": 166.375, "title": "Now the colour looks even", "hint": "Can a pair trade places without changing either total?", "speaker": "Teacher", "phrases": [[158.58333333333334, 166.175, "Here is a snapshot taken later. Someone says the particles must have stopped because the colour looks even. What would you say?"]]}, {"start": 170.375, "end": 181.125, "stop": null, "title": "Movement continues", "hint": "", "speaker": "Teacher", "phrases": [[170.625, 180.925, "They still move. Follow the two yellow particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even."]]}, {"start": 181.125, "end": 199.16666666666666, "stop": 194.16666666666666, "title": "Try a gas instead", "hint": "Separate what one particle can do from what happens to the group.", "speaker": "Teacher", "phrases": [[181.375, 193.96666666666667, "Imagine scent particles in still air. The two halves have equal volumes. The scent is more concentrated on the right. Predict the net direction. Could an individual particle move the other way?"]]}, {"start": 199.16666666666666, "end": 211.33333333333334, "stop": null, "title": "Overall and individual motion", "hint": "", "speaker": "Teacher", "phrases": [[199.41666666666666, 211.13333333333333, "The net movement is to the left, from the higher concentration towards the lower one. An individual particle can still go right. Random motion explains both observations."]]}, {"start": 211.33333333333334, "end": 218.75, "stop": null, "title": "One particle, either way.", "hint": "", "speaker": "Learner", "phrases": [[211.58333333333334, 218.55, "Now I get it. One particle can go either way. But at first, more scent particles spread out from the bun!"]]}, {"start": 218.75, "end": 226.29166666666666, "stop": null, "title": "Diffusion or air currents?", "hint": "", "speaker": "Teacher", "phrases": [[219.0, 226.09166666666667, "That's diffusion. In a kitchen, air currents help carry the scent too. Can you explain the difference to someone else?"]]}];
+const steps=[{"start": 0.0, "end": 6.166666666666667, "stop": null, "title": "How can I smell that?", "hint": "", "speaker": "Learner", "phrases": [[0.25, 5.966666666666667, "I can smell cinnamon from over here! How did a bit of that bun get all the way to my nose?"]]}, {"start": 6.166666666666667, "end": 13.041666666666666, "stop": null, "title": "A clue in the air", "hint": "", "speaker": "Teacher", "phrases": [[6.416666666666667, 12.841666666666667, "Aha! Tiny scent molecules travel through the air. Let's see how that can happen, even without a draught."]]}, {"start": 13.041666666666666, "end": 25.5, "stop": 21.5, "title": "A drop of dye in still water", "hint": "Think about what is moving even when there is no current.", "speaker": "Teacher", "phrases": [[13.291666666666666, 21.3, "A drop of dye starts at one end of a narrow tank. Nobody stirs. Could the colour reach the other end? What might make it move?"]], "followup": "Zoom in mentally. Could a dye particle change direction when a water molecule hits it?", "prompt": "Could dye reach the far end without stirring? What moves it?"}, {"start": 25.5, "end": 38.5, "stop": null, "title": "A closer look", "hint": "", "speaker": "Teacher", "phrases": [[25.75, 38.3, "Zoom in. Even in still water, water molecules move. Watch these blue molecules bump into the pink dye particle. Each knock changes its direction. This is a simplified view."]]}, {"start": 38.5, "end": 48.583333333333336, "stop": null, "title": "Follow just one dye particle", "hint": "", "speaker": "Teacher", "phrases": [[38.75, 48.38333333333333, "Trace the pink particle's path with your finger. Sometimes it goes back on itself. We call this random motion. So how can the colour spread overall?"]]}, {"start": 48.583333333333336, "end": 54.875, "stop": null, "title": "Random\u2026 so why does it spread?", "hint": "", "speaker": "Learner", "phrases": [[48.833333333333336, 54.675000000000004, "If each particle just gets knocked about, how can the dye spread in one direction overall?"]]}, {"start": 54.875, "end": 68.125, "stop": null, "title": "Where is the dye crowded?", "hint": "", "speaker": "Teacher", "phrases": [[55.125, 67.925, "Let's count just the dye particles. That dotted line is imaginary. It splits the water into two equal volumes. Concentration tells us how much dye there is per unit of volume."]]}, {"start": 68.125, "end": 76.29166666666667, "stop": 73.29166666666667, "title": "Compare equal volumes", "hint": "The two halves are the same size. Compare their dye counts.", "speaker": "Teacher", "phrases": [[68.375, 73.09166666666667, "Which side has the higher concentration? Use the numbers in your explanation."]], "followup": "Cover the numbers. How many dots would you count in one half compared with the other?", "prompt": "Which side has the higher concentration? Use the numbers."}, {"start": 76.29166666666667, "end": 86.75, "stop": null, "title": "Eight compared with two", "hint": "", "speaker": "Teacher", "phrases": [[76.54166666666667, 86.55000000000001, "The left. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left."]]}, {"start": 86.75, "end": 98.79166666666667, "stop": null, "title": "One possible exchange", "hint": "", "speaker": "Teacher", "phrases": [[87.0, 98.59166666666667, "Let's slow things down. Imagine half of each group happens to cross. Watch both directions. Four go right. One goes left. The fraction can be different each time."]]}, {"start": 98.79166666666667, "end": 102.95833333333333, "stop": null, "title": "Five crossings. How many overall?", "hint": "", "speaker": "Learner", "phrases": [[99.04166666666667, 102.75833333333334, "I counted five crossings. Why isn't the answer five?"]]}, {"start": 102.95833333333333, "end": 113.04166666666667, "stop": null, "title": "What counts as overall?", "hint": "", "speaker": "Teacher", "phrases": [[103.20833333333333, 112.84166666666667, "Match one journey to the right with one to the left. Those two balance. That leaves three more going right. We call that overall change the net movement."]]}, {"start": 113.04166666666667, "end": 124.25, "stop": 120.25, "title": "Another moment in a tank", "hint": "Match one trip in each direction. Repeat until only one direction remains.", "speaker": "Teacher", "phrases": [[113.29166666666667, 120.05000000000001, "Try a different count. Six go right and two go left. What's the net movement? Say how many, and which way."]], "followup": "Pair each of the two leftward trips with a rightward trip. Count the unpaired trips.", "prompt": "Six go right and two go left. How many overall, and which way?"}, {"start": 124.25, "end": 134.83333333333334, "stop": null, "title": "Match opposite journeys", "hint": "", "speaker": "Teacher", "phrases": [[124.5, 134.63333333333333, "Pair off two going right with the two going left. That leaves four going right. Eight is the total number of crossings. Four to the right is the net movement."]]}, {"start": 134.83333333333334, "end": 147.08333333333334, "stop": null, "title": "Diffusion", "hint": "", "speaker": "Teacher", "phrases": [[135.08333333333334, 146.88333333333335, "The dye has no preferred direction. But more particles start on the crowded side. Random motion produces a net movement from higher to lower concentration. That's diffusion."]]}, {"start": 147.08333333333334, "end": 158.33333333333334, "stop": null, "title": "Back to the tank", "hint": "", "speaker": "Teacher", "phrases": [[147.33333333333334, 158.13333333333335, "Back to our tank. We've sped up the motion and hidden the water. Each dye particle moves randomly. Together, the particles spread through the water without stirring."]]}, {"start": 158.33333333333334, "end": 170.375, "stop": 166.375, "title": "Now the colour looks even", "hint": "Can a pair trade places without changing either total?", "speaker": "Teacher", "phrases": [[158.58333333333334, 166.175, "Here is a snapshot taken later. Someone says the particles must have stopped because the colour looks even. What would you say?"]], "followup": "Imagine one particle crossing each way at the same time. Would either half look darker?", "prompt": "The colour looks even. Does that mean the particles have stopped?"}, {"start": 170.375, "end": 181.125, "stop": null, "title": "Movement continues", "hint": "", "speaker": "Teacher", "phrases": [[170.625, 180.925, "They still move. Follow the two yellow particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even."]]}, {"start": 181.125, "end": 199.16666666666666, "stop": 194.16666666666666, "title": "Try a gas instead", "hint": "Separate what one particle can do from what happens to the group.", "speaker": "Teacher", "phrases": [[181.375, 193.96666666666667, "Imagine scent particles in still air. The two halves have equal volumes. The scent is more concentrated on the right. Predict the net direction. Could an individual particle move the other way?"]], "followup": "Which side has more particles close to the dividing line, each with a chance to cross?", "prompt": "More scent on the right. Predict the net direction. Could one particle go the other way?"}, {"start": 199.16666666666666, "end": 211.33333333333334, "stop": null, "title": "Overall and individual motion", "hint": "", "speaker": "Teacher", "phrases": [[199.41666666666666, 211.13333333333333, "The net movement is to the left, from the higher concentration towards the lower one. An individual particle can still go right. Random motion explains both observations."]]}, {"start": 211.33333333333334, "end": 218.75, "stop": null, "title": "One particle, either way.", "hint": "", "speaker": "Learner", "phrases": [[211.58333333333334, 218.55, "Now I get it. One particle can go either way. But at first, more scent particles spread out from the bun!"]]}, {"start": 218.75, "end": 226.29166666666666, "stop": null, "title": "Diffusion or air currents?", "hint": "", "speaker": "Teacher", "phrases": [[219.0, 226.09166666666667, "That's diffusion. In a kitchen, air currents help carry the scent too. Can you explain the difference to someone else?"]]}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
 steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
 el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
 el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
 el("showSpeech").onchange=update;
+function startChallenge(parent,video){
+  const box=parent.querySelector('.challenge');
+  if(!box)return;
+  const result=box.querySelector('.result'), status=result.querySelector('[role=status]');
+  const choices=box.querySelectorAll('.pick'), reasoning=result.querySelector('details');
+  function select(pick){
+    video.pause();
+    reasoning.open=false;
+    for(const button of choices)button.setAttribute('aria-pressed',String(button===pick));
+    result.hidden=!pick;
+    status.textContent=pick?pick.nextElementSibling.textContent:'';
+    if(!pick)choices[0].focus();
+  }
+  for(const button of choices)button.onclick=()=>select(button);
+  box.querySelector('.restart').onclick=()=>select(null);
+}
+
+// A coaching replay stops after its example. Scrubbing elsewhere cancels the return.
+function bindReplays(parent,video,steps,playFrom){
+  let active=null;
+  for(const button of parent.querySelectorAll('[data-revisit]')){
+    button.onclick=()=>{
+      const step=steps[Number(button.dataset.revisit)];
+      active={button,step};
+      video.scrollIntoView({block:'center'});
+      playFrom(step.start+.01);
+    };
+  }
+  video.addEventListener('seeking',()=>{
+    if(active&&(video.currentTime<active.step.start-.05||video.currentTime>=active.step.end))active=null;
+  });
+  video.addEventListener('timeupdate',()=>{
+    if(!active||!video.isConnected||video.seeking||video.currentTime<active.step.end-.04)return;
+    const {button}=active;
+    active=null;
+    video.pause();
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:'center'});
+  });
+}
+
+startChallenge(document,movie);
+bindReplays(document,movie,steps,go);
 let printClosed=[];
 window.addEventListener("beforeprint",()=>{
   printClosed=Array.from(document.querySelectorAll("details:not([open])"));
@@ -89,7 +173,7 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
-  if(!value)hintOpen=false;
+  if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -101,6 +185,7 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(el("prompt").textContent!==(step.prompt||""))el("prompt").textContent=step.prompt||"";
   if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
   const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
   el("speech").hidden=!el("showSpeech").checked;
@@ -122,11 +207,12 @@ function go(t){
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{const next=hintOpen&&steps[index].followup;hintOpen=true;movie.pause();hold(true);el("clue").textContent=next||steps[index].hint;el("clue").hidden=false;
+el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another hint"};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);
-el("auto").onchange=update;
+el("auto").onchange=()=>{if(held&&!el("auto").checked)go(steps[index].end+.01);else update()};
 el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
 movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
 movie.addEventListener("timeupdate",update);

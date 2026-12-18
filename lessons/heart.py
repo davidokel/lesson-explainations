@@ -46,6 +46,7 @@ PRACTICE = Practice(
     "If blood disappears in their story, ask what returns to fill the heart.",
     "Show me how one red blood cell could deliver oxygen twice to your shoulder.",
     "The heart fills and squeezes blood to the lungs. Blood picks up oxygen and returns to the heart. Another squeeze sends it to a muscle. Some oxygen leaves, and the blood returns to the heart to go round again.",
+    partial='“The blood goes to the lungs for oxygen.” Ask what gives it the push to get from there to a toe.',
 )
 
 

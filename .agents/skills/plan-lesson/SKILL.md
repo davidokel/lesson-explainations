@@ -75,3 +75,11 @@ If a previous answer is available, teach the missing reasoning and test it
 on a new example. Give questions a cue and then a more specific clue in
 `hint="cue || next clue"`. Never reveal the answer in either. The player
 shows the second clue only on request.
+
+Design the player's final check before scripting. In practice.challenge give
+a new situation, two plausible predictions, feedback specific to each,
+a comparison explaining the cause, and a further problem without options.
+Use kit/README.md for the fields. Change a condition that distinguishes
+understanding from remembering the film. Try the wrong answer yourself.
+Credit the part that makes sense, then ask the pupil to check the assumption.
+Never require a child to enter personal details or upload an answer.

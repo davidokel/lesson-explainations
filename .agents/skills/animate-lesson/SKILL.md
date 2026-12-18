@@ -110,3 +110,8 @@ give the review agent only level, goal, output paths and unstable timestamps.
 Release tests the local player automatically. For explicitly approved public
 demos use publish_demo.py after independent review. Keep private work local.
 If local Codex JSONL usage is available, use meter.py as documented in README.
+
+Test both paths through the after-viewing challenge. A replay must start on
+the actual worked explanation and finish back at the question. Check the
+pause prompt fits beside its visual at phone size. Keep the spoken question
+short enough to reread. Check that tomorrow's task still needs recall.

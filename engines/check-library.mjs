@@ -1,3 +1,4 @@
+import {checkChallenge} from './check-challenge.mjs';
 // Offline smoke test of the published dashboard at phone width.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
@@ -33,6 +34,21 @@ try {
     await video.waitFor();
     await page.waitForFunction(()=>document.querySelector('video')?.readyState>=1);
     assert(await fits(),link+' overflows');
+    assert(await checkChallenge(page,link.slice(1)));
+    assert(await page.isChecked('#wait'));
+    const question=await page.evaluate(key=>catalog[key].steps.find(s=>s.stop!=null),link.slice(1));
+    await video.evaluate((v,t)=>{v.currentTime=t;v.muted=true;return v.play()},question.stop+.08);
+    await page.waitForFunction(()=>document.querySelector('video').paused&&!document.querySelector('#think').hidden);
+    assert((await page.innerText('#prompt')).includes(question.prompt));
+    for(const hint of [question.hint,question.followup]){
+      await page.click('#hint');
+      assert.equal(await page.innerText('#clue'),hint);
+    }
+    await page.click('#answer');
+    await page.waitForFunction(end=>document.querySelector('video').currentTime>=end,question.end);
+    await page.locator('.challenge .revisit').click();
+    await page.waitForFunction(()=>!document.querySelector('video').paused);
+    await video.evaluate(v=>v.pause());
     if(link==='#clues'){
       await video.evaluate(v=>{v.currentTime=113;v.muted=true;return v.play()});
       await page.waitForFunction(()=>document.querySelector('video').currentTime>113.1);

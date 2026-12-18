@@ -228,4 +228,5 @@ PRACTICE = Practice(
     "All plate edges produce volcanoes because the Earth is liquid underneath. Most of the mantle is solid, and sliding alone rarely produces much melt.",
     "Naming the inland location is a start. Replay the coast and ask why the mantle above the plate melts. Listen for water lowering the melting temperature.",
     "Iceland sits on a spreading ridge. Hot mantle rises, pressure drops and some rock melts. A hotspot supplies extra magma. Magma can rise through cracks and erupt as lava. Ireland lies away from that ridge, so the same process is much less likely there.",
+    partial='“The volcanoes form inland.” Ask what the sinking plate releases and how that affects the hot rock above it.',
 )
