@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-IE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Motion</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151938;color:#fff8e9;font:17px/1.5 system-ui;margin:0 auto;padding:3vh 4vw;max-width:1024px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,a{color:#aff1d5;font-weight:700}
+h1{font-size:clamp(20px,4vw,32px);margin:12px 0}
+video{background:#222b52;width:100%;display:block;aspect-ratio:16/9;border-radius:14px;max-height:63vh}
+button,select{color:#fff8e9;background:#343b61;font:bold 16px system-ui;padding:13px;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+#answer{background:#ffd55e;color:#151938}
+button:focus-visible{outline:3px solid #aff1d5}
+nav{margin:16px 0;justify-content:flex-start}
+aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#clue{margin-top:10px;color:#aff1d5}
+footer{margin:20px 0;font-size:15px}
+input{width:19px;height:19px;vertical-align:middle}
+
+#speech{color:#fff8e9;max-width:70ch;margin:12px auto;font-size:1.08rem}
+#practice{border-top:1px solid #495276;margin:32px 0;padding:26px 0}
+#practice h2{margin:.4em 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:20px 0}
+.days section,.adult{background:#222b52;padding:18px;border-radius:16px}
+.days h3{margin:0;color:#ffdc7f}
+ol{padding-left:1.4em}
+li+li{margin-top:24px}
+summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
+li details p{margin:0}
+#chapters{max-width:100%}
+@media print{
+ body{background:white;color:black;padding:0}
+ body>*:not(article),article button,summary{display:none}
+ #practice{margin:0;padding:0;border:none}
+ .days section,.adult{background:none;padding:0}
+ a,.days h3,small{color:black}
+ li{break-inside:avoid}
+ details p{font-style:italic}
+}
+</style>
+<header><small>LESSON MOTION</small><small id="progress"></small></header>
+<h1 id="heading"></h1>
+<video id="movie" playsinline controls preload="metadata" src="volcanoes.mp4"></video>
+<p id="speech" hidden></p>
+<aside id="waiting" hidden aria-live="polite">
+  Take your time. Try explaining your answer out loud.
+  <div id="clue" hidden></div>
+</aside>
+<nav>
+<button id="answer" hidden>Show explanation</button>
+<button id="hint" hidden>Give me a hint</button>
+<button id="again">Replay this step</button>
+<button id="previous">Previous step</button>
+</nav>
+<footer>
+<label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
+<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
+<a download href="volcanoes.mp4">Download MP4</a>
+</footer>
+<label>Replay a step <select id="chapters"></select></label>
+<article id="practice"><small>AFTER THE LESSON</small>
+<h2>Can you explain it without notes?</h2>
+<p>Use plate motion to explain where rock melts and where volcanoes can form.</p><p>Try each question aloud before opening the answer.</p>
+<div class="days"><section><h3>Tomorrow</h3><ol><li>Does a new crack in the ground guarantee an eruption?<details><summary>Check the reasoning</summary><p>No. A crack may provide a path, but there must be magma beneath it.</p></details></li><li>How could hot solid rock start melting without getting hotter?<details><summary>Check the reasoning</summary><p>When mantle rock rises, the pressure on it falls. Some can then melt at its existing temperature.</p></details></li><li>At what point does magma become lava?<details><summary>Check the reasoning</summary><p>When molten rock erupts at the surface. While underground we call it magma.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>A submarine finds fresh lava along a long underwater ridge. What motion might explain it?<details><summary>Check the reasoning</summary><p>Two plates could be spreading apart. Rising mantle melts partly as pressure falls, supplying magma along the ridge.</p></details></li><li>A plate sinks beneath a row of islands. Why might several islands have volcanoes?<details><summary>Check the reasoning</summary><p>The sinking plate releases water along its length. This helps the hot mantle above it melt. Magma can rise to build a row of volcanoes.</p></details></li><li>An island far inside a plate erupts. Does this disprove the link to plate edges?<details><summary>Check the reasoning</summary><p>No. Many volcanoes follow plate edges, but a hotspot can supply magma within a plate too.</p></details></li></ol></section></div>
+<details class="adult"><summary>Parent guide</summary>
+<h3>A good explanation</h3><p>Iceland sits on a spreading ridge. Hot mantle rises, pressure drops and some rock melts. A hotspot supplies extra magma. Magma can rise through cracks and erupt as lava. Ireland lies away from that ridge, so the same process is much less likely there.</p>
+<h3>Listen for this mistake</h3><p>All plate edges produce volcanoes because the Earth is liquid underneath. Most of the mantle is solid, and sliding alone rarely produces much melt.</p>
+<h3>If they get stuck, ask Codex</h3><p>Show how rising and sinking plates can lead to melting in different ways. Ask me to point to where magma forms in each drawing.</p></details>
+<p><a href="https://www.curriculumonline.ie/getmedia/2a7a8d03-00e6-4980-bf20-f58def95688f/JC_Geography-en.pdf" rel="noreferrer">Junior Cycle Geography · Common level · 1.1 · Volcano formation and distribution</a></p>
+<button onclick="window.print()">Print practice &amp; answers</button></article>
+<script>
+const steps=[{"start": 0.0, "end": 11.625, "stop": 7.625, "title": "Where might lava erupt today?", "hint": "Think about where you\u2019ve heard of recent lava flows.", "speaker": "Teacher", "phrases": [[0.25, 3.8766666666666665, "Two islands in the North Atlantic. Iceland and Ireland."], [3.9966666666666666, 7.367333333333334, "Which is more likely to have an eruption today? What's your guess?"]]}, {"start": 11.625, "end": 26.125, "stop": null, "title": "A clue beneath Iceland", "hint": "", "speaker": "Teacher", "phrases": [[11.875, 12.813666666666666, "Iceland."], [12.933666666666667, 19.973666666666666, "Trace this line down the Atlantic. Earth's rigid outer shell is broken into huge moving pieces called plates."], [20.093666666666667, 25.34166666666667, "Here two plates spread apart, right through Iceland. Ireland sits inside a plate."]]}, {"start": 26.125, "end": 33.625, "stop": null, "title": "Would any crack do?", "hint": "", "speaker": "Learner", "phrases": [[26.375, 28.401666666666667, "So if I found a deep crack in Ireland,"], [28.52166666666667, 30.185666666666666, "could lava come straight up through it?"]]}, {"start": 33.625, "end": 45.958333333333336, "stop": null, "title": "What lies underneath?", "hint": "", "speaker": "Teacher", "phrases": [[33.875, 38.931, "Look beneath the plates. This hot layer is the mantle. It's mostly solid rock."], [39.051, 44.00033333333333, "A crack alone can't supply molten rock. So what makes rock melt under Iceland?"]]}, {"start": 45.958333333333336, "end": 64.29166666666667, "stop": null, "title": "Follow the rock inside the ring", "hint": "", "speaker": "Teacher", "phrases": [[46.208333333333336, 49.55766666666667, "Watch the rock inside the ring as the plates pull apart."], [49.67766666666667, 55.779, "Hot mantle rises slowly to fill the space. With less rock pressing down, the pressure drops."], [55.899, 61.70166666666667, "Now some rock can melt, even without getting hotter. This underground melt is called magma."]]}, {"start": 64.29166666666667, "end": 80.625, "stop": null, "title": "From magma to lava", "hint": "", "speaker": "Teacher", "phrases": [[64.54166666666667, 68.18966666666667, "Magma is usually less dense than the solid rock around it."], [68.30966666666667, 69.88833333333334, "It can rise through cracks."], [70.00833333333334, 78.20033333333333, "Once it erupts, we call it lava. Repeated eruptions can build a volcano. We've sped this up and exaggerated the sizes."]]}, {"start": 80.625, "end": 90.95833333333333, "stop": null, "title": "Why Iceland?", "hint": "", "speaker": "Learner", "phrases": [[80.875, 83.755, "So spreading helps make magma along that whole ridge."], [83.875, 87.907, "Ireland is away from it. But why does Iceland stick up above the sea?"]]}, {"start": 90.95833333333333, "end": 101.91666666666667, "stop": null, "title": "Extra heat beneath Iceland", "hint": "", "speaker": "Teacher", "phrases": [[91.20833333333333, 96.15766666666666, "Unusually hot mantle also supplies extra magma there. That's a hotspot."], [96.27766666666666, 101.14166666666667, "Hotspots can even form volcanoes far from plate edges, as in Hawaii."]]}, {"start": 101.91666666666667, "end": 116.33333333333333, "stop": 111.33333333333333, "title": "Which boundary makes magma?", "hint": "Imagine looking beneath each line. Where would hot rock rise into a space?", "speaker": "Teacher", "phrases": [[102.16666666666667, 103.98, "Try two other plate boundaries."], [104.10000000000001, 111.07600000000001, "At A, plates slide sideways past each other. At B, they spread apart. Which favours melting, and why?"]]}, {"start": 116.33333333333333, "end": 127.83333333333333, "stop": null, "title": "Look for rising rock", "hint": "", "speaker": "Teacher", "phrases": [[116.58333333333333, 120.48733333333332, "At B, rising rock experiences less pressure, so some melts."], [120.60733333333333, 127.07133333333333, "At A, sliding can cause earthquakes, but usually makes little magma. A boundary alone isn't enough."]]}, {"start": 127.83333333333333, "end": 137.33333333333334, "stop": null, "title": "Can plates move together?", "hint": "", "speaker": "Learner", "phrases": [[128.08333333333331, 130.046, "What about the Andes in South America?"], [130.166, 135.24333333333334, "The plates move towards each other there. How can volcanoes form without pulling apart?"]]}, {"start": 137.33333333333334, "end": 152.83333333333334, "stop": null, "title": "One plate sinks", "hint": "", "speaker": "Teacher", "phrases": [[137.58333333333334, 141.274, "Here the ocean plate bends under the continent. That's subduction."], [141.394, 145.08466666666666, "As it sinks, it releases water into hot mantle above it."], [145.20466666666667, 150.602, "Water lowers the temperature needed for melting. Some mantle melts and magma can rise."]]}, {"start": 152.83333333333334, "end": 167.45833333333334, "stop": 162.45833333333334, "title": "A mystery coast", "hint": "The trench is the dip where the ocean plate starts to bend. Where is the plate already deep?", "speaker": "Teacher", "phrases": [[153.08333333333334, 156.774, "Now the ocean is on the other side. Follow the sinking plate."], [156.894, 162.20600000000002, "Would you look for a chain of volcanoes at the deep sea trench, or inland? Explain why."]]}, {"start": 167.45833333333334, "end": 181.375, "stop": null, "title": "Why a line of volcanoes?", "hint": "", "speaker": "Learner", "phrases": [[167.70833333333334, 168.66833333333335, "I'd look inland."], [168.78833333333336, 172.863, "Water leaves the plate at depth, so rock can melt above it, under the land."], [172.983, 176.92966666666666, "That happens all along the coast, so volcanoes can form in a line."]]}, {"start": 181.375, "end": 193.70833333333334, "stop": null, "title": "Where can rock melt?", "hint": "", "speaker": "Teacher", "phrases": [[181.625, 187.577, "That's why so many volcanoes follow spreading ridges and sinking plate margins around the Pacific."], [187.697, 191.473, "Next time you see a volcano, ask what helped the rock melt there."]]}];
+const el=id=>document.getElementById(id);
+const movie=el("movie");
+steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
+el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
+el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
+el("showSpeech").onchange=update;
+let printClosed=[];
+window.addEventListener("beforeprint",()=>{
+  printClosed=Array.from(document.querySelectorAll("details:not([open])"));
+  printClosed.forEach(d=>d.open=true);
+});
+window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
+let index=0, held=false, hintOpen=false;
+function hold(value){
+  held=value;
+  if(!value)hintOpen=false;
+  el("waiting").hidden=el("answer").hidden=!value;
+  el("hint").hidden=!value||!steps[index].hint;
+  el("clue").hidden=true;
+}
+function update(){
+  if(movie.seeking)return;
+  const current=movie.currentTime;
+  let next=steps.findIndex(step=>current<step.end);
+  if(next<0)next=steps.length-1;
+  if(index!==next){index=next;hold(false)}
+  const step=steps[index];
+  if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
+  const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
+  el("speech").hidden=!el("showSpeech").checked;
+  el("speech").textContent=phrase ? step.speaker+" · "+phrase[2] : "";
+  el("progress").textContent="Step "+(index+1)+" of "+steps.length;
+  el("heading").textContent=step.title;
+  el("previous").disabled=index===0;
+  if(step.stop!==null && current>=step.stop && (el("auto").checked||hintOpen)){
+    if(!held){movie.pause();hold(true)}
+  }else{
+    if(held)hold(false);
+    const thinking=step.stop!==null && current>=step.stop;
+    el("answer").hidden=!thinking;
+    el("hint").hidden=!thinking||!step.hint;
+  }
+}
+function go(t){
+  hold(false);
+  movie.currentTime=t;
+  movie.play().catch(()=>{});
+}
+el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("again").onclick=()=>go(steps[index].start+.01);
+el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
+el("answer").onclick=()=>go(steps[index].end+.01);
+el("auto").onchange=update;
+el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
+movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
+movie.addEventListener("timeupdate",update);
+movie.addEventListener("seeked",update);
+update();
+</script>
+</html>
