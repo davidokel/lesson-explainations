@@ -1,5 +1,6 @@
 """An offline companion to the MP4. Never send a learner's responses anywhere."""
 
+from companion import captions, printable, transcript
 import html
 import json
 import math
@@ -37,12 +38,26 @@ def timeline(scenes, fps):
 
 
 def write_player(scenes, video, fps, practice=None):
-    steps = json.dumps(timeline(scenes, fps)).replace("<", "\\u003c")
+    data = timeline(scenes, fps)
+    if any(item["phrases"] for item in data):
+        video.with_suffix(".vtt").write_text(captions(data))
+    steps = json.dumps(data).replace("<", "\\u003c")
     template = Path(__file__).with_name("player.html").read_text()
     video.with_suffix(".html").write_text(
         template.replace("LESSON_FILE", html.escape(video.name, quote=True))
         .replace("LESSON_STEPS", steps)
-        .replace("<!--PRACTICE-->", practice.html() if practice else "")
+        .replace(
+            "<!--PRACTICE-->",
+            transcript(data)
+            + (
+                practice.html().replace(
+                    '<details class="adult"',
+                    printable(practice) + '<details class="adult"',
+                )
+                if practice
+                else ""
+            ),
+        )
     )
 
 
@@ -51,3 +66,6 @@ def bundle(video):
     with ZipFile(video.with_suffix(".zip"), "w") as archive:
         for path in (video.with_suffix(".html"), video):
             archive.write(path, path.name)
+        track = video.with_suffix(".vtt")
+        if track.exists():
+            archive.write(track, track.name)

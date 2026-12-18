@@ -1,6 +1,8 @@
 # Sample lessons
 
-Watch a narrated lesson on your phone, or download it for later. Both examples have five questions. Pause before each answer and ask the learner to explain their thinking.
+[Open the interactive library](https://davidokel.github.io/lesson-explainations/)
+
+Watch a narrated lesson on your phone, or download it for later. The fractions and diffusion examples have five questions each. Pause before each answer and ask the learner to explain their thinking.
 
 ## Fractions · Fourth class maths
 
@@ -27,3 +29,10 @@ How does dye spread without stirring? Follow a particle, count crossings in both
 [Download the repository ZIP](https://github.com/davidokel/lesson-explainations/archive/refs/heads/main.zip), extract it and open **docs/fractions.html** or **docs/diffusion.html** in a desktop browser. Keep the MP4 in the same folder. The player counts down for 3 to 5 seconds. Choose **Wait for me** to take as long as you like, or use the hint and replay buttons. The MP4 on its own has timed pauses. Below each player, try six no-notes questions across two days. Reveal the reasoning, read the parent guide or print a copy.
 
 Both lessons use synthetic English narration. The models simplify the real world. [Make your own lesson with Codex](../README.md#for-families).
+
+## More films
+
+- [Volcanoes, second year](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/ridge.mp4) · [Earlier version](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/volcanoes.mp4)
+- [How the heart pumps blood, fifth class](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/heart.mp4)
+- [Photosynthesis, first year](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/sunlight.mp4)
+- [The particle theory, second year](https://raw.githubusercontent.com/davidokel/lesson-explainations/main/docs/lesson.mp4)

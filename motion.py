@@ -89,6 +89,7 @@ class Stage:
     def pause(self, t, seconds):
         """Count down only the quiet interval after the question."""
         if 0 <= t < seconds:
+            self.d.rounded_rectangle((218,632,1062,700),22,CREAM)
             self.text(298, 666, "Think", 30)
             self.panel(374, 653, 534, 27, WHITE, 13, 3)
             width = round(522 * (1 - t / seconds))

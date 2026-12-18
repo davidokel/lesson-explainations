@@ -20,3 +20,10 @@ playback before shipping. Verify affected sequences again. If subjective
 listening, independent review or device testing was unavailable, say so.
 Ask the learner to explain a different example tomorrow. Use the actual
 reasoning to decide whether to reteach or extend.
+
+Check the chosen age profile across video and companion. Reject patronising
+art, unearned jumps, answer leaks and unreadable essential labels. Inspect
+leader endpoints in motion and verify spatial orientation across cuts.
+Require a transfer question, an example of partial understanding and a
+specific next teaching action. Check that printed answers remain separate
+and private details stay out of public assets. Report evidence at timestamps.

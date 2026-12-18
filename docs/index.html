@@ -2,29 +2,125 @@
 <html lang="en-IE">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sample lessons · Lesson Motion</title>
+<title>Lesson library · Lesson Motion</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;max-width:1080px;padding:5vh 5vw;background:#151938;color:#fff8e9;font:17px/1.5 system-ui}
-a,small{color:#aff1d5;font-weight:700}h1{font-size:clamp(36px,6vw,66px);margin:12px 0;line-height:1.1}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;margin:32px 0}
-article{background:#242b53;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-img{display:block;width:100%}section{padding:22px;display:flex;flex-direction:column;flex:1}h2{margin:6px 0;font-size:28px}
-p{margin:6px 0 18px}nav{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-nav a:first-child{background:#ffd55e;color:#151938;padding:10px 18px;border-radius:28px;text-decoration:none}
+@font-face{font-family:Fredoka;src:url(Fredoka.ttf);font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#202844;--blue:#5143cd;--muted:#5c6379;--line:#e1e2e6}
+body{margin:0;background:#faf9f5;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.brand,.chip,.button,.back,.navsave,.play{font-family:Fredoka,sans-serif;font-weight:580;line-height:1.16}
+button,input,select{font:inherit;color:inherit}
+button,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #7161f2;outline-offset:4px}
+.wrap{width:min(1120px,90%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.search,.navsave,.chip,h2,.tools,.filters,.row,.back,.button{display:flex;align-items:center;gap:10px}
+header .wrap{height:80px}
+.brand{font-size:26px;letter-spacing:-.6px;white-space:nowrap;font-weight:620}
+.brand span span{color:var(--blue)}
+.search{margin-left:auto;background:#f6f6f8;border:1px solid #e8e8ec;border-radius:14px;padding:9px 15px;color:var(--muted);width:268px}
+.search input{min-width:0;background:none;border:none;outline:none;font-size:15px;width:100%;color:var(--ink)}
+.search:focus-within{border-color:var(--blue)}
+.navsave{font-size:17px;padding:10px 15px;border-radius:12px;margin-left:7px}
+.navsave:hover,.navsave.active{background:#eeebff;color:var(--blue)}
+svg{display:block;flex-shrink:0}
+main{padding:42px 0 85px}
+h1{font-size:clamp(38px,4.7vw,55px);letter-spacing:-1.5px}
+.heading{position:relative}
+.heading p{font-size:16px;color:var(--muted);margin-top:6px}
+.flight{position:absolute;width:245px;right:12px;top:-4px}
+.filters{gap:10px;margin:25px 0 34px;flex-wrap:wrap}
+.chip{font-size:16px;padding:11px 20px;border:1px solid #dadce4;border-radius:40px;background:white;gap:8px;transition:background-color .16s, color .16s}
+.chip:hover{border-color:#9589ef}
+.chip.active{background:var(--blue);color:white;border-color:var(--blue)}
+h2{font-size:27px;letter-spacing:-.4px;gap:10px;margin-bottom:16px}
+h2 small{font:500 15px Fredoka,sans-serif;color:#565d74;background:#eaeaf0;padding:3px 9px;border-radius:20px}
+.subject{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:12px}
+h2:after{content:"";height:1px;background:var(--line);flex:1;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}
+.card{position:relative;box-shadow:0 3px 0 #22294b0a;border:1px solid #dedfe3;background:white;border-radius:22px;overflow:hidden;transition:box-shadow .18s,transform .18s}
+.card:has(a:focus-visible){outline:3px solid #7161f2}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #20284412}.card:hover .play{background:var(--ink);color:white}}
+.card a{display:block;height:100%}
+.thumb{position:relative;isolation:isolate}
+.play,.mark{border-radius:50%;display:grid;place-items:center;background:white;color:var(--ink);height:38px;width:38px;box-shadow:0 2px 5px #18264420}
+.play{position:absolute;bottom:14px;left:15px;padding-left:2px}
+.mark{position:absolute;top:13px;right:13px;background:#ffffffec}
+.mark[aria-pressed=true]{background:var(--blue);color:white}
+.time{background:#161d38e8;color:white;border-radius:8px;padding:3px 9px;font-weight:650;font-size:13px;position:absolute;right:13px;bottom:14px;line-height:1.45}
+.info{padding:18px 20px 20px}
+.year{font-weight:600;font-size:13px;letter-spacing:.12px;color:var(--muted)}
+h3{font-size:25px;letter-spacing:-.4px;margin:5px 0 8px}
+.info p{font-size:15px;color:var(--muted);line-height:1.48}
+section+section,.pair{margin-top:36px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.pair section{margin-top:0}
+.pair .grid{grid-template-columns:1fr}
+.pair .card a{display:grid;grid-template-columns:43% 1fr;align-items:center}
+.pair .thumb,.pair .thumb>svg{height:100%}
+.pair .mark{height:33px;width:33px;right:10px;top:9px;box-shadow:none;background:#f4f4f9}
+.pair .mark[aria-pressed=true]{background:var(--blue)}
+.pair .thumb>svg{position:absolute;object-fit:cover}
+.pair .play{bottom:10px;left:12px;height:32px;width:32px}
+.pair .time{bottom:10px}
+.pair .info{padding:21px 17px}
+.empty{text-align:center;padding:65px 10px}
+.empty h2{display:block}
+.button{background:white;border:1px solid var(--line);border-radius:12px;font-size:17px;padding:12px 16px;justify-content:center}
+.button.primary{background:var(--blue);border-color:var(--blue);color:white}
+.empty button{margin:18px auto}
+.back{color:var(--blue);font-size:18px;margin-bottom:26px}
+.viewer{max-width:950px;margin:auto}
+.viewer h1{font-size:clamp(32px,4vw,45px);margin:5px 0 20px}
+video{background:#121929;display:block;width:100%;max-height:65vh;aspect-ratio:16/9;border-radius:18px}
+.row,.tools{flex-wrap:wrap;margin:15px 0}
+.row{justify-content:space-between}
+.tools{font-size:15px}
+.tools label{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+select{max-width:100%;border-radius:9px;border:1px solid #ced2db;background:white;padding:10px 12px}
+#caption,#clue{padding:12px 16px;border-radius:12px;background:#eeeafa;margin:12px 0}
+[hidden]{display:none!important}
+.link,summary,article a{color:var(--blue);font-weight:600;cursor:pointer}
+details{margin:12px 0}
+summary{padding:5px 0}
+article,.more{margin-top:30px}
+article h2:after{display:none}
+.days,.more{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.days section,.adult,.worksheet{border-radius:20px;margin:16px 0;padding:20px;background:white;border:1px solid var(--line)}
+ol{padding-left:21px}
+li+li{margin-top:16px}
+li details{margin:4px 0}
+article button{font-weight:650;color:var(--blue);padding:10px 0}
+.more{border-top:1px solid var(--line);padding-top:22px}
+.more a:last-child{text-align:right}
+.worksheet img{width:100%}
+@media(max-width:950px){.grid{gap:14px}.pair .card a{display:block}.pair .thumb>svg{position:static}.pair .thumb,.pair .thumb>svg{height:auto}.pair .mark{background:#ffffffef}.info{padding:14px}.info h3{font-size:22px}}
+@media(max-width:760px){.wrap{width:92%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{gap:14px}.search{width:205px}.brand{font-size:22px}.navsave{font-size:16px;padding:8px;margin-left:0}.flight{width:158px}.chip{padding:10px 14px}.days{grid-template-columns:1fr;gap:0}.days section{margin:8px 0}}
+@media(max-width:600px){
+header .wrap{height:auto;flex-wrap:wrap;padding:13px 0;gap:9px}.brand{font-size:23px}.brand svg{width:37px}.search{order:3;width:100%;padding:8px 12px}.navsave{margin-left:auto}.search input{font-size:16px}
+main{padding-top:24px}.flight{width:88px;top:5px;right:0}
+.heading h1{font-size:35px}.heading p{font-size:14px}
+.filters{flex-wrap:nowrap;gap:6px;overflow:auto;margin:18px -4vw 24px;padding:3px 4vw;scrollbar-width:none}
+.chip{font-size:15px;padding:10px 14px;white-space:nowrap}.chip svg{display:none}
+.grid,.pair{display:grid;grid-template-columns:1fr;gap:18px}
+.pair{gap:28px;margin-top:28px}.card{border-radius:18px}.info,.pair .info{padding:15px 17px 17px}.info h3{font-size:24px}.pair .mark{width:38px;height:38px;top:13px;right:13px}h2{font-size:24px;margin-bottom:12px}
+.viewer .button{font-size:16px;padding:11px 12px}.tools select{flex:1 1 100%}.more{font-size:14px}.viewer .row{gap:8px}.viewer h1{margin-bottom:13px}video{border-radius:11px}
+}
+@media print{header,.viewer>*:not(article),article button,summary{display:none}main{padding:0}.wrap{width:100%}body{background:white;font-size:12px}.days{grid-template-columns:1fr 1fr}.days section,.adult{border:none;padding:0}li{break-inside:avoid}h3{font-size:18px}}
+@media(max-width:470px){.filters{gap:4px}.filters .chip{flex:auto;justify-content:center;font-size:clamp(11.5px,3.6vw,16px);padding:0 4px;min-height:44px}}
+.answerkey{display:none}.transcript{line-height:1.6}.transcript p{margin:1em 0}@media(min-width:951px){.grid.count4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media print{.answerkey{display:block;break-before:page}.days:has(+.answerkey) details{display:none}}
+.thumb{overflow:hidden}.thumb>svg{width:100%}.pair .thumb>svg{inset:0} @media(max-width:950px){.pair .thumb>svg{inset:auto}}
 </style>
-<small>LESSON MOTION　 /　 IRISH SCHOOLS</small>
-<h1>Sample lessons</h1>
-<p>Take your time. Each lesson has five short countdowns and offers hints and replays.</p>
-<main>
-<article><a href="fractions.html"><img src="fractions.jpg" alt="Watch the cake split into quarters"></a>
-<section><small>FOURTH CLASS　 /　 MATHS　 /　 3:01</small>
-<h2>Sharing a cake</h2><p>Can two pieces equal one? Follow the gold icing to find out how fractions work.</p>
-<nav><a href="fractions.html">Start lesson</a><a download href="fractions.mp4">Save MP4</a></nav></section></article>
-<article><a href="diffusion.html"><img src="diffusion.jpg" alt="Watch a water molecule collide with a dye particle"></a>
-<section><small>SECOND YEAR　 /　 SCIENCE　 /　 3:46</small>
-<h2>How dye spreads</h2><p>Follow a dye particle through still water. Why does the colour spread without stirring?</p>
-<nav><a href="diffusion.html">Start lesson</a><a download href="diffusion.mp4">Save MP4</a></nav></section></article>
-</main>
-<p>Both lessons use synthetic English narration. Downloaded videos have timed pauses.</p>
-<a href="https://github.com/davidokel/lesson-explainations#for-families">Make a lesson with Codex</a>
+<header><div class="wrap">
+<a class="brand" href="#home" aria-label="Lesson Motion home"><svg viewBox="0 0 48 46" width="45" height="44" stroke="#252648" stroke-width="2.6" stroke-linejoin="round"><path fill="#ffca55" d="M3 17L19 14L24 23L31 12L45 15V39Q34 36 24 42Q15 37 3 39Z"/><path fill="#8674ff" d="M7 8Q17 9 24 16V39Q18 32 7 32Z"/><path fill="#aa9aff" d="M41 8Q31 9 24 16V39Q31 32 41 32Z"/><path d="M22 2L24 8M14 3L17 7M34 2L31 6" stroke-linecap="round"/></svg><span>Lesson <span>Motion</span></span></a>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" placeholder="Search lessons" aria-label="Search lessons"></label>
+<button class="navsave" type="button"></button>
+</div></header>
+<main class="wrap"></main>
+<script src="art.js"></script><script src="catalog.js"></script>
+<script src="library.js"></script>
 </html>

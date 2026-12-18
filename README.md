@@ -1,6 +1,6 @@
 # Lesson Motion
 
-[Watch the sample lessons](docs/README.md) · [How to ask Codex](#for-families)
+[Open the lesson dashboard](https://davidokel.github.io/lesson-explainations/) · [Watch the sample lessons](docs/README.md) · [How to ask Codex](#for-families)
 
 Tell Codex what you want your child to understand and their class or year.
 It will choose how to teach the idea and make a narrated lesson, with a
@@ -179,3 +179,34 @@ layout, pacing and audio. See the two skills for the full workflow.
 Fredoka is bundled under the [SIL Open Font Licence](assets/Fredoka-OFL.txt).
 Bundled Open Sans Bold is distributed under Apache 2.0. See
 [notice](assets/NOTICE) and [font licence](assets/Apache-2.0).
+
+## Lesson library
+
+The static dashboard is in `docs/`. In GitHub Pages choose **Deploy from a branch**,
+**main**, **/docs**, then **Save**. Pages serves updates automatically on push.
+Run `python -m http.server 3000 --directory docs` to test it locally.
+
+The public catalogue is deliberately separate from family exports. For an
+explicitly approved, anonymised demo only, put the matching movie and player
+in docs, add its slug in library.py, card in docs/library.js and artwork in
+docs/art.js, and run `python library.py`. Check playback, captions, versions,
+download, answer reveals and printing before committing. Everything in docs
+and every tracked file in a public repo is public. Never copy the out folder.
+
+## Direction and review
+
+Use [age profiles](DIRECTION.md) and [review criteria](QUALITY.md).
+The [studio plan](FACTORY-PLAN.md) describes longer-term goals. The public
+Geography example uses public-domain Natural Earth 1:50m land polygons
+([data](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/)).
+Run `python engines/maps.py ne_50m_land.geojson` to regenerate the two maps.
+The ridge and volcanic arc are schematic overlays. Terrain and timings are
+illustrative. The [Geography specification](https://www.curriculumonline.ie/getmedia/2a7a8d03-00e6-4980-bf20-f58def95688f/JC_Geography-en.pdf)
+covers formation and distribution in outcome 1.1. The heart example extends
+the primary Science human life strand with a simplified double circuit.
+
+After reviewing an export, use `python release.py --help` to record evidence
+and index reviewed files privately under out. Costs in build.json are unknown
+unless the runtime actually supplies them. Reusable shot caches invalidate
+on changes to shared drawing dependencies. Declare every input including
+external art and helper modules.

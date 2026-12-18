@@ -12,6 +12,8 @@ logs. Read selected functions only. Use local tools unless authorised otherwise.
 
 ## Direct the hard shot first
 
+Read DIRECTION.md. Write the final unfamiliar challenge and acceptable reasoning first. Prototype one hard transition before a full render. Use a specific subject or graphics specialist only for an unresolved problem when authorised. Send only the relevant example and acceptance check. Keep one creator and one fresh review. Reuse verified extracts and cached pure shots. Never load FACTORY-PLAN.md in routine production.
+
 Sketch the key transformation at phone size. Can someone see why it happens
 with the sound off? Establish a real setting, change perspective to expose
 the mechanism, then return to the original puzzle. Compare the key shots
@@ -81,3 +83,9 @@ neighbours. Reopen review only for unresolved blockers or substantial
 rewrites. Check the printable guide and record findings locally. Record known
 agent calls and revision rounds in build.json. Leave unknown costs null. Disclose remaining limits
 and never claim listening, independent review or learning gains without evidence.
+
+After resolving blockers, run `python release.py out/NAME.mp4 --reviewer independent --notes "timestamp, correction and limits"`
+using the actual file and evidence. Choose self for a self-review. This
+checks the pack and records the reviewed version privately. Rebuilds need
+fresh evidence. Keep all private outputs outside docs/. Prefer one combined
+fix pass and smaller local previews over re-reading long exports.

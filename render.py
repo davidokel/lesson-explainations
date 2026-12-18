@@ -105,13 +105,28 @@ def main():
         revision_rounds=None,
         codex_tokens=None,
         cost=None,
+        age_profile=getattr(module, "AGE", None),
+        input_tokens=None,
+        cached_input_tokens=None,
+        output_tokens=None,
+        service_cost=None,
+        reviewed=None,
     )
     report = review / "build.json"
     # Optional metering is supplied by the creating session. Do not infer cost.
     usage = out / (args.lesson + "-usage.json")
     if usage.exists():
         observed = json.loads(usage.read_text())
-        for field in ("agent_calls", "revision_rounds", "codex_tokens", "cost"):
+        for field in (
+            "agent_calls",
+            "revision_rounds",
+            "codex_tokens",
+            "cost",
+            "input_tokens",
+            "cached_input_tokens",
+            "output_tokens",
+            "service_cost",
+        ):
             if field in observed:
                 stats[field] = observed[field]
     report.write_text(json.dumps(stats, indent=2) + "\n")
