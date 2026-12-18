@@ -11,7 +11,9 @@ downloadable MP4 and a self-paced player. No commands or skill names needed.
 ## For families
 
 1. Open this repo in Codex. Use a personal copy for private work.
-2. Describe the learner and concept in everyday language. One sentence is enough.
+2. Describe the learner and concept in everyday language. One sentence is enough to start.
+   Codex asks what they can already do and where they get stuck. Choose
+   **Unsure** if you don't know. You can also say “skip questions”.
 3. Watch the MP4 on a phone, or unzip the player bundle and open its HTML in
    a desktop browser. Keep the MP4 beside it. Select **Wait for me at questions** to stop
    until you choose **Show explanation**. Try **Give me a hint** or

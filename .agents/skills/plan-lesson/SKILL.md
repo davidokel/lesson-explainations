@@ -3,12 +3,38 @@ name: plan-lesson
 description: Plan an accurate, memorable animated explanation for a learner in the Republic of Ireland, from Junior Infants to Leaving Certificate. Trigger on simple parent requests such as “I want my child to understand…” and use before drawing a new lesson or revising the teaching in one.
 ---
 
-# Choose one observable outcome
+# Ask the parent before planning
 
-A topic and class are sufficient to make the video. Use any described
-interests or struggles to design examples. Do not ask for confirmation of a
-plan or preferences about tools, duration or style. Pass the result straight
-to animate-lesson unless the user explicitly wants planning alone.
+For a new family lesson, first use the standard structured question tool
+(`functions.request_user_input_async` here, or `request_user_input` where
+available). Use the equivalent native question tool on other clients. If none
+is available, ask in plain chat. Only ask for missing information. Respect
+requests to skip questions. Never ask again when a parent or coordinating
+agent has already supplied the answers.
+
+Send one short batch. Include topic and school stage if missing. For a known
+topic, tailor these two questions to concrete actions at that school stage.
+
+1. What can they already do unaided? Offer recognisable examples from a
+   first encounter through explanation or application. Avoid ability labels.
+2. Where do they get stuck, or what should they be able to explain afterwards?
+   Offer specific misconceptions or tasks. Accept the learner's own words.
+
+Offer “Unsure” for both and allow free text. Never request identifying or
+sensitive details. No questions about software or approval of the plan.
+While waiting, check the course and tools. Give the parent time to answer
+before committing to the script. Never interpret a preselected option as
+an answer. If optional answers are unavailable, say what you assume and
+start with a low-stakes prediction that tests the prerequisite.
+
+Use the answer to choose the first worked example, the reasoning step to
+slow down and a new application that tests the specific difficulty. For
+example, if a pupil can identify a half but counts pieces without comparing
+their size, start by comparing two cuts and finish with a different whole.
+For a pupil who can already explain equal shares, move to an unfamiliar
+application sooner. Pass these decisions to animate-lesson.
+
+## Choose one observable outcome
 
 Read the user's topic and class. Infer the subject if clear. Ask for course, level,
 exam year or language only if a meaningful choice depends on it. Check the

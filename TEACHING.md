@@ -9,7 +9,7 @@ area unless the family asks for it.
 ## Design for this learner
 
 Use the year to choose vocabulary and the learner's answer to choose the entry
-point. Ask the adult one useful question if it would materially change the lesson.
+point. Use the short parent check-in in plan-lesson before writing the storyboard.
 For example, “Can they already explain why two unequal pieces aren't halves?”
 If unknown, open with a low-stakes diagnostic and include the prerequisite as
 a short worked demonstration. Never label a child by ability.

@@ -7,8 +7,9 @@ Follow explicit requests for other formats, silent animation, explanations,
 questions about the repo or development work instead.
 
 1. Extract the concept, school stage and any clues to the learner's thinking.
-   Infer the subject. If both concept and stage are clear, start. If essential
-   information is missing, ask one short question. No names or school details.
+   Before planning, run the parent check-in in plan-lesson using the standard
+   question tool. Bundle missing essentials with the learning questions.
+   Skip answered questions. No names or school details.
 2. Use [plan-lesson](.agents/skills/plan-lesson/SKILL.md) with
    [TEACHING.md](TEACHING.md). Adapt vocabulary, depth, examples and checks
    to the learner. If prior knowledge is unknown, teach through a diagnostic
