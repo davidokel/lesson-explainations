@@ -12,9 +12,10 @@ def export(source: Path, output: Path) -> None:
     """Build a Y-up GLB and sibling PNG, keeping imports disabled."""
     if source.suffix != ".sculta" or output.suffix != ".glb":
         raise ValueError("Expected a .sculta input and a .glb output")
-    binary = shutil.which(os.getenv("SCULTA") or "sculta")
+    local = Path(__file__).resolve().parents[1] / "tools" / "bin" / "sculta"
+    binary = shutil.which(os.getenv("SCULTA") or (str(local) if local.is_file() else "sculta"))
     if not binary:
-        raise FileNotFoundError("Set SCULTA to the native sculta executable")
+        raise FileNotFoundError("Run ./setup.sh to install Sculta, or set SCULTA")
     code = source.read_bytes()
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as work:

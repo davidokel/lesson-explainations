@@ -91,6 +91,65 @@ def gears():
     return s.image
 
 
+def tower():
+    """Sculta round tower, golden-hour lighting kit, last pose of the push-in."""
+    if not Path("out/sculta/tower.glb").is_file():
+        subprocess.run([sys.executable, "engines/sculta.py", "engines/sculta_tower.sculta",
+                        "out/sculta/tower.glb"], check=True, capture_output=True)
+    s = staged(film("tower", 120, 119))
+    layout = Layout(s, "senior")
+    layout.label("Raised doorway", 300, 500, anchor=(565, 492))
+    layout.label("Timber floor", 1000, 230, anchor=(690, 288))
+    return s.image
+
+
+def monastery_scene():
+    from kit.heritage import monastery
+    s = Stage("#000")
+    s.phrases = ()
+    monastery(s, 4, "middle", "An Irish monastery", "Raised doorway", "door")
+    return s.image
+
+
+def channel():
+    from kit.lens import membrane
+    s = Stage("#000")
+    s.phrases = ()
+    membrane(s, 4.6, "junior", "Through a membrane channel")
+    return s.image
+
+
+def tower_outside():
+    s = Stage("#000")
+    page(s, "senior", "Round towers")
+    s.d.rectangle((600, 220, 680, 560), "#b9ad94", "#5d5446", 3)
+    s.d.polygon([(592, 220), (640, 160), (688, 220)], "#4a4f57")
+    s.d.text((640, 610), "There were wooden floors inside.", fill="#113552", font=font(34), anchor="mm")
+    return s.image
+
+
+def clipart():
+    s = Stage("#ffffff")
+    d = s.d
+    d.rectangle((140, 300, 420, 560), "#9e9e9e", "black", 4)
+    d.polygon([(120, 300), (280, 160), (440, 300)], "#d62828", "black")
+    d.rectangle((700, 140, 790, 560), "#c0c0c0", "black", 4)
+    d.ellipse((960, 60, 1140, 240), "#ffeb3b", "black", 4)
+    d.rectangle((0, 560, 1280, 720), "#33cc33")
+    d.text((640, 90), "MONASTERY!!", fill="#0000ff", font=font(64), anchor="mm")
+    return s.image
+
+
+def arrows_only():
+    s = Stage("#000")
+    ink, mark = page(s, "junior", "Diffusion")
+    s.d.line((80, 360, 1200, 360), "#f5fcff", 6)
+    for x in (300, 640, 980):
+        arrow(s.d, (x, 230), (x, 490), "#ffda76", 6)
+    s.d.text((640, 600), "Particles move in", fill=ink, font=font(40), anchor="mm")
+    return s.image
+
+
 # principle, good-frame builder, why it works, why the failure fails
 ROWS = [
     (
@@ -110,6 +169,24 @@ ROWS = [
         heart, "heart lesson 12s, cell 3D",
         "Fifth class. Two labels with leaders to real parts of a detailed form.",
         "Ten tiny floating labels. Unreadable on a phone, and nothing says which part moves.",
+    ),
+    (
+        "One warm, consistent illustrated style",
+        monastery_scene, "monastery recipe",
+        "Fourth class. Soft light, depth and a single palette; the label leads to the real doorway.",
+        "Mismatched clip art: no light, no depth, shouting type. Nothing to look at closely.",
+    ),
+    (
+        "Follow one particle through the mechanism",
+        channel, "membrane recipe",
+        "Junior Cycle. One ringed particle's trail shows exactly where it crossed and why.",
+        "Arrows say 'in' but show no route, no channel and no reason.",
+    ),
+    (
+        "Cut a modelled object open to show inside",
+        tower, "Sculta model, golden-hour lighting",
+        "Senior primary. Real light and shadow; the cutaway shows the raised door and floors.",
+        "A flat outline with the key fact only in text. The child must take it on trust.",
     ),
     (
         "A question must not leak its answer",
@@ -200,7 +277,7 @@ def cell(image, title, text, good):
 
 
 def build(path=Path("assets/style/gallery.jpg")):
-    bad = [boxes(), cartoon(), tiny(), leak(), notation()]
+    bad = [boxes(), cartoon(), tiny(), clipart(), arrows_only(), tower_outside(), leak(), notation()]
     head = 56
     sheet = Image.new("RGB", (2 * W + 36, len(ROWS) * (H + CAPTION + head) + 12), "#f2f4f6")
     d = ImageDraw.Draw(sheet)

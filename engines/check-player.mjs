@@ -1,11 +1,12 @@
 // Smoke-test an exported, trusted offline player locally, without a listening server.
 import {chromium} from 'playwright-core';
+import {chrome} from './chrome.mjs';
 import {readFile} from 'node:fs/promises';
 import {basename,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const movie=resolve(process.argv[2]);
 assert(movie.endsWith('.mp4'));
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium'});
+const browser=await chromium.launch({executablePath:chrome()});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];

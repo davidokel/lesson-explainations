@@ -15,10 +15,13 @@ craft, not more effects or a longer film.
 ## 1. Direct the hardest shot first
 
 Read [DIRECTION.md](../../../DIRECTION.md) for this age and subject. Study
-[the style gallery](../../../assets/style/gallery.jpg): five principles, each a
-cinematic 3D frame beside the failure it avoids. Match or beat it. Where space,
-scale or a real setting matters, give the central mechanism a 3D shot (see the
-Three.js section of DIRECTION.md) and spend the effort there first.
+[the style gallery](../../../assets/style/gallery.jpg): eight frames in two
+house styles, lit 3D and rich flat illustration (the monastery and membrane),
+each beside the failure it avoids. Match or beat it. Where space, scale or a
+real setting matters, give the central mechanism a lit 3D shot (Sculta for hard
+surfaces, always with `engines/kit/lighting.js`); for places, history and cells
+the illustrated style is often clearer. Spend the effort there first. Give key
+lines a `{mood}` tag (README, Two voices) so the voice rises with the story.
 
 - Write the final unfamiliar question and its acceptable reasoning before any
   other shot.

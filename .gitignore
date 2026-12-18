@@ -9,3 +9,4 @@ __pycache__/
 lessons/personal_*.py
 node_modules/
 lessons/personal_*.json
+tools/bin/

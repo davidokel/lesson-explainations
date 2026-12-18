@@ -3,6 +3,7 @@ import {existsSync} from 'node:fs';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {chromium} from 'playwright-core';
+import {chrome as findChrome} from './chrome.mjs';
 
 const shot = process.argv[2];
 const count = Number(process.argv[3] ?? 96);
@@ -10,9 +11,7 @@ if (!['bounce', 'svg', 'three', 'cake', 'chloroplast', 'remotion'].includes(shot
     !Number.isSafeInteger(count) || count < 1 || count > 96) {
   throw Error('Usage: npm run preview -- bounce|svg|three|cake|chloroplast|remotion [frames 1-96]');
 }
-const chrome = [process.env.CHROME_PATH, '/usr/bin/chromium',
-  '/usr/bin/google-chrome', chromium.executablePath()].find(p => p && existsSync(p));
-if (!chrome) throw Error('Set CHROME_PATH to a Chromium executable.');
+const chrome = findChrome();
 const dir = resolve('out',shot+'-'+count);
 await mkdir(dir, {recursive:true});
 if (shot === 'remotion') {

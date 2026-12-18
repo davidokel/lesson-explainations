@@ -8,6 +8,48 @@ import wave
 from dataclasses import replace
 from pathlib import Path
 
+from dialogue import plain
+
+
+# mood: (pace factor, blend weight, partner). Partners were chosen by measuring
+# pitch movement on a test line: af_sarah and am_puck vary most, af_nicole and
+# am_michael are softest. Blends stay below half so each voice keeps its identity.
+MOOD_STYLE = {
+    "excited": (1.07, 0.5, "lively"),
+    "surprised": (1.03, 0.45, "lively"),
+    "curious": (0.97, 0.3, "lively"),
+    "warm": (0.93, 0.25, "soft"),
+    "calm": (0.9, 0.2, "soft"),
+    "serious": (0.9, 0.0, None),
+}
+PARTNERS = {
+    "af_heart": {"lively": "af_sarah", "soft": "af_nicole"},
+    "am_fenrir": {"lively": "am_puck", "soft": "am_michael"},
+}
+
+
+def delivery(text, speaker):
+    """Split an optional {mood} tag from a phrase. Unmarked lines get gentle defaults:
+    an exclamation sounds excited and a learner's question sounds curious."""
+    from dialogue import MOODS, TAG
+
+    match = re.match(r"\s*\{(\w+)\}\s*", text)
+    if match and match[1] not in MOODS:
+        raise ValueError(f"Unknown mood {{{match[1]}}}. Use one of: " + ", ".join(MOODS))
+    words = TAG.sub("", text).strip()
+    mood = match[1] if match else None
+    if mood is None and words.endswith("!"):
+        mood = "excited"
+    if mood is None and words.endswith("?") and speaker == "am_fenrir":
+        mood = "curious"
+    return mood, words
+
+
+def gap(text):
+    """Breathe like a speaker: longer after questions and sentences than commas."""
+    end = text.rstrip()[-1:]
+    return {"?": 0.36, "!": 0.30, ".": 0.26, ":": 0.22, ";": 0.2}.get(end, 0.14)
+
 
 def phonemes(tokenizer, text):
     """[[A]] is the name of a letter. Unmarked articles keep normal prosody."""
@@ -150,9 +192,12 @@ def speak(scenes, folder, dest, fps, pronunciations=None, stats=None):
         nonlocal model, misses
         if not scene.narration.strip():
             raise ValueError("Add narration for " + scene.title)
-        speed = scene.speed or (1 if scene.speaker == "am_fenrir" else 0.92)
+        mood, text = delivery(text, scene.speaker)
+        pace, weight, kind = MOOD_STYLE.get(mood, (1, 0, None))
+        partner = PARTNERS.get(scene.speaker, {}).get(kind) if weight else None
+        speed = (scene.speed or (1 if scene.speaker == "am_fenrir" else 0.92)) * pace
         words = spoken_form(text, pronunciations)
-        signature = repr((key, scene.speaker, speed, words))
+        signature = repr((key, scene.speaker, partner, weight, round(speed, 4), words))
         path = cache / (hashlib.sha256(signature.encode()).hexdigest() + ".npy")
         if path.exists():
             try:
@@ -163,10 +208,13 @@ def speak(scenes, folder, dest, fps, pronunciations=None, stats=None):
                 pass
         if model is None:
             model = Kokoro(*map(str, files))
+        voice = scene.speaker
+        if partner:
+            voice = (1 - weight) * model.get_voice_style(scene.speaker) + weight * model.get_voice_style(partner)
         samples, rate = model.create(
             phonemes(model.tokenizer, words),
             is_phonemes=True,
-            voice=scene.speaker,
+            voice=voice,
             speed=speed,
             lang="en-us",
         )
@@ -186,15 +234,18 @@ def speak(scenes, folder, dest, fps, pronunciations=None, stats=None):
         chunks = []
         phrases = []
         cursor = 6000
+        previous = None
         for part in scene.narration.split(" | "):
             if not part.strip():
                 raise ValueError("Empty phrase in " + scene.title)
-            if chunks:
-                chunks.append(np.zeros(2880, dtype=np.float32))
-                cursor += 2880
+            if previous is not None:
+                silence = round(gap(plain(previous)) * 24000)
+                chunks.append(np.zeros(silence, dtype=np.float32))
+                cursor += silence
             samples = line(scene, part)
             total += 1
-            phrases.append((cursor / 24000, (cursor + len(samples)) / 24000, part))
+            phrases.append((cursor / 24000, (cursor + len(samples)) / 24000, plain(part)))
+            previous = part
             chunks.append(samples)
             cursor += len(samples)
         return np.concatenate(chunks), tuple(phrases)

@@ -7,14 +7,22 @@ worth the second it is on screen.
 ## See what good looks like
 
 Open [assets/style/gallery.jpg](assets/style/gallery.jpg) before designing.
-Each DO frame is a lit, deep 3D render from the films in `engines/` (section,
-lava, cell, flight_demo, gears) with kit labels on the real geometry, beside the
-failure it avoids: a chain of boxes, a patronising cartoon, tiny floating
-labels, a leaked answer, bare notation. That is the standard. Wherever space,
-scale or a real setting matters, the central mechanism of a lesson deserves a
-3D shot at this level: real light, depth, one tracked object and a camera move
-the explanation motivates. Use 2D where it is genuinely clearer, such as graphs,
-text and precise diagrams, never as the cheaper default. When a lesson produces
+Its eight DO frames show the two house styles, each beside the failure it
+avoids (boxes, a patronising cartoon, tiny labels, clip art, bare arrows, an
+outside-only model, a leaked answer, bare notation).
+
+- **Lit 3D**: the films in `engines/` (section, lava, heart, Sculta round
+  tower, flight_demo, gears) with kit labels on the real geometry. Use it
+  where space, scale or a real setting matters: real light, depth, one
+  tracked object and a camera move the explanation motivates. Light it with
+  `engines/kit/lighting.js`; flat grey 3D is worse than good 2D.
+- **Rich flat illustration**: the monastery (`kit/heritage.py`) and the
+  membrane channel (`kit/lens.py`). Layered shapes, a warm limited palette,
+  soft shading and texture, with the mechanism drawn large. Use it for
+  places, people, history and cells, where a clear painted scene beats a model.
+
+Pick whichever makes the central idea clearest, then hold it to this bar.
+Plain 2D suits graphs, text and precise diagrams, never as the cheaper default. When a lesson produces
 a better frame than one in the gallery, replace it (`python engines/style_gallery.py`).
 
 Use studio.Layout(stage, AGE).label(text, x, y, anchor=(u,v)) for tracked,

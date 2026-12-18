@@ -2,15 +2,28 @@
 
 Use the native [Sculta v0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7)
 CLI for hard surfaces, cutaways or drilled parts. The project does not bundle
-the GPL-3.0-or-later executable. Use a verified native release or build from
-the v0.4.7 source directory with Rust and Cargo.
+the GPL-3.0-or-later executable. `./setup.sh` downloads the hash-verified
+release for your platform into `tools/bin/` (ignored by git). To use your own
+build instead, set `SCULTA` to its path.
+
+## Light every Sculta scene well
+
+Geometry alone looks like a CAD screenshot. Every Sculta or GLB scene must
+call `lighting()` from `engines/kit/lighting.js` (ACES tone mapping, soft
+shadows, an environment map, a warm key, a cool rim and a hemisphere fill)
+and `shadows(root)`. Pick a mood: `golden` outdoors, `studio` for objects,
+`overcast` for calm. Show cut faces in a pale section colour and darken
+interior faces, so a cutaway reads at a glance. Render the first, middle and
+last frames and check that the subject is lit from the side, shadows land on
+the ground and nothing is crushed to black. `engines/tower.js` with
+`engines/sculta_tower.sculta` is the worked example (an Irish round tower):
 
 ```sh
-cargo build --locked --release -j 2 -p sculta-cli
-export SCULTA="$PWD/target/release/sculta"
+python3 engines/sculta.py engines/sculta_tower.sculta out/sculta/tower.glb
+node engines/film.mjs tower 120 index
 ```
 
-From the lesson-motion root, with SCULTA set or sculta on PATH, run
+From the repository root run
 
 ```sh
 python3 engines/sculta.py engines/sculta_plate.sculta out/sculta/plate.glb

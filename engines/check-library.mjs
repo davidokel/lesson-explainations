@@ -1,9 +1,10 @@
 // Offline smoke test of the published dashboard at phone width.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
+import {chrome} from './chrome.mjs';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium'});
+const browser=await chromium.launch({executablePath:chrome()});
 try {
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];

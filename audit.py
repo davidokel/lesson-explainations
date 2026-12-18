@@ -4,6 +4,7 @@ import subprocess
 
 from PIL import Image, ImageChops, ImageDraw
 
+from dialogue import plain
 from player import timeline
 
 
@@ -145,7 +146,7 @@ def packet(scenes, video, fps, *, voiced=True):
         if i % 12 == 11 or i == len(steps) - 1:
             board.save(out / f"page-{i // 12 + 1}.jpg", quality=90)
         lines.append(
-            f"{i + 1} {stamp} {scene.speaker} {scene.narration}"
+            f"{i + 1} {stamp} {scene.speaker} {plain(scene.narration)}"
             + (f" [pause {scene.pause}s, hint {scene.hint}]" if scene.pause else "")
         )
     (out / "script.txt").write_text("\n".join(lines), encoding="utf-8")

@@ -1,6 +1,7 @@
 """Choose a brief by teaching need and capture small specialist handovers."""
 
 import argparse
+from dialogue import plain
 from studio import STYLES
 
 # speech clause, screen words, pupil action, shot treatment
@@ -136,7 +137,7 @@ def notes(scenes, age):
     for i, s in enumerate(scenes, 1):
         if len(s.title.split()) > words:
             result.append(f"{i} inspect long title")
-        if any(len(part.split()) > 2 * cap for part in s.narration.split("|")):
+        if any(len(part.split()) > 2 * cap for part in plain(s.narration).split("|")):
             result.append(f"{i} inspect speech density")
     return result
 

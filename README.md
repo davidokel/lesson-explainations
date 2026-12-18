@@ -104,19 +104,19 @@ between runs. Null means unavailable. This is not a billing meter.
 
 ## Run locally
 
-Use Python 3.10+ and FFmpeg on PATH with libx264. From the repository root
-in a virtual environment run
+Use Python 3.10+, Node 22+ and FFmpeg on PATH with libx264. From a fresh
+clone run
 
 ```sh
-python -m pip install -r requirements.txt
-python -m pip install kokoro-onnx==0.6.1
-python models.py
+./setup.sh            # installs everything; ./setup.sh --check only checks
 python render.py sunlight
 python -m unittest discover -s tests
 ```
 
 The same command works with `fractions`, `diffusion` or your own lesson.
-The local English voice setup downloads about 116 MB of
+Setup creates `.venv` when the system Python refuses packages, installs
+Node packages and Chromium, downloads a hash-pinned Sculta binary into
+`tools/bin/` (GPL, never committed) and the voice files. It downloads about 116 MB of
 [Kokoro ONNX assets](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0)
 and verifies their hashes. Check voice and model terms. No API key is needed.
 Read third-party modules before running them. They are executable Python.
@@ -137,6 +137,14 @@ Set `speed=0.9` on a turn for slower delivery. For a pronunciation dictionary,
 define `PRONUNCIATIONS = {"CO2": "carbon dioxide", "cm": "centimetres"}`
 in the lesson module. Only full terms are replaced, case sensitively.
 Check the spoken result. Write units separately from numbers.
+
+Give a line feeling with a leading tag: `"{excited} It erupted overnight!"`.
+Tags are excited, surprised, curious, warm, calm and serious. Each nudges the
+pace and blends the voice with a livelier or softer partner voice. Untagged
+lines ending in `!` default to excited, and learner questions to curious.
+Pauses between phrases follow punctuation. Tags never appear in captions.
+Kokoro has no true emotion control, so the effect is a modest lift; record
+or use a richer voice for a big dramatic moment.
 
 For a different language or preferred voice, put one authorised WAV per
 scene in `out/lines/`, named 001.wav, 002.wav and so on. Omit countdown
@@ -246,8 +254,7 @@ or [see six reusable animations in 25 seconds](https://davidokel.github.io/lesso
 The repository skills coordinate fresh specialists when available. The Python
 commands prepare their inputs and check handoffs. They never launch paid agents.
 
-After installing Node dependencies with `npm ci` and Chromium (set CHROME_PATH
-if needed), run `python release.py` as described above. New exports check
+After `./setup.sh`, run `python release.py` as described above. New exports check
 sampled text bounds, timer collisions, audio, chapter boundaries, progressive
 hints, replay, practice, captions, codec and file consistency. Review all
 warnings in checks.txt and include their disposition with the word “flags”

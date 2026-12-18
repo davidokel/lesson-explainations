@@ -1,6 +1,7 @@
 // Render a named Three.js module locally, with dependency-aware cache.
 import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
+import {chrome} from './chrome.mjs';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -14,7 +15,7 @@ const {outputFiles:[bundle]}=await build({stdin:{contents:`import * as T from 't
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(960,540);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,16/9,.05,300);
-const draw=${model?'model(T,scene,camera,data)':'build(T,scene,camera)'};
+const draw=${model?'model(T,scene,camera,data,renderer)':'build(T,scene,camera,renderer)'};
 window.frame=async(i,n)=>{
  (await draw)(i/24,i/(n-1));renderer.render(scene,camera);
  return renderer.domElement.toDataURL('image/jpeg',.96).split(',')[1];
@@ -29,7 +30,7 @@ if(same&&index===undefined)indices=indices.filter(i=>!existsSync(file(i)));
 if(indices.length){
  // An interrupted source change must never leave the previous version marked valid.
  if(index===undefined&&!same)await writeFile(manifest,'incomplete');
- const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({executablePath:chrome(),args:['--enable-unsafe-swiftshader']});
  try{
  const page=await browser.newPage();
  await page.route('**/*',route=>route.abort());

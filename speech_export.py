@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from dialogue import LEARNER
+from dialogue import LEARNER, plain
 from voice import spoken_form
 
 
@@ -21,7 +21,7 @@ def payload(scene, lexicon, accent):
         if learner
         else "Warm teacher explaining one step at a time"
     )
-    text = re.sub(r"\[\[([A-Z])\]\]", r"letter \1", scene.narration.replace(" | ", " "))
+    text = re.sub(r"\[\[([A-Z])\]\]", r"letter \1", plain(scene.narration).replace(" | ", " "))
     return {
         "model": "gpt-4o-mini-tts",
         "voice": "ash" if learner else "coral",

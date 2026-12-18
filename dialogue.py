@@ -1,6 +1,17 @@
 """One speaking turn per shot. A student can prompt either the teacher or viewer."""
 
+import re
+
 from motion import CREAM, Scene
+
+# Optional delivery tag at the start of a spoken phrase, e.g. "{excited} It melts!"
+MOODS = ("excited", "surprised", "curious", "warm", "calm", "serious")
+TAG = re.compile(r"\{(" + "|".join(MOODS) + r")\}\s*")
+
+
+def plain(text):
+    """The words a viewer reads: no delivery tags."""
+    return TAG.sub("", text)
 
 TEACHER = "af_heart"
 LEARNER = "am_fenrir"

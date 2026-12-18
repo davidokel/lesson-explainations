@@ -33,11 +33,10 @@ a change of shape, perspective or physical action matters.
 ## Runnable examples
 
 The Python renderer, particle simulation and bundled 3D cake shot work
-without Node. For new browser shots use Node 22+, npm and Chromium. Set
-`CHROME_PATH` to the executable if needed. Run from the repo root.
+without Node. For new browser shots run `./setup.sh` once. Chromium is found automatically;
+set `CHROME_PATH` only to override it. Run from the repo root.
 
 ```sh
-npm ci --ignore-scripts
 npm run preview -- svg 96       # GSAP timeline and SVG
 npm run preview -- three 96     # Three.js rotation
 npm run preview -- bounce 96    # ball and matching height graph

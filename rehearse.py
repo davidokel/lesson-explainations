@@ -51,6 +51,9 @@ def load(name):
 
 
 def spoken(text):
+    from dialogue import plain
+
+    text = plain(text)
     return re.sub(r"\[\[([A-Z])\]\]", r"\1", text).replace(" | ", " ").strip()
 
 

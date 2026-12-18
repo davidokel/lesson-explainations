@@ -10,6 +10,10 @@ repository work instead.
 
 ## How to work
 
+In a fresh clone run `./setup.sh` once (`./setup.sh --check` to verify). It
+installs or checks everything a lesson needs: FFmpeg, Python packages, Node
+packages, Chromium, the Kokoro voice files and a pinned Sculta binary.
+
 1. Read [plan-lesson](.agents/skills/plan-lesson/SKILL.md): ask the parent a short
    structured check-in, verify the course and design backwards from the final
    unfamiliar question.
