@@ -140,3 +140,29 @@ class Promises(unittest.TestCase):
         for page in [*Path("docs").glob("*.html"), Path("docs/catalog.js")]:
             text = page.read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"\{(excited|surprised|curious|warm|calm|serious)\}", text), page)
+
+
+class FilmLabels(unittest.TestCase):
+    def test_marks_wait_for_the_camera_and_stay_on_screen(self):
+        from film import MARKS, SETTLE
+
+        for name, marks in MARKS.items():
+            for key, (anchor, spot, first) in marks.items():
+                with self.subTest(name=name, key=key):
+                    self.assertGreaterEqual(first, SETTLE[name])
+                    for x, y in (anchor, spot):
+                        self.assertTrue(0 < x < 1280 and 0 < y < 720)
+
+    def test_a_cue_lands_its_moment_on_the_phrase(self):
+        from film import warp
+
+        self.assertAlmostEqual(warp("tower", "pull", 2.5, 2.5), 5.4)
+        self.assertAlmostEqual(warp("tower", "pull", 3.5, 2.5), 6.4)
+        self.assertEqual(warp("tower", "pull", 0, 2.5), 0)
+
+    def test_unknown_cues_are_refused(self):
+        from story import compile_story
+
+        shot = {"show": "film", "name": "tower", "cue": {"jump": 1}, "say": "Look."}
+        with self.assertRaises(ValueError):
+            compile_story({"age": "middle", "shots": [shot]})
