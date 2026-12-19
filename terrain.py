@@ -380,10 +380,44 @@ def compare(s, t, i, l, b):
         l("Rising rock", 1130, 205, ground(955, 240, 955))
 
 
-def coast(s, t, i, l, b, c):
+def island_arc(s, t, i, l, b, c):
+    """A fresh case: two ocean plates, the right one sinking under the left.
+    No trace and no answer on screen until the explanation (shot 18)."""
     d = s.d
-    flip = i >= 17
-    X = lambda x: 1280 - x if flip else x
+    s.image.paste(section())
+    d.rectangle((0, 0, 1280, 210), "#15364e")
+    d.polygon([(0, 210), (1280, 210), (1280, 300), (905, 300), (872, 345), (842, 300), (0, 300)], "#157ea2")
+    slab(d, [(1280, 300), (905, 300), (872, 330), (560, 690), (622, 726), (928, 380), (1280, 380)])
+    slab(d, [(0, 300), (842, 300), (866, 326), (826, 372), (0, 372)])
+    arrow(d, (1160, 340), (1020, 340), W, 9)
+    arrow(d, (110, 336), (250, 336), W, 9)
+    l("Ocean", 110, 160)
+    l("Ocean", 1170, 160)
+    l("Trench", 1010, 250, (872, 318))
+    l("Sinking plate", 1080, 560, (760, 560))
+    if i == 18:
+        if t >= b:
+            for k in range(4):
+                flow(s, [(700 - 26 * k, 520 + 30 * k), (640 - 26 * k, 450)], t, ICE, 3, 9, 2.4)
+            l("Water", 330, 600, (640, 560))
+        if t > b + 1.8:
+            for k in range(9):
+                oval(s, 590 + 41 * cos(k * 2.4), 440 + 17 * sin(k * 2.4), 13, 11, HOT, GOLD, 2)
+            l("Partial melting", 250, 470, (560, 445), True)
+        if t > c:
+            a = ease((t - c) / 1.6)
+            reveal(d, [(590, 440), (585, 370), (590, 300)], min(1, a / 0.8), HOT, 16)
+            if a > 0.8:
+                g = ease((a - 0.8) * 5)
+                cone(s, 590, 300, 1.2 * g)
+                l("Volcanic islands", 330, 200, (530, 230))
+
+
+def coast(s, t, i, l, b, c):
+    if i in (17, 18):
+        return island_arc(s, t, i, l, b, c)
+    d = s.d
+    X = lambda x: x
     pts = lambda p: [(X(x), y) for x, y in p]
     s.image.paste(section())
     ocean = pts(
@@ -400,6 +434,18 @@ def coast(s, t, i, l, b, c):
     )
     d.polygon(pts([(0, 123), (400, 123), (400, 290), (0, 290)]), "#15364e")
     d.polygon(pts([(0, 210), (408, 210), (407, 305), (0, 290)]), "#157ea2")
+    if i == 15:
+        # "bends and sinks": the slab swings down about the trench as it is said.
+
+        bend = (1 - ease((t - 0.3) / 2.6)) * 0.5
+        hx, hy = 400, 290
+        ocean = [
+            (x, y) if x <= hx else (
+                hx + (x - hx) * cos(bend) + (y - hy) * sin(bend),
+                hy - (x - hx) * sin(bend) + (y - hy) * cos(bend),
+            )
+            for x, y in ocean
+        ]
     slab(d, ocean)
     slab(
         d,
@@ -409,20 +455,20 @@ def coast(s, t, i, l, b, c):
     arrow(d, *pts([(1127, 270), (994, 270)]), W, 9)
     l("Ocean", X(181), 163)
     l("Inland", X(1085), 150)
-    if i == 15 and t > b or i == 17:
+    if i == 15 and t > b:
         l("Trench", X(452), 145, (X(395), 268))
-    if i == 15 or i == 17:
-        reveal(d, pts([(327, 300), (414, 357), (714, 619)]), ease((t - b) / 2), GOLD, 7)
+    if i == 15:
+        reveal(d, pts([(327, 300), (414, 357), (714, 619)]), ease((t - c) / 2), GOLD, 7)
     if i == 15 and t > c:
         l("Sinking plate", X(285), 531, (X(567), 491))
-    if i in (16, 18):
-        delay = 0 if i == 16 else b
+    if i == 16:
+        delay = 0
         if t >= delay:
             for k in range(4):
                 p = pts([(662 + 30 * k, 479 + 26 * k), (697 + 33 * k, 407)])
                 flow(s, p, t, ICE, 3, 9, 2.4)
             l("Water", X(1040), 527, (X(775), 468))
-        if t > (b if i == 16 else b + 1.8):
+        if t > b:
             for k in range(9):
                 oval(
                     s,
@@ -495,8 +541,8 @@ titles = [
     "The Andes",
     "Subduction",
     "Where does the rock melt?",
-    "Where will volcanoes form?",
-    "Why inland?",
+    "Two ocean plates meet",
+    "Why away from the trench?",
     "A coast seen from above",
     "Why Iceland today?",
     "Two islands, different settings",
@@ -509,6 +555,8 @@ def paint(s, t, i):
     b, c = s.beat(1, 3), s.beat(2, 6)
     if i < 2:
         intro(s, t, i)
+    elif i == 21 and t < b:
+        spread(s, t + 3, 8, l, 0.5, 1.0)
     elif i in (2, 3, 14, 20, 21) or i == 4 and t < 1.8:
         atlas(s, t, i, l, b, c)
     elif i <= 11:

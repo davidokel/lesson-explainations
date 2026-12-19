@@ -162,19 +162,19 @@ SCENES = [
     shot(
         17,
         "An unfamiliar coastline",
-        "Here's the same kind of boundary on another coast, with the ocean on the right. | Follow the plate down from the trench. | Where will volcanoes form: at the trench, or further inland? Explain why.",
-        hint="Where is the plate deep enough to release water? || Which surface lies above that part of the plate?",
+        "Now a new place, far from any continent. Two ocean plates move towards each other, and the one on the right sinks under the other. | Where will new volcanoes form: right at the trench, or some distance away? Explain why.",
+        hint="Where is the sinking plate deep enough to release water? || What lies above that part of the plate?",
     ),
     shot(
         18,
         "Check your reasoning",
-        "Inland, not at the trench. At the trench the plate has only just started to sink. | Further down, water helps mantle above the plate melt. | That's under the land, so that's where magma can rise.",
+        "Some distance from the trench. At the trench the plate has only just started to sink. | Deeper down, water helps the mantle above the plate melt. | Magma rises through the sea floor there and builds volcanic islands, in a curved chain like the Lesser Antilles in the Caribbean.",
         True,
     ),
     shot(
         19,
         "A chain of volcanoes",
-        "Look along the coast from above. | The oceanic plate sinks along a whole stretch of coastline. | That's why volcanoes can form a chain roughly parallel to the trench.",
+        "Back to the Andes coast, now seen from above. | The oceanic plate sinks along a whole stretch of coastline. | That's why volcanoes can form a chain roughly parallel to the trench.",
     ),
     shot(
         21,
