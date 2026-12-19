@@ -54,12 +54,18 @@ def oval(d, x, y, w, h, c):
     d.ellipse((x - w, y - h, x + w, y + h), c)
 
 
-def oxygen(d, x, y):
-    oval(d, x, y, 11, 11, INK)
-    oval(d, x, y, 8, 8, "#79ffff")
+O2 = "#4FE3F2"
+CO2 = "#8E8AA8"  # carbon dioxide: a muted grey-violet, never confused with oxygen
 
 
-def cell(d, x, y, n=0, marked=True):
+def oxygen(s, x, y, colour=O2, r=10):
+    from kit import look
+
+    look.sphere(s, x, y, r, colour)
+
+
+def cell(s, x, y, n=0, marked=True):
+    d = s.d
     if marked:
         oval(d, x, y, 49, 41, INK)
         oval(d, x, y, 45, 37, GOLD)
@@ -67,7 +73,7 @@ def cell(d, x, y, n=0, marked=True):
     oval(d, x, y - 4, 33, 23, "#ff4d54")
     oval(d, x, y - 4, 19, 12, "#b41739")
     for i in range(n):
-        oxygen(d, x + (i - 1) * 22, y - 3)
+        oxygen(s, x + (i - 1) * 22, y - 3)
 
 
 def route(p):
@@ -118,11 +124,47 @@ def map_view(s, p, n, drop, load, pulse, arm, ask):
     layout.label("?" if ask else "Heart", 875, 330, size=34)
     layout.label("Arm muscle" if arm else "Leg muscle", 875, 458, size=32)
     x, y = route(p)
-    cell(d, x, y, 1 if drop or load else n)
+    cell(s, x, y, 1 if drop or load else n)
     if drop or load:
         for i in (0, 1):
             f = drop or (1 - load)
-            oxygen(d, x + i * 22 + f * (i * 60 - 30), y - 3 + f * (69 if drop else -80))
+            oxygen(s, x + i * 22 + f * (i * 60 - 30), y - 3 + f * (69 if drop else -80))
+    if load:
+        # At the lungs, carbon dioxide leaves the blood to be breathed out.
+        for i in (0, 1):
+            oxygen(s, x - 30 + i * 60 + load * (i * 30 - 15), y - 20 - load * 95, CO2, 9)
+
+
+def exchange(s, t):
+    """A magnified view where a capillary touches a muscle cell: oxygen moves
+    into the muscle, carbon dioxide moves into the blood."""
+    from kit import look
+
+    d = s.d
+    cx, cy, r = 274, 456, 136
+    look.disc(s, cx, cy, r + 8, "#FFFFFF", 0.05, 10)
+    mask_box = (cx - r, cy - r, cx + r, cy + r)
+    d.ellipse(mask_box, "#F6D6D2")
+    # Capillary on the left, muscle cell on the right, a thin shared wall.
+    d.pieslice(mask_box, 90, 270, "#C9374A")
+    d.rectangle((cx - 4, cy - r + 8, cx + 4, cy + r - 8), "#F2B6AE")
+    for k in range(4):
+        y = cy - 75 + 50 * k
+        d.line((cx + 24, y, cx + r - 22 - abs(y - cy) * 0.35, y), "#E9A39C", 6)
+    cell(s, cx - 64, cy, 0, False)
+    k = min(1, max(0, t / 2.2))
+    for i, y in enumerate((cy - 40, cy + 2, cy + 44)):
+        oxygen(s, cx - 64 + (140 + 10 * i) * k if i < 2 else cx - 64 + 22, y if i < 2 else cy - 3, O2, 13)
+    m = min(1, max(0, (t - 1.2) / 2.2))
+    if m > 0:
+        for i, y in enumerate((cy - 62, cy + 60)):
+            oxygen(s, cx + 70 - 120 * m, y, CO2, 12)
+    s.text(cx - 62, cy + r - 36, "Blood", 24, WHITE)
+    s.text(cx + 64, cy + r - 36, "Muscle cell", 22)
+    if t > 0.6:
+        look.pill(s, cx, cy - r + 4, "Oxygen into the muscle", O2, 22)
+    if m > 0.5:
+        look.pill(s, cx, cy + r + 2, "Carbon dioxide into the blood", "#D9D6E8", 22)
 
 
 def kick(s, t, again):
@@ -162,8 +204,10 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
         if key == "deliver" and t < s.beat(1, 2.9):
             close_up(s, t, s.beat(1, 2.9))
             return
+        from kit import look
+
         d = s.d
-        d.rounded_rectangle((38, 38, 510, 604), 34, "#143450")
+        look.card(s, (38, 38, 510, 604), "#143450", 34, 0.08, 14)
         d.text((78, 100), title, fill=GOLD, font=alternate(34), anchor="lm")
         for i, line in enumerate(lines.split("/")):
             d.text(
@@ -174,10 +218,13 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             start = s.beat(k, k * 2.9)
             return tween(t, start, start + duration, 0, 1)
 
-        cell(d, 117, 448)
-        oxygen(d, 117, 548)
-        for name, y in (("Red blood cell", 448), ("Oxygen", 548)):
-            d.text((184, y), name, fill=WHITE, font=alternate(32), anchor="lm")
+        if key == "deliver":
+            exchange(s, t - s.beat(1, 2.9))
+        else:
+            cell(s, 117, 448)
+            oxygen(s, 117, 548)
+            for name, y in (("Red blood cell", 448), ("Oxygen", 548)):
+                d.text((184, y), name, fill=WHITE, font=alternate(32), anchor="lm")
         p, n, drop, load, pulse = 0, 1, 0, 0, 0
         if key == "deliver":
             n, drop = 3, step(1, 1.6)
@@ -228,7 +275,7 @@ SCENES = [
         "deliver",
         "One red blood cell",
         "Watch the dots/and the cell.",
-        "The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen. | Some oxygen passes out into the muscle. It helps the muscle release energy from food.",
+        "The gold ring marks one red blood cell inside a tiny tube. The dots stand for oxygen. | Some oxygen passes into a muscle cell. It helps the muscle release energy from food. | Carbon dioxide, a waste gas, passes the other way, into the blood.",
     ),
     shot(
         "doubt",
@@ -253,7 +300,7 @@ SCENES = [
         "lungs",
         "In the lungs",
         "Oxygen joins/the blood.",
-        "When you breathe in, fresh air enters your lungs. | Oxygen passes from that air into the blood. Our cell can carry more oxygen again.",
+        "When you breathe in, fresh air enters your lungs. | Oxygen passes from that air into the blood, and carbon dioxide leaves the blood, so you breathe it out. Our cell can carry more oxygen again.",
     ),
     shot(
         "ask",
