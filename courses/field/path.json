@@ -1,0 +1,41 @@
+{
+ "earthquake":{
+  "title":"Earthquakes","subject":"Geography","unit":"Restless Earth · 1 of 2","next":"volcanism",
+  "hook":"A road splits in seconds. What has been moving for years?",
+  "outcome":"Geography 1.1 · How earthquakes form",
+  "controls":["Find the break","Follow the arrows","Bend the rock","Release the strain","Trace the waves","Move the seabed","Compare boundaries"],
+  "checks":[
+   {"after":2,"concept":"Stored energy","prompt":"The join is stuck. What is changing?","choices":[["Nothing until the quake","The join stays still, but trace the fence further out."],["The rock is bending","The moving edges bend the rock near the locked join. That stores energy."],["A gap fills with magma","The two sides are sliding past each other. Look for bending rather than an opening."]],"correct":1,"hint":"Compare the fence at the join with its far ends.","retry":["If friction suddenly gives way, what happens to the stored energy?","Some travels away as waves.","It all stays in the bent rock.",0]},
+   {"after":4,"concept":"Focus and epicentre","prompt":"Where did the waves begin?","choices":[["At the epicentre on the surface","The point on the surface is a landmark. Trace the rings back to their centre."],["Along the entire surface","The waves reach different points at different times."],["At the focus underground","Slip begins at the focus. The epicentre sits directly above it."]],"correct":2,"hint":"Wind back to the very first ring.","retry":["A map pin directly above the focus marks the…","Focus","Epicentre",1]},
+   {"after":5,"concept":"Tsunami risk","prompt":"Which change would push more seawater out of place?","choices":[["A wide patch of seabed lifting suddenly","Water above a rising seabed is displaced. That can set off long waves."],["A flat seabed sliding sideways","Compare the height of the sea floor before and after. Very little water is lifted here."]],"correct":0,"hint":"Imagine gently sliding the bottom of a tray, then lifting it.","retry":["Two similar offshore quakes occur. What else matters for tsunami risk?","How the seabed moved","Only the time of day",0]}
+  ],
+  "recall":["A railway bends across a fault over many years. After a quake it is straighter but offset. Why?","Friction held the fault as movement bent the rock. Slip released energy as waves and left a permanent shift."],
+  "later":["A quake begins 12 km below a village. Someone says the epicentre is 12 km down. How would you correct them?","The focus is at depth. The epicentre is the surface point above it, here at the village."]
+ },
+ "volcanism":{
+  "title":"Volcanoes","subject":"Geography","unit":"Restless Earth · 2 of 2","previous":"earthquake",
+  "hook":"Both boundaries can shake. Why does one make magma?",
+  "outcome":"Geography 1.1 · How volcanoes form",
+  "controls":["Compare the arrows","Trace the ridge","Lift the mantle","Reduce pressure","Follow the melt","Follow the water","Compare boundaries"],
+  "checks":[
+   {"after":2,"concept":"Rising mantle","prompt":"As solid rock rises, what happens to the weight of rock above it?","choices":[["It increases","Look at the distance between the rising rock and the surface."],["It decreases","A thinner layer of rock presses down. The pressure drops."],["It stays the same","The rock itself can stay hot while the load above it changes."]],"correct":1,"hint":"Think of swimming up from deep water.","retry":["Which rock is under greater pressure?","The deeper one","The shallower one",0]},
+   {"after":3,"concept":"Partial melting","prompt":"How could some rock melt without extra heating?","choices":[["Lower pressure lowers its melting temperature here","The rising mantle is already hot. Less pressure allows some of it to melt."],["The plates rub until everything melts","Here the plates move apart. Most mantle rock stays solid."],["The mantle was liquid all along","Hot solid rock can flow very slowly. Look at when melt first appears."]],"correct":0,"hint":"Trace the rock upwards and watch the pressure arrows.","retry":["If the melting temperature falls below the rock’s temperature…","It must freeze.","Some melt can form.",1]},
+   {"after":5,"concept":"Subduction","prompt":"In the Andes, where does the water help make magma?","choices":[["On the ocean surface","Follow the descending plate down to where water is released."],["In the hot mantle above the sinking plate","Water released from minerals lowers the melting temperature there."],["Only in the sinking plate itself","The sinking plate carries water down. The melt shown forms above it."]],"correct":1,"hint":"Follow the blue markers away from the sinking plate.","retry":["What is shared by Iceland and the Andes?","Both require plates moving apart.","Both have conditions for partial melting.",1]}
+  ],
+  "recall":["An island has frequent earthquakes along a sideways fault. Is that enough evidence to predict a volcanic eruption?","No. Sliding can cause slip and shaking without a source of magma. Look for a melting mechanism."],
+  "later":["How can volcanoes grow where plates separate and also where one plate sinks beneath another?","At a ridge, pressure drops as mantle rises. At subduction zones, water helps hot mantle above the slab melt. Both can supply magma."]
+ },
+ "selection":{
+  "title":"Evolution by natural selection","subject":"Science","unit":"Living things · Evolution",
+  "hook":"How can a population change colour when no individual does?",
+  "outcome":"Biological World 3 · Evolution by natural selection",
+  "controls":["Search the bark","Compare the wings","Darken the bark","Follow the hunt","Trace the offspring","Compare generations","Clean the air"],
+  "checks":[
+   {"after":2,"concept":"Inherited variation","prompt":"When did dark moths appear in this group?","choices":[["When pale moths needed to hide","Pick a pale moth and follow its wings as the tree darkens."],["When soot covered their wings","The soot changes the bark. Check the moths at the very start."],["Before the bark darkened","Two were dark before the bark changed. The population already had variation."]],"correct":2,"hint":"Slide back to the pale tree. Count the dark wings.","retry":["What changed during this scene?","The tree’s background","The moths’ inherited colour",0]},
+   {"after":3,"concept":"Survival and reproduction","prompt":"What must happen for a survival advantage to matter in the next generation?","choices":[["Survivors must pass the trait to young","If better-hidden parents leave more offspring that inherit their colour, that colour can spread."],["Each survivor must learn to hide","Learning a trick is different from passing on an inherited wing colour."],["Every pale moth must disappear","Both colours can persist even when one becomes more common."]],"correct":0,"hint":"Think about who will be the parents.","retry":["A well-hidden moth has no offspring. Did it pass on its colour?","Yes, because it survived.","No, it left no young.",1]},
+   {"after":5,"concept":"Change across generations","prompt":"What doubled in this population?","choices":[["The total number of moths","Both generations shown have eight moths."],["The fraction with dark wings","Two eighths became four eighths. No individual had to change colour."],["The size of each dark moth","Count individuals in each group, ignoring the size of the drawing."]],"correct":1,"hint":"Compare the dark moths out of eight each time.","retry":["Which unit evolves across generations?","An individual moth","A population",1]}
+  ],
+  "recall":["Two populations of the same beetle live on different coloured sand. How might they become different over many generations?","Different inherited colours may hide beetles on each beach. Better-hidden beetles may leave more young. Over generations this can lead to different colour patterns and contribute to diversity."],
+  "later":["After a drought, birds with deeper beaks crack tough seeds more easily. What evidence would show evolution?","Check whether beak depth is inherited and whether deeper beaks become more common in later generations. One bird surviving is not enough."]
+ }
+}

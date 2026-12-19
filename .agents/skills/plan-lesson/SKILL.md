@@ -133,3 +133,9 @@ important reveal, with a plausible reason behind each wrong choice.
 Use a game only if a move depends on understanding the idea and a changed
 board defeats a superficial strategy. Prefer a short prediction or explanation
 for straightforward recall. Never require playing to access a lesson.
+
+For an investigation, choose a change the learner can control and name the
+evidence that would change their mind. Make a second question about the same
+mechanism in a new setting. Keep the initial prediction low stakes. A game
+is optional. The linked earthquake and volcano examples in courses/field
+show how to hand over a question across two lessons.

@@ -1,0 +1,27 @@
+Find the second moth
+?I see one moth. | Wait, is there another one on that tree?
+Imagine you're a bird looking for breakfast. | The harder a moth is to spot, the better its chance of surviving.
+
+Different from the start
+Let's go back to when the bark was pale. | In our tiny model, six moths are pale and two are dark.
+That difference is called variation. | Here, wing colour is inherited. | Young moths tend to resemble their parents.
+
+Only the bark changes
+Now imagine soot gradually darkens the tree trunks. | Pick one pale moth and keep your eyes on it.
+The bark changes. | The moth doesn't. | But which moths are easiest for a bird to find now?
+
+A bird’s breakfast
+Watch what happens in one possible hunt. | Against dark bark the pale moths stand out.
+A bird is more likely to spot them, though any moth might get eaten. | This time four pale moths are eaten. | Two of each colour survive.
+
+The next generation
+Survival only changes the next generation if the survivors have young. | Let's pair the parents with offspring of the same colour in this simple example.
+Each of our four survivors leaves two young. | Count the new generation. | Four pale and four dark.
+
+Who actually changed?
+?Hang on. | If no moth changed colour, how did the group get darker?
+Compare the two generations. | Dark moths went from two out of eight to four out of eight. | An inherited feature became more common in a population over generations. | That's evolution, here driven by natural selection.
+
+A reversal
+Imagine the air gets cleaner. | Over time, the bark looks pale again.
+Now the pale moths are better hidden. | If they leave more young, pale wings may become more common again. | Which feature helps depends on the environment. | There is no single best colour.

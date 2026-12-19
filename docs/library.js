@@ -38,8 +38,18 @@ function mark(l){
 function card(l){
  return `<div class="card"><a href="#${l.id}"><div class="thumb">${pictures[l.id]}<span class="play">${icon('play',17,true)}</span><span class="time">${l.time}</span></div><div class="info"><div class="year">${l.year} · ${l.year.endsWith('class')?'Primary':'Junior Cycle'}</div><h3>${l.title}</h3><p>${l.desc}</p></div></a>${mark(l)}</div>`
 }
+const investigations=Object.entries(fieldData).map(([slug,s])=>({...s,id:'field-'+slug,slug}));
+function fieldCards(items){
+ if(!items.length)return '';
+ return `<div class="expeditions"><h2>Interactive investigations</h2><div class="f-cards">${items.map(s=>{
+   const r=learning.records[s.id];
+   return `<div class="f-tile"><a href="#${s.slug}" class="f-card"><img src="${s.slug}.jpg" alt=""><div>
+    <span class="f-eyebrow">${s.unit}</span><h3>${s.title}</h3><p>${s.hook}</p>
+    <b>${r?.phase==='done'?'Revisit':r?'Resume · scene '+(r.at+1):'Begin'}<span>→</span></b></div></a>${mark(s)}</div>`
+ }).join('')}</div></div>`
+}
 function recent(){
- return library.filter(l=>catalog[l.id]?.guide&&learning.records[l.id]).sort((a,b)=>learning.records[b.id].updated-learning.records[a.id].updated)
+ return [...library,...investigations].filter(l=>(catalog[l.id]?.guide||l.slug)&&learning.records[l.id]).sort((a,b)=>learning.records[b.id].updated-learning.records[a.id].updated)
 }
 function pathway(){
  const resume=recent().find(l=>courseMap.path.some(x=>x.id===l.id)&&learning.records[l.id].phase&&learning.records[l.id].phase!=='done');
@@ -59,15 +69,15 @@ function notebook(){
  <p>${learning.persistent()?'Progress stays in this browser. Clearing site data removes it.':'Storage unavailable. Progress lasts for this visit.'}</p>
  ${rows.length?'':'<div class="note"><h3>Your first investigation</h3><p>Finish a check to see your ideas here.</p><a href="#lesson">Explore particles →</a></div>'}
  ${rows.map(l=>{
- const r=learning.records[l.id],guide=catalog[l.id].guide;
+ const r=learning.records[l.id],guide=catalog[l.id]?.guide||{checks:l.checks,recall:l.later};
  const due=r.due<=Date.now();
- return `<div class="note"><div class="thumb">${pictures[l.id]}</div><small>${l.subject} · ${r.phase==='done'?'Completed':'In progress'}</small><h3>${l.title}</h3>
+ return `<div class="note"><div class="thumb">${l.slug?`<img src="${l.slug}.jpg" alt="" style="width:100%">`:pictures[l.id]}</div><small>${l.subject} · ${r.phase==='done'?'Completed':'In progress'}</small><h3>${l.title}</h3>
  <ul>${r.answers.map((a,i)=>`<li>${safeText(guide.checks[i]?.concept||'Previous check')} · ${a.assisted?'With help':a.correct?'Answered independently':'Review this idea'}</li>`).join('')}</ul>
- ${r.puzzle?`<p>Stained glass · solved ${r.puzzle.assisted?'with support':'independently'}</p>`:''}
+ ${r.puzzle?`<p>${l.slug?"Moth experiment · completed":"Stained glass · solved"} ${r.puzzle.assisted?'with support':'independently'}</p>`:''}
  ${r.due?`<p>${due?'Time to revisit':('Revisit on '+new Date(r.due).toLocaleDateString('en-IE'))}${r.reflection?' · Last self-check: '+r.reflection:''}</p>
  <details><summary>Try from memory</summary><p>${safeText(guide.recall[0])}</p><details><summary>Compare your answer</summary>
  <p>${safeText(guide.recall[1])}</p>${due?`<button data-recall="${l.id}">I remembered</button><button data-recall="${l.id}" data-help>Practise again</button>`:''}</details></details>`:''}
- <a href="#${l.id}">${r.phase==='done'?'Revisit':'Resume'} →</a></div>`
+ <a href="#${l.slug||l.id}">${r.phase==='done'?'Revisit':'Resume'} →</a></div>`
  }).join('')}
  ${rows.length?'<button id="forget">Clear learning progress</button>':''}</div>`;
  for(const b of main.querySelectorAll('[data-recall]'))b.onclick=()=>{
@@ -104,13 +114,15 @@ function browse(){
  savedState();
  const q=search.value.trim().toLowerCase();
  const list=library.filter(l=>(!onlySaved||bookmarks.has(l.id))&&(filter==='All subjects'||l.subject===filter)&&[l.title,l.year,l.desc,l.subject,l.year.endsWith('class')?'primary':'junior cycle'].join(' ').toLowerCase().includes(q));
+ const picks=investigations.filter(l=>(!onlySaved||bookmarks.has(l.id))&&(filter==='All subjects'||filter===l.subject)&&[l.subject,l.title,l.unit,l.hook,'second year junior cycle'].join(' ').toLowerCase().includes(q));
+ const amount=picks.length+list.length;
  const groups=Object.keys(subjects).filter(subject=>list.some(l=>l.subject===subject));
  const sections=groups.map(s=>{
   const set=list.filter(l=>l.subject===s);
   return `<section><h2><span class="subject" style="background:${subjects[s]}">${icon(s,22)}</span>${s}<small>${set.length}</small></h2><div class="grid count${set.length}">${set.map(card).join('')}</div></section>`
  });
  if(groups.includes('Maths')&&groups.includes('Geography'))sections.push('<div class="pair">'+sections.splice(-2).join('')+'</div>');
- main.innerHTML=`<div class="heading"><h1>${onlySaved?'Saved lessons':'Lesson library'}</h1><p aria-live="polite">${list.length} lesson${list.length===1?'':'s'}${groups.length?' across '+groups.length+' subject'+(groups.length===1?'':'s'):''}</p>${plane}</div><div class="filters" role="group" aria-label="Filter by subject">${['All subjects',...Object.keys(subjects)].map(s=>`<button data-filter="${s}" aria-pressed="${filter===s}" class="chip ${filter===s?'active':''}">${icon(s,17)}${s}</button>`).join('')}</div>`+(!q&&!onlySaved&&['All subjects','Science'].includes(filter)?pathway():'')+(sections.join('')||`<div class="empty"><h2>${onlySaved&&!bookmarks.size?'Save a lesson using the bookmark':'No matching lessons'}</h2><button class="button primary" id="reset">Show all lessons</button></div>`);
+ main.innerHTML=`<div class="heading"><h1>${onlySaved?'Saved lessons':'Lesson library'}</h1><p aria-live="polite">${amount} lesson${amount===1?'':'s'}${groups.length?' across '+groups.length+' subject'+(groups.length===1?'':'s'):''}</p><a class="booklink" href="#notebook">My notebook →</a></div><div class="filters" role="group" aria-label="Filter by subject">${['All subjects',...Object.keys(subjects)].map(s=>`<button data-filter="${s}" aria-pressed="${filter===s}" class="chip ${filter===s?'active':''}">${icon(s,17)}${s}</button>`).join('')}</div>`+fieldCards(picks)+(!q&&!onlySaved&&['All subjects','Science'].includes(filter)?pathway():'')+(sections.length||picks.length?sections.join(''):`<div class="empty"><h2>${onlySaved&&!bookmarks.size?'Save a lesson using the bookmark':'No matching lessons'}</h2><button class="button primary" id="reset">Show all lessons</button></div>`);
 }
 function reset(){filter='All subjects';search.value='';onlySaved=false;home()}
 savedBtn.onclick=()=>{onlySaved=!onlySaved;filter='All subjects';search.value='';home()};
@@ -123,7 +135,7 @@ main.onclick=e=>{
  const id=b.dataset.id;
  if(!bookmarks.delete(id))bookmarks.add(id);
  try{localStorage.setItem('lesson-favourites',JSON.stringify([...bookmarks]))}catch{}
- if(onlySaved)browse();else{savedState();b.outerHTML=mark(library.find(l=>l.id===id))}
+ if(onlySaved)browse();else{savedState();b.outerHTML=mark([...library,...investigations].find(l=>l.id===id))}
  }
  if(b?.id==='reset')reset();
  if(e.target.closest('.card a'))scrollYBefore=window.scrollY
@@ -201,13 +213,16 @@ let before=[];
 window.onbeforeprint=()=>{before=[...document.querySelectorAll('article details:not([open])')];before.forEach(d=>d.open=true)};
 window.onafterprint=()=>before.forEach(d=>d.open=false);
 function render(){
+ main.querySelector('audio')?.pause();
  const video=main.querySelector('video');if(video){video.pause();video.ontimeupdate=video.onseeked=null}
  const [key,version]=location.hash.slice(1).split('/');
  const item=library.find(l=>l.id===({volcanoes:'ridge',cake:'fractions',dye:'diffusion'}[key]||key));
- if(key==='notebook')notebook();
+ if(Object.hasOwn(fieldData,key))fieldLesson(main,key);
+ else if(key==='moths')fieldLesson(main,'selection');
+ else if(key==='notebook')notebook();
  else if(key==='workshop')workshopPage();
  else if(item&&catalog[item.id]?.guide&&!version)investigate(item);
  else if(item)watch(item,version);else browse();
- window.scrollTo(0,item||key==='notebook'||key==='workshop'||search.value?0:scrollYBefore);
+ window.scrollTo(0,item||Object.hasOwn(fieldData,key)||key==='moths'||key==='notebook'||key==='workshop'||search.value?0:scrollYBefore);
 }
 history.scrollRestoration='manual';window.onhashchange=render;savedState();render();

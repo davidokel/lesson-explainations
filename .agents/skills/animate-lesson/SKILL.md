@@ -163,3 +163,10 @@ before independent review. Check the paused frame, feedback for each choice,
 hint, replay, resume, and a fresh application in the portable player. Challenge
 any puzzle by trying to win with the wrong reasoning. Record what was tested.
 Keep the MP4 useful on its own and provide the interactive package alongside it.
+
+When a model benefits from direct manipulation, use the
+[shared animation clock](../../../courses/field/README.md) for both film
+and interactive output. Author the decisions at scene boundaries, test the
+actual mobile and offline paths, and review the handover to the next lesson.
+Use the private build commands for families. Only design a game if its
+decisions make the relevant idea observable.

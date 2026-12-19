@@ -1,0 +1,45 @@
+{
+  "earthquake": {
+    "look": [
+      "",
+      "Use the road as a marker. Do the arrows point towards each other or past each other?",
+      "Keep one finger near the join. Compare the fence there with the far ends.",
+      "Move slowly through the instant of slip. Which part of the bend disappears?",
+      "Follow one ring back to its starting point below ground.",
+      "Watch the waterline. How far up or down does the seabed move?",
+      "Keep these two sets of arrows in mind. We’ll use them again in Iceland."
+    ],
+    "note": "A simplified fault model. Bending and time are exaggerated. At a real fault rupture spreads from the focus. Offshore slides and other processes can also generate tsunamis.",
+    "source": "https://www.curriculumonline.ie/getmedia/2a7a8d03-00e6-4980-bf20-f58def95688f/JC_Geography-en.pdf#page=14",
+    "stage": "Second year · Junior Cycle"
+  },
+  "volcanism": {
+    "look": [
+      "",
+      "Watch the fissure light up along the ridge.",
+      "Look under the arrows. Is rising rock already molten?",
+      "Follow the same rock. Compare the load pressing down before and after it rises.",
+      "Trace the melt until it reaches the surface. When does its name change?",
+      "Find the sinking plate. Follow the water leaving it and watch where melt appears.",
+      "Look for a process that can generate melt on each side."
+    ],
+    "note": "The Iceland scene is a model of a short stretch of the ridge, which extends far beyond the volcano. These cross-sections compress millions of years and exaggerate vertical distances. Iceland combines spreading with an unusually hot mantle source. Volcanoes can also occur away from plate boundaries.",
+    "source": "https://www.curriculumonline.ie/getmedia/2a7a8d03-00e6-4980-bf20-f58def95688f/JC_Geography-en.pdf#page=14",
+    "stage": "Second year · Junior Cycle"
+  },
+  "selection": {
+    "look": [
+      "",
+      "Count both colours before the environment changes.",
+      "Watch a single pair of wings while the bark changes.",
+      "Count each colour among the survivors.",
+      "Track the young from one survivor. The old generation fades from view.",
+      "Use the two groups of eight to compare proportions.",
+      "Which colour would be harder to find if this background stayed pale?"
+    ],
+    "note": "An illustrative population, inspired by peppered moths. The counts are invented for reasoning. The model holds family size fixed and simplifies inheritance. Actual colour inheritance involves genes from both parents. Selection can contribute to diversity as populations adapt to different environments.",
+    "source": "https://www.curriculumonline.ie/getmedia/f668d804-6283-4d4a-84ab-c71e5b37d198/Specification-for-Junior-Cycle-Science.pdf#page=20",
+    "stage": "Second year · Junior Cycle",
+    "lab": "mothlab"
+  }
+}

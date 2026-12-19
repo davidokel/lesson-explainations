@@ -1,5 +1,9 @@
 # Lesson Motion
 
+[Earthquakes](https://davidokel.github.io/lesson-explainations/#earthquake) → [Volcanoes](https://davidokel.github.io/lesson-explainations/#volcanism) · [Evolution by natural selection](https://davidokel.github.io/lesson-explainations/#selection) · [Moth experiment](https://davidokel.github.io/lesson-explainations/#moths)
+
+In these three investigations, drag across the illustration to explore it, then resume the narration. Each includes captions, a downloadable film and a portable interactive lesson. [Build another investigation](courses/field/README.md).
+
 [Open the lesson dashboard](https://davidokel.github.io/lesson-explainations/) · [Watch the sample lessons](docs/README.md) · [How to ask Codex](#for-families)
 [Try the guided science chapter](https://davidokel.github.io/lesson-explainations/#lesson) · [Stained-glass workshop](https://davidokel.github.io/lesson-explainations/#workshop) · [Author a guided lesson](courses/README.md)
 
