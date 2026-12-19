@@ -55,7 +55,10 @@ Plan around these from the first draft. Each has caught a lesson more than once.
    it names. Check close-ups and 3D shots at phone size.
 6. **The transfer question mirrors the taught case.** For example, the same
    map, the same drawing or a relabelled copy. Change the setting, the numbers
-   or the viewpoint, and hide whatever gave the first answer away.
+   or the viewpoint, and hide whatever gave the first answer away. Prefer
+   "point to it and explain" over an either/or a child can match by picture.
+   When a case changes, update its player prompt (`cases.py`) and the parent
+   guide in the same edit.
 7. **No sense of scale or cause.** "Way above my head" or "the bell warns them"
    needs a person, a reach or a bell in the shot.
 8. **The timeline blurs.** Give dates in the order events happened, and say
