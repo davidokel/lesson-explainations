@@ -7,6 +7,9 @@ from PIL import Image
 # Sculta sources a film needs. Built on demand so a fresh clone renders them.
 ASSETS = {"tower": ("engines/sculta_tower.sculta", "out/sculta/tower.glb")}
 
+# Frame at which each film's camera comes to rest; labels wait for it.
+SETTLE = {"tower": 132}
+
 # Points on the settled final pose (1280x720) that a lesson may label by key.
 # Measured on the last frame; labels appear only once the camera has stopped.
 MARKS = {
@@ -32,7 +35,7 @@ def plate(stage, name, count, t, labels=None, age="middle"):
     i = max(0, min(count - 1, round(t * 24)))
     with Image.open(folder / f"{i:04d}.jpg") as image:
         stage.image.paste(image.resize((1280, 720), Image.Resampling.BICUBIC))
-    if labels and t * 24 >= count - 1 + 6:
+    if labels and t * 24 >= SETTLE.get(name, count - 1) + 6:
         from studio import Layout
 
         layout = Layout(stage, age)

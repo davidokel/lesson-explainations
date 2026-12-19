@@ -96,7 +96,7 @@ def tower():
     if not Path("out/sculta/tower.glb").is_file():
         subprocess.run([sys.executable, "engines/sculta.py", "engines/sculta_tower.sculta",
                         "out/sculta/tower.glb"], check=True, capture_output=True)
-    s = staged(film("tower", 120, 119))
+    s = staged(film("tower", 240, 239))
     layout = Layout(s, "senior")
     layout.label("Raised doorway", 300, 500, anchor=(565, 492))
     layout.label("Timber floor", 1000, 230, anchor=(690, 288))

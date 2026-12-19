@@ -20,7 +20,7 @@ the ground and nothing is crushed to black. `engines/tower.js` with
 
 ```sh
 python3 engines/sculta.py engines/sculta_tower.sculta out/sculta/tower.glb
-node engines/film.mjs tower 120 index
+node engines/film.mjs tower 240 index
 ```
 
 From the repository root run

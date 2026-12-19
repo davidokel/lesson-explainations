@@ -24,7 +24,7 @@ FILMS = {
     "flight_demo": 97,
     "gears": 96,
     "pendulum": 120,
-    "tower": 120,
+    "tower": 240,
 }
 
 

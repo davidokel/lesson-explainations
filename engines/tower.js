@@ -39,7 +39,9 @@ export async function build(T,scene,camera,renderer){
  const {scene:root}=await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),'');
  const k=0.12; // 28 m of masonry becomes 3.4 scene units
  root.scale.setScalar(k);
+ let steps=null;
  root.traverse(o=>{
+  if(/steps/.test(o.name)&&!steps)steps=o;
   if(!o.isMesh)return;
   if(o.material.name==='grass')o.visible=false;
   if(o.material.name==='stone'||o.material.name==='church')courses(o.material,o.material.name==='stone');
@@ -81,9 +83,18 @@ export async function build(T,scene,camera,renderer){
   hills.position.z=-22-9*i;scene.add(hills);
  }
 
+ const home=steps&&steps.position.clone();
  return (t,u)=>{
-  // Wide establishing view of the doorway side, then push into the cutaway.
-  const f=ease(u*1.1);
+  // Wide establishing view of the doorway side, then push into the cutaway (5 s).
+  const f=ease(Math.min(1,t/4.96*1.1));
   orbit(camera,[0,2.05-1.2*f,0],9.2-6.2*f,-1.25+1.6*f,.10+.18*f);
+  // Then the ladder is pulled in: lifted along its length, then drawn in through
+  // the door: it rests inside, and the wall below is bare with nothing to climb. Model units, Y up.
+  if(steps){
+   const lift=ease((t-5.4)/1.2), draw=ease((t-6.6)/0.7);
+   steps.position.copy(home)
+    .add(new T.Vector3(.248,.937,-.248).multiplyScalar(3.8*lift))
+    .add(new T.Vector3(.707,0,-.707).multiplyScalar(2.6*draw));
+  }
  };
 }

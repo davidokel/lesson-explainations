@@ -20,21 +20,14 @@
    "heading": "A monastery",
    "focus": "church",
    "label": "The church",
-   "say": "A monastery was like a small village around a church. | Monks prayed there many times a day. In between, they farmed, taught and copied books."
+   "say": "A monastery was like a small village around a church. | Monks prayed there many times a day. In between, they farmed, taught and copied books. Their books, silver cups and bells were treasures."
   },
   {
    "show": "manuscript",
    "heading": "Copying a book by hand",
    "focus": "letter",
    "label": "Decorated letter",
-   "say": "There was no printing yet, so every book was copied by hand. | Letter by letter, with a goose-feather quill. The most important letters were decorated in bright colours, with spirals and knots."
-  },
-  {
-   "show": "manuscript",
-   "heading": "A treasure",
-   "focus": "page",
-   "label": "Calfskin page",
-   "say": "{warm} The pages were calfskin, and one great book could take years. | The Book of Kells, made around the year eight hundred, is one. You can still see it in Trinity College Dublin. Books, silver cups and bells were a monastery's treasures."
+   "say": "There was no printing, so every book was copied by hand with a goose-feather quill. | Important letters were decorated in bright colours. One great book could take years. The Book of Kells, made around the year eight hundred, is one. You can still see it in Trinity College Dublin."
   },
   {
    "show": "monastery",
@@ -49,9 +42,9 @@
    "heading": "Why put the door so high?",
    "items": [
     "To keep treasures safe",
-    "To get a better view"
+    "To keep out floods"
    ],
-   "say": "{curious} Why do you think the monks built the door so high? To keep their treasures safe, or to get a better view?",
+   "say": "{curious} Why do you think the monks built the door so high? To keep their treasures safe, or to keep out floods?",
    "think": 5,
    "hint": "How would you climb up to that door? || What could you take inside with you?"
   },
@@ -60,10 +53,10 @@
    "heading": "Why put the door so high?",
    "items": [
     "To keep treasures safe",
-    "To get a better view"
+    "To keep out floods"
    ],
    "answer": 0,
-   "say": "Keeping treasures safe is the big reason. | Monasteries were sometimes attacked. Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books."
+   "say": "It wasn't floods. Keeping treasures safe was the big reason. | Monasteries were sometimes attacked. Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books."
   },
   {
    "show": "film",
@@ -90,7 +83,7 @@
    "heading": "A bell house",
    "focus": "windows",
    "label": "Bell windows",
-   "say": "And the view? | At the very top, windows faced every way, so a hand bell rung there could be heard all around. It called everyone to prayer. That's why the Irish name for a round tower is cloigtheach. It means bell house."
+   "say": "What about the windows at the very top? | They weren't for the view. A hand bell rung there could be heard all around, calling everyone to prayer. That's why the Irish name for a round tower is cloigtheach. It means bell house."
   },
   {
    "show": "guide",
@@ -114,10 +107,10 @@
    "name": "tower",
    "title": "Into the tower",
    "labels": {
-    "door": "Up the ladder",
-    "floor": "Book upstairs"
+    "door": "No way up",
+    "floor": "Ladder safe inside"
    },
-   "say": "{calm} Up the ladder, into the round tower, and pull the ladder in after you. | With nothing to climb, the book is much safer. That's the round tower's big idea."
+   "say": "{calm} Up the ladder, into the round tower, and pull the ladder in after you. | Now there's nothing to climb, and the book is much safer. That's the round tower's big idea."
   }
  ],
  "practice": {
@@ -140,7 +133,7 @@
     "Every letter was written and decorated by hand, in bright colours, on calfskin pages. One book took years and many calves."
    ]
   ],
-  "mistake": "Saying the door was high for the view, or that the towers made monasteries completely safe.",
+  "mistake": "Saying the door was high to keep out floods or for the view, or that the towers made monasteries completely safe.",
   "retry": "Ask: if you were a raider, how would you try to get into the tower, and what would stop you?",
   "model_answer": "A round tower was a bell house and a safe store. A monk rang a bell from the top windows to call everyone to prayer. The door was high up, so once the ladder was taken inside, raiders could not easily get in, and books and treasures were safer.",
   "partial": "“The door was high so nobody could get in.” Ask how the monks got in, and listen for the ladder.",
@@ -159,7 +152,7 @@
    "compare": "The height of the door is what matters. A door at ground level can be broken down. A raised door has to be climbed to first, and the ladder can be pulled inside. That is why round towers kept treasures safer, though not perfectly.",
    "transfer": "Imagine a fort whose only way in is a wooden bridge over a deep ditch. The defenders can pull the bridge up. Why would they?",
    "reasoning": "It is the same idea as the round tower's ladder. With the bridge pulled up, attackers have no easy way across, so the people and treasures inside are safer.",
-   "replay": 7
+   "replay": 6
   }
  }
 }
