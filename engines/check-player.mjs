@@ -1,3 +1,4 @@
+import {checkChallenge} from './check-challenge.mjs';
 // Smoke-test an exported, trusted offline player locally, without a listening server.
 import {chromium} from 'playwright-core';
 import {chrome} from './chrome.mjs';
@@ -32,6 +33,7 @@ try{
  for(const q of questions){
     await page.evaluate(t=>{movie.currentTime=t;return movie.play()},q.stop+.08);
     await page.waitForFunction(()=>movie.paused&&!el('hint').hidden);
+    if(q.prompt)assert.equal(await page.innerText('#prompt'),q.prompt);
     await page.click('#hint');
     assert.equal(await page.innerText('#clue'),q.hint);
     if(q.followup){
@@ -41,10 +43,19 @@ try{
     await page.click('#answer');
     await page.waitForFunction(t=>!movie.paused&&movie.currentTime>=t,q.end);
  }
+ await checkChallenge(page,basename(movie));
  for(const btn of await page.locator('[data-revisit]').all()){
-    await btn.evaluate(b=>{b.closest('details').open=true});
+    await btn.evaluate(b=>{const d=b.closest('details');if(d)d.open=true});
     await btn.click();
     await page.waitForFunction(i=>Math.abs(movie.currentTime-steps[i].start)<1,Number(await btn.getAttribute('data-revisit')));
+ }
+ if(await page.locator('.challenge').count()){
+    const replay=page.locator('.challenge .revisit');
+    const index=Number(await replay.getAttribute('data-revisit'));
+    await replay.click();
+    await page.waitForFunction(i=>!movie.paused&&!movie.seeking&&Math.abs(movie.currentTime-steps[i].start)<1,index);
+    await page.evaluate(i=>movie.currentTime=steps[i].end-.3,index);
+    await page.waitForFunction(()=>movie.paused&&document.activeElement.classList.contains('revisit'));
  }
  assert.deepEqual(errors,[]);
  console.log(basename(movie),questions.length,'questions and replay links passed at 390px');

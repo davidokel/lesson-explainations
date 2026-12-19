@@ -16,6 +16,7 @@ button:disabled{opacity:.5}
 button:focus-visible{outline:3px solid #aff1d5}
 nav{margin:16px 0;justify-content:flex-start}
 aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#prompt{display:block;margin-bottom:5px}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
@@ -48,7 +49,8 @@ li details p{margin:0}
 <video id="movie" playsinline controls preload="metadata" src="LESSON_FILE"></video>
 <p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
-  Take your time. Try explaining your answer out loud.
+  <strong id="prompt"></strong>
+  Paused. Try explaining your answer out loud.
   <div id="clue" hidden></div>
 </aside>
 <nav>
@@ -59,7 +61,7 @@ li details p{margin:0}
 </nav>
 <footer>
 <label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
-<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="LESSON_FILE">Download MP4</a>
 </footer>
@@ -69,9 +71,6 @@ li details p{margin:0}
 const steps=LESSON_STEPS;
 const el=id=>document.getElementById(id);
 const movie=el("movie");
-document.querySelectorAll('[data-revisit]').forEach(btn=>btn.onclick=()=>{
- movie.scrollIntoView({block:"center"});go(steps[+btn.dataset.revisit].start+.01)
-});
 steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
 el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
 el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
@@ -97,6 +96,7 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(el("prompt").textContent!==(step.prompt||""))el("prompt").textContent=step.prompt||"";
   if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
   const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
   el("speech").hidden=!el("showSpeech").checked;
@@ -123,7 +123,7 @@ el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);
-el("auto").onchange=update;
+el("auto").onchange=()=>{if(held&&!el("auto").checked)go(steps[index].end+.01);else update()};
 el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
 movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
 movie.addEventListener("timeupdate",update);

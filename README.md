@@ -15,7 +15,7 @@ downloadable MP4 and a self-paced player. No commands or skill names needed.
    Codex asks what they can already do and where they get stuck. Choose
    **Unsure** if you don't know. You can also say “skip questions”.
 3. Watch the MP4 on a phone, or unzip the player bundle and open its HTML in
-   a desktop browser. Keep the MP4 beside it. Select **Wait for me at questions** to stop
+   a desktop browser. Keep the MP4 beside it. The player waits at questions
    until you choose **Show explanation**. Try **Give me a hint** or
    **Replay this step** first. The MP4 alone has timed thinking breaks.
 
@@ -281,3 +281,18 @@ After critique, an added question for tomorrow and updated artwork reused
 11 of 14 shots and 29 of 31 speech clips in 25 seconds. Revising only
 captions and practice reused every shot and voice clip in 8 seconds.
 These are local build times. They exclude authoring, assets and review.
+
+### Using the lesson with a child
+
+The [library](https://davidokel.github.io/lesson-explainations/) and offline
+players pause at questions by default. Ask “What makes you think that?”
+before giving a hint. If the first clue helps, let the learner finish.
+Use the second clue only if needed. Turn off **Wait at questions** for
+continuous playback. The MP4 itself has fixed timing.
+
+After watching, choose **Try a new case**. Explain the prediction before
+selecting it. If the reasoning is uncertain, replay the example. The player
+returns to the problem after that example. Finish by answering the new
+question without options, then compare the explanation. Tomorrow and next
+week, try the practice prompts from memory before replaying the film.
+Answers stay on the device and are not saved.

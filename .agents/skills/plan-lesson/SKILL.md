@@ -100,6 +100,15 @@ each with a reasoned answer, plus a model explanation, the likely mistake, a
 partial answer with a coaching question, and a follow-up prompt. Explain any
 new terms.
 
+Design the player's final check before scripting. It replaces extra questions
+in the video, so make it count. In `practice.challenge` give a new situation,
+two plausible predictions, feedback specific to each, a comparison explaining
+the cause, and a further problem without options. Use kit/README.md for the
+fields. Change a condition that distinguishes understanding from remembering
+the film. Try the wrong answer yourself. Credit the part that makes sense, then
+ask the pupil to check the assumption. Never require a child to enter personal
+details or upload an answer.
+
 ## Stage and language
 
 Spoken prompts for younger pupils, objects before symbols in primary maths,

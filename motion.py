@@ -115,6 +115,7 @@ class Scene:
     visual_key: str = ""
     # Elapsed seconds for each spoken phrase, excluding the quiet countdown.
     phrases: tuple[tuple[float, float, str], ...] = ()
+    prompt: str = ""
 
     def frame(self, t):
         stage = Stage(self.background)

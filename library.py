@@ -6,7 +6,7 @@ from pathlib import Path
 from companion import captions, transcript
 from player import bundle
 
-PUBLIC = ("fractions", "diffusion", "sunlight", "volcanoes", "ridge", "heart", "clues")
+PUBLIC = ("lesson", "fractions", "diffusion", "sunlight", "volcanoes", "ridge", "heart", "clues")
 
 
 def unchanged(movie):
@@ -37,6 +37,7 @@ def build(root, refresh=None):
         if not practice:
             raise ValueError("Missing practice for " + name)
         support = re.search('<section class="coaching">.*?</section>', page, re.S)
+        case = re.search('<section class="challenge".*?</section>', page, re.S)
         track = captions(steps)
         if refresh and name != refresh and movie.with_suffix(".vtt").exists():
             track = movie.with_suffix(".vtt").read_text()
@@ -46,6 +47,7 @@ def build(root, refresh=None):
             bundle(movie)
         catalog[name] = dict(
             steps=steps,
+            challenge=case[0] if case else "",
             support=support[0] if support else "",
             practice=practice[0],
             transcript=transcript(steps),

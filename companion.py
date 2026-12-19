@@ -50,7 +50,7 @@ def captions(steps):
             for chunk in chunks:
                 stop = t + (end - start) * len(chunk) / weight
                 result.extend(
-                    [f"{timestamp(t)} --> {timestamp(stop)}", html.escape(chunk), ""]
+                    [f"{timestamp(t)} --> {timestamp(stop)}", html.escape(chunk, quote=False), ""]
                 )
                 t = stop
     return "\n".join(result)

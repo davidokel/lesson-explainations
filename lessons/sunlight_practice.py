@@ -35,4 +35,5 @@ PRACTICE = Practice(
     "If they say sunlight turns into sugar, ask them to name the two materials and the separate job of light.",
     "Show how carbon gets into a strawberry. Follow one carbon atom, then ask me what would happen without water.",
     "Roots take in water. Carbon dioxide enters the leaf from the air. Light provides the energy to make glucose from these materials. Oxygen is released.",
+    partial='“Light makes sugar.” Ask which input supplies the carbon atoms and which provides energy.',
 )

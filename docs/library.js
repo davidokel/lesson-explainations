@@ -74,48 +74,51 @@ function watch(l,version){
  document.title=l.title+' · Lesson Motion';
  main.innerHTML=`<div class="viewer ${l.year.endsWith('class')?'primary-view':'secondary-view'}"><a class="back" href="#home">${icon('back')}Lesson library</a>
  <div class="year">${l.subject} · ${l.year}</div><h1>${l.title}</h1>
- <video ${['heart','ridge','clues'].includes(file)?`poster="${file}.jpg"`:''} controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="captions.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
+ <video ${['heart','ridge','clues'].includes(file)?`poster="${file}.jpg"`:''} controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="lesson.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
  <div id="caption" hidden></div><div id="clue" hidden></div>
- <div class="tools" id="think" hidden><button class="button primary" id="answer">Show explanation</button><button class="button" id="hint">Give me a hint</button></div>
+ <div class="tools" id="think" hidden><strong id="prompt" role="status"></strong><button class="button primary" id="answer">Show explanation</button><button class="button" id="hint">Give me a hint</button></div>
  <div class="tools" ${steps.length?'':'hidden'}><select id="steps" aria-label="Jump to a step">${steps.map((s,j)=>`<option value="${j}">${j+1}. ${s.title}</option>`).join('')}</select>
  <button class="link" id="replay">Replay step</button></div>
  <div class="tools"><select aria-label="Playback speed" id="rate"><option value=".75">0.75× speed</option><option selected value="1">1× speed</option><option value="1.25">1.25× speed</option></select>
- ${steps.some(s=>s.stop!=null)?'<label><input type="checkbox" id="wait">Wait at questions</label>':''}
+ ${steps.some(s=>s.stop!=null)?'<label><input type="checkbox" id="wait" checked>Wait at questions</label>':''}
  ${steps.some(s=>s.phrases?.length)?'<label><input type="checkbox" id="dialogue">Show dialogue</label>':''}</div>
  <div class="tools"><a class="button primary" download href="${file}.mp4?save">${icon('down')}Download MP4</a><button class="button" id="share" hidden>Save to Photos</button>
  ${catalog[file]?`<a class="button" download href="${file}.zip">Offline pack</a>`:''}
  ${l.id==='lesson'?'<a class="button" href="particle-review.pdf">Worksheet &amp; answers</a>':''}</div>
  ${l.old.length?`<details ${file!==l.id?'open':''}><summary>Lesson versions</summary><select aria-label="Choose lesson version" id="version">${[[l.id,'Latest lesson · '+l.time],...l.old].map(([id,name])=>`<option value="${id}" ${id===file?'selected':''}>${name}</option>`).join('')}</select></details>`:''}
  <nav class="more"><a class="link" href="#${prev.id}">← ${prev.title}</a><a class="link" href="#${next.id}">${next.title} →</a></nav>
- ${data.support||''}${data.transcript||''}${data.practice||''}${l.id==='lesson'?'<div class="worksheet"><h2>Try the six questions</h2><img src="review-1.png" alt="Particle theory worksheet"><details><summary>Check answers</summary><img src="review-2.png" alt="Answers"></details></div>':''}
+ ${data.challenge||''}${data.support||''}${data.transcript||''}${data.practice||''}${l.id==='lesson'?'<div class="worksheet"><h2>Try the six questions</h2><img src="review-1.png" alt="Particle theory worksheet"><details><summary>Check answers</summary><img src="review-2.png" alt="Answers"></details></div>':''}
  </div>`;
  const el=id=>document.getElementById(id),v=main.querySelector('video');
+ startChallenge(main,v);
  let index=0,held=false;
  function jump(t){held=false;el('clue').hidden=true;v.currentTime=t;v.play().catch(()=>{})}
  function sync(){
  if(v.seeking||!steps.length)return;
  const t=v.currentTime;
  let current=steps.findIndex(s=>t<s.end);if(current<0)current=steps.length-1;
- if(current!==index){held=false;el('clue').hidden=true;index=current}
+ if(current!==index){el('hint').hidden=false;el('hint').textContent='Give me a hint';held=false;el('clue').hidden=true;index=current}
  const s=steps[index];
  if(document.activeElement!==el('steps'))el('steps').value=index;
  const thinking=s.stop!=null&&t>=s.stop;
  el('think').hidden=!thinking;
  if(!thinking){held=false;el('clue').hidden=true;el('hint').hidden=false;el('hint').textContent='Give me a hint'}
  if(thinking&&el('wait')?.checked&&!held){v.pause();held=true}
+ const prompt=held?'Paused. '+(s.prompt||'Explain your thinking aloud.'):'';
+ if(el('prompt').textContent!==prompt)el('prompt').textContent=prompt;
  const line=el('dialogue')?.checked&&s.phrases?.find(([a,b])=>t>=a&&t<b);
  el('caption').hidden=!line;
  if(line)el('caption').textContent=s.speaker+' · '+line[2]
  }
- main.querySelectorAll('[data-revisit]').forEach(btn=>btn.onclick=()=>{v.scrollIntoView({block:"center"});jump(steps[+btn.dataset.revisit].start+.01)});
+ bindReplays(main,v,steps,jump);
  v.ontimeupdate=v.onseeked=sync;
  v.onplay=()=>{if(held&&!v.seeking)jump(steps[index].end+.01)};
- el('hint').onclick=()=>{v.pause();held=true;const next=!el('clue').hidden&&steps[index].followup;el('clue').hidden=false;el('clue').textContent=next||steps[index].hint;el('hint').hidden=!!next||!steps[index].followup;el('hint').textContent='Another hint'};
+ el('hint').onclick=()=>{v.pause();held=true;const next=!el('clue').hidden&&steps[index].followup;el('clue').hidden=false;el('clue').textContent=next||steps[index].hint;el('hint').hidden=!!next||!steps[index].followup;el('hint').textContent='Another hint';sync()};
  el('answer').onclick=()=>jump(steps[index].end+.01);
  el('steps').onchange=e=>{jump(steps[+e.target.value].start+.01);e.target.blur()};
  el('replay').onclick=()=>jump(steps[index].start+.01);
  el('rate').onchange=e=>v.playbackRate=+e.target.value;
- if(el('wait'))el('wait').onchange=sync;
+ if(el('wait'))el('wait').onchange=()=>held&&!el('wait').checked?jump(steps[index].end+.01):sync();
  if(el('dialogue'))el('dialogue').onchange=sync;
  if(el('version'))el('version').onchange=e=>location.hash=l.id+'/'+e.target.value;
  const share=el('share');

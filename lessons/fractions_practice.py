@@ -35,4 +35,5 @@ PRACTICE = Practice(
     "If they count pieces alone, ask whether the pieces are equal and the whole stayed the same.",
     "Show equivalent fractions with a folded ribbon. Ask me to predict before making each fold.",
     "When each piece is split equally, both counts grow in the same proportion. Two quarters still cover the same amount as one half of the same whole.",
+    partial='“Two quarters and one half are equal, so I get the same amount.” Ask what happens when one bar is twice as big as the other.',
 )

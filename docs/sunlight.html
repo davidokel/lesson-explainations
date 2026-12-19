@@ -16,6 +16,7 @@ button:disabled{opacity:.5}
 button:focus-visible{outline:3px solid #aff1d5}
 nav{margin:16px 0;justify-content:flex-start}
 aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#prompt{display:block;margin-bottom:5px}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
@@ -31,7 +32,9 @@ li+li{margin-top:24px}
 summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
 li details p{margin:0}
 #chapters{max-width:100%}
+.answerkey{display:none}
 @media print{
+ .answerkey{display:block;break-before:page} .days details{display:none}
  body{background:white;color:black;padding:0}
  body>*:not(article),article button,summary{display:none}
  #practice{margin:0;padding:0;border:none}
@@ -40,13 +43,38 @@ li details p{margin:0}
  li{break-inside:avoid}
  details p{font-style:italic}
 }
-</style>
+.challenge {margin:24px auto;padding:clamp(16px,3vw,30px);border-radius:20px;background:#eef6f7;color:#122e43;max-width:820px;line-height:1.5;text-align:left}
+.challenge small{color:#245d65;font:bold 13px system-ui;letter-spacing:.1em}
+.challenge h2,.challenge h3{color:#122e43;margin:.35em 0 .6em}
+.challenge svg{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:14px}
+.challenge p{margin:10px 0}
+.challenge .question{font-size:1.12em;font-weight:650}
+.challenge .options{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.challenge button{font:600 16px/1.35 system-ui;background:white;color:#153950;border:2px solid #99b7bf;border-radius:12px;min-height:46px;padding:11px 14px}
+.challenge .pick{flex:1 1 170px;text-align:left}
+.challenge .pick[aria-pressed=true]{background:#134d63;color:white;border-color:#134d63;box-shadow:inset 5px 0 #ffd063}
+.challenge button:focus-visible{outline:3px solid #ae5216;outline-offset:3px}
+.challenge .result{margin-top:16px}
+.challenge .result [role=status]{padding:12px 14px;background:white;border-left:5px solid #168378;border-radius:6px}
+.challenge .result h3{margin-top:20px}
+.challenge .result summary{color:#075e64;padding:12px 0}
+.challenge .restart{border:none;background:transparent;text-decoration:underline}
+.challenge [hidden]{display:none!important}
+@media print{.challenge{display:none}}
+</style><style>@media screen{
+ body{background:#0a1927;color:#f5fcff}
+ small,a,summary,.days h3,#clue,#speech{color:#ffda76}
+ aside,.days section,.adult{background:color-mix(in srgb,#f5fcff 8%,#0a1927);border-radius:6px}
+ button,select,video{border-radius:6px}
+ #answer{background:#ffda76;color:#142338}
+ }</style>
 <header><small>LESSON MOTION</small><small id="progress"></small></header>
 <h1 id="heading"></h1>
 <video id="movie" playsinline controls preload="metadata" src="sunlight.mp4"></video>
 <p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
-  Take your time. Try explaining your answer out loud.
+  <strong id="prompt"></strong>
+  Paused. Make a prediction and explain the evidence.
   <div id="clue" hidden></div>
 </aside>
 <nav>
@@ -57,29 +85,85 @@ li details p{margin:0}
 </nav>
 <footer>
 <label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
-<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="sunlight.mp4">Download MP4</a>
 </footer>
 <label>Replay a step <select id="chapters"></select></label>
-<article id="practice"><small>AFTER THE LESSON</small>
+<section class="challenge" aria-labelledby="case-title">
+<small>AFTER WATCHING</small><h2 id="case-title">Try a new case</h2>
+<svg aria-hidden="true" viewBox="0 0 340 142" width="510" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="case-bg" x2="0.6" y2="1"><stop stop-color="#21485a"/><stop offset="1" stop-color="#112539"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#73bdca"/><stop offset=".33" stop-color="#ddf7f4"/><stop offset="1" stop-color="#5486a0"/></linearGradient></defs>
+<rect width="340" height="142" fill="url(#case-bg)"/>
+<g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="600" font-size="15"><text x="79" y="29">Tagged carbon</text><text x="263" y="29">Tomato sugar?</text><circle cx="79" cy="81" r="22" fill="#ffcb59"/><circle cx="47" cy="81" r="18" fill="#ef806c"/><circle cx="111" cy="81" r="18" fill="#ef806c"/><g fill="#122b42"><text x="47" y="86">O</text><text x="79" y="86">C</text><text x="111" y="86">O</text></g><path d="M148 81H203" stroke="#fff" stroke-dasharray="4 6" stroke-width="3"/><circle cx="262" cy="85" r="36" fill="#dc503f"/><ellipse cx="250" cy="76" rx="19" ry="21" fill="#f46f58"/><path d="M261 54l-13 -13 6 13 -22 1 21 6 -8 13 20 -12 22 5 -10 -10 11 -9 -21 5 4 -16Z" fill="#92d691"/></g></svg><p class="question">In a greenhouse, scientists put a harmless tag on some carbon atoms in carbon dioxide. The tag stays with each carbon atom. Could a tag end up in the sugar in a ripe tomato?</p>
+<p>Give a reason aloud, then choose.</p>
+<div class="options"><button type="button" class="pick" aria-pressed="false" data-pick="0">Yes, in the fruit</button><p hidden data-feedback="0">Yes. When the plant makes sugar, the carbon atoms can become part of that sugar.</p><button type="button" class="pick" aria-pressed="false" data-pick="1">No, it stays in the air</button><p hidden data-feedback="1">The gas can enter through tiny openings in leaves. Its atoms can be rearranged into different molecules.</p></div>
+<div class="result" hidden><p role="status"></p><p>Trace one tagged carbon atom. Carbon dioxide enters the leaf. The plant uses light energy to make sugar from carbon dioxide and water. Sugar can travel from the leaf to the fruit.</p>
+<button type="button" class="revisit" data-revisit="7">Watch the example again</button>
+<h3>Now try without choices</h3><p>The greenhouse runs out of usable carbon dioxide. Could extra water replace it? Explain using the atoms the plant needs.</p>
+<details><summary>Check my explanation</summary><p>No. Water supplies hydrogen and oxygen, but no carbon. The plant needs carbon for new sugar.</p></details>
+<button type="button" class="restart">Try again</button></div></section><section class="coaching"><h3>What would you like to practise?</h3><details><summary>Where does the carbon come from?</summary><p>Imagine labelling a carbon atom in the air. How could it end up in a tomato?</p><button type="button" data-revisit="4">Replay A doorway in the leaf</button></details><details><summary>What job does light do?</summary><p>Point to the two materials and the energy source. Explain why the lamp alone cannot make sugar.</p><button type="button" data-revisit="7">Replay Two materials and one energy source</button></details></section><details class="transcript"><summary>Read the transcript</summary><p><b>Learner</b> This tomato tastes sweet. But all I gave the plant was water! Where did the sugar come from?</p><p><b>Teacher</b> Did the roots collect sugar from the soil? Or did the plant make it? Pick one and say why.</p><p><b>Teacher</b> The plant makes its own sugar. Watch the blue water enter the roots. It travels up tiny tubes in the stem, all the way to a leaf. Water is one of the ingredients.</p><p><b>Learner</b> Hang on. Sugar contains carbon. There&#x27;s no carbon in water. Where does the plant get it?</p><p><b>Teacher</b> Let&#x27;s zoom in under the leaf. See that tiny opening? It&#x27;s called a stoma. Carbon dioxide gas from the air slips through. That&#x27;s where the carbon comes from.</p><p><b>Learner</b> So the leaf has water and carbon dioxide. Does sunlight bring another ingredient, or does it supply energy?</p><p><b>Teacher</b> Light supplies energy. Inside a leaf cell are tiny green structures called chloroplasts. A green pigment inside them, called chlorophyll, captures light energy.</p><p><b>Teacher</b> Watch the blue water and purple carbon dioxide. Using energy from light, the plant rearranges atoms from these materials to make a sugar called glucose. Oxygen is released too. This is a simplified model.</p><p><b>Teacher</b> That process is called photosynthesis. The plant can use the sugar to grow. It can also transport sugar from the leaf to the fruit. That&#x27;s why our tomato tastes sweet.</p><p><b>Learner</b> What if I switch off the only light? There&#x27;s still water and carbon dioxide. Can photosynthesis keep going in the dark? Why?</p><p><b>Teacher</b> No. Both materials are still here, but there&#x27;s no light energy to drive the change. The plant can still use sugar it made earlier.</p><p><b>Teacher</b> The light is back. We have water. Which gas must enter the leaf? And what does it supply?</p><p><b>Teacher</b> Carbon dioxide supplies carbon. Water and carbon dioxide are the materials. Light supplies the energy. The products are glucose and oxygen.</p><p><b>Teacher</b> Here&#x27;s a pond plant. It has light and water, but no carbon dioxide it can use. Could a brighter lamp alone keep photosynthesis going? Explain.</p><p><b>Teacher</b> No. More light can supply more energy, but it can&#x27;t supply carbon. Now let&#x27;s put carbon dioxide back. With both materials and light, the plant can make sugar again.</p><p><b>Learner</b> I&#x27;ve got it! Water and carbon dioxide give the plant the materials. Light gives it energy to make sugar. And the roots didn&#x27;t dig up a single spoonful!</p></details><article id="practice"><small>AFTER THE LESSON</small>
 <h2>Can you explain it without notes?</h2>
 <p>Explain how water, carbon dioxide and light work together to make sugar.</p><p>Try each question aloud before opening the answer.</p>
 <div class="days"><section><h3>Tomorrow</h3><ol><li>What travels from the roots to a leaf, and why is it needed?<details><summary>Check the reasoning</summary><p>Water travels up the stem. It supplies some of the material for making sugar.</p></details></li><li>Where did the carbon in an apple’s sugar come from?<details><summary>Check the reasoning</summary><p>Carbon dioxide in the air enters leaves through tiny pores. The plant uses that carbon to make sugar.</p></details></li><li>Could a brighter lamp replace missing water? Why?<details><summary>Check the reasoning</summary><p>No. Light supplies energy. Water supplies material. Increasing one cannot replace the other.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>A seedling gains dry mass, the mass left after water is removed. Did it collect all that mass from the soil?<details><summary>Check the reasoning</summary><p>No. Much of its dry mass comes from carbon in carbon dioxide. Roots also take in water and minerals.</p></details></li><li>A gardener adds water and keeps a plant in darkness. How could it stay alive for a while?<details><summary>Check the reasoning</summary><p>Photosynthesis needs light. The plant can still release energy from stored sugar by respiration.</p></details></li><li>Design a test of whether light affects a pond plant’s oxygen production.<details><summary>Check the reasoning</summary><p>Compare the same plant at two light levels for equal times. Keep temperature and available carbon dioxide steady. Measure oxygen collected. Repeat. If light was limiting, more light should increase oxygen production.</p></details></li></ol></section></div>
-<details class="adult"><summary>Parent guide</summary>
+<div class="answerkey"><h2>Answer guide</h2><h3>Tomorrow</h3><ol><li>Water travels up the stem. It supplies some of the material for making sugar.</li><li>Carbon dioxide in the air enters leaves through tiny pores. The plant uses that carbon to make sugar.</li><li>No. Light supplies energy. Water supplies material. Increasing one cannot replace the other.</li></ol><h3>Next week</h3><ol><li>No. Much of its dry mass comes from carbon in carbon dioxide. Roots also take in water and minerals.</li><li>Photosynthesis needs light. The plant can still release energy from stored sugar by respiration.</li><li>Compare the same plant at two light levels for equal times. Keep temperature and available carbon dioxide steady. Measure oxygen collected. Repeat. If light was limiting, more light should increase oxygen production.</li></ol></div><details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>Roots take in water. Carbon dioxide enters the leaf from the air. Light provides the energy to make glucose from these materials. Oxygen is released.</p>
-<h3>Listen for this mistake</h3><p>If they say sunlight turns into sugar, ask them to name the two materials and the separate job of light.</p>
+<h3>Almost there</h3><p>“Light makes sugar.” Ask which input supplies the carbon atoms and which provides energy.</p><h3>Listen for this mistake</h3><p>If they say sunlight turns into sugar, ask them to name the two materials and the separate job of light.</p>
 <h3>If they get stuck, ask Codex</h3><p>Show how carbon gets into a strawberry. Follow one carbon atom, then ask me what would happen without water.</p></details>
 <p><a href="https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/science/" rel="noreferrer">Junior Cycle Science · Biological World 7</a></p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>
 <script>
-const steps=[{"start": 0.0, "end": 6.333333333333333, "stop": null, "title": "A sweet mystery", "hint": "", "speaker": "Learner", "phrases": [[0.25, 5.562, "This tomato tastes sweet. But all I gave the plant was water! Where did the sugar come from?"]]}, {"start": 6.333333333333333, "end": 16.083333333333332, "stop": 12.083333333333332, "title": "Where did the sugar come from?", "hint": "Think about what the roots take in when you water a plant.", "speaker": "Teacher", "phrases": [[6.583333333333333, 11.831333333333333, "Did the roots collect sugar from the soil? Or did the plant make it? Pick one and say why."]]}, {"start": 16.083333333333332, "end": 26.958333333333332, "stop": null, "title": "Follow the water", "hint": "", "speaker": "Teacher", "phrases": [[16.333333333333332, 18.146666666666665, "The plant makes its own sugar."], [18.266666666666666, 20.186666666666667, "Watch the blue water enter the roots."], [20.306666666666665, 26.194666666666663, "It travels up tiny tubes in the stem, all the way to a leaf. Water is one of the ingredients."]]}, {"start": 26.958333333333332, "end": 32.958333333333336, "stop": null, "title": "What else goes in?", "hint": "", "speaker": "Learner", "phrases": [[27.208333333333332, 32.20033333333333, "Hang on. Sugar contains carbon. There's no carbon in water. Where does the plant get it?"]]}, {"start": 32.958333333333336, "end": 43.333333333333336, "stop": null, "title": "A doorway in the leaf", "hint": "", "speaker": "Teacher", "phrases": [[33.208333333333336, 37.70966666666667, "Let's zoom in under the leaf. See that tiny opening? It's called a stoma."], [37.82966666666667, 42.56566666666667, "Carbon dioxide gas from the air slips through. That's where the carbon comes from."]]}, {"start": 43.333333333333336, "end": 54.708333333333336, "stop": 50.708333333333336, "title": "What does light bring?", "hint": "Think about what a solar panel gets from the sun.", "speaker": "Learner", "phrases": [[43.583333333333336, 50.431333333333335, "So the leaf has water and carbon dioxide. Does sunlight bring another ingredient, or does it supply energy?"]]}, {"start": 54.708333333333336, "end": 65.95833333333333, "stop": null, "title": "Inside a leaf cell", "hint": "", "speaker": "Teacher", "phrases": [[54.958333333333336, 60.73966666666667, "Light supplies energy. Inside a leaf cell are tiny green structures called chloroplasts."], [60.85966666666667, 65.169, "A green pigment inside them, called chlorophyll, captures light energy."]]}, {"start": 65.95833333333333, "end": 80.625, "stop": null, "title": "Two materials and one energy source", "hint": "", "speaker": "Teacher", "phrases": [[66.20833333333333, 69.323, "Watch the blue water and purple carbon dioxide."], [69.443, 76.26966666666667, "Using energy from light, the plant rearranges atoms from these materials to make a sugar called glucose."], [76.38966666666666, 79.86699999999999, "Oxygen is released too. This is a simplified model."]]}, {"start": 80.625, "end": 91.95833333333333, "stop": null, "title": "Photosynthesis", "hint": "", "speaker": "Teacher", "phrases": [[80.875, 85.71766666666667, "That process is called photosynthesis. The plant can use the sugar to grow."], [85.83766666666666, 91.19233333333334, "It can also transport sugar from the leaf to the fruit. That's why our tomato tastes sweet."]]}, {"start": 91.95833333333333, "end": 105.20833333333333, "stop": 100.20833333333333, "title": "The only lamp goes out", "hint": "Which job was the lamp doing?", "speaker": "Learner", "phrases": [[92.20833333333333, 99.95233333333333, "What if I switch off the only light? There's still water and carbon dioxide. Can photosynthesis keep going in the dark? Why?"]]}, {"start": 105.20833333333333, "end": 114.45833333333333, "stop": null, "title": "What is missing?", "hint": "", "speaker": "Teacher", "phrases": [[105.45833333333333, 113.67166666666667, "No. Both materials are still here, but there's no light energy to drive the change. The plant can still use sugar it made earlier."]]}, {"start": 114.45833333333333, "end": 124.41666666666667, "stop": 120.41666666666667, "title": "Rebuild the recipe", "hint": "What does sugar contain that water doesn't?", "speaker": "Teacher", "phrases": [[114.70833333333333, 120.127, "The light is back. We have water. Which gas must enter the leaf? And what does it supply?"]]}, {"start": 124.41666666666667, "end": 137.41666666666666, "stop": null, "title": "Read the word equation", "hint": "", "speaker": "Teacher", "phrases": [[124.66666666666667, 132.13333333333333, "Carbon dioxide supplies carbon. Water and carbon dioxide are the materials. Light supplies the energy."], [132.25333333333333, 134.42933333333335, "The products are glucose and oxygen."]]}, {"start": 137.41666666666666, "end": 152.58333333333334, "stop": 147.58333333333334, "title": "Would a brighter lamp help?", "hint": "Which job can the lamp do? Which job needs a material?", "speaker": "Teacher", "phrases": [[137.66666666666666, 147.33066666666664, "Here's a pond plant. It has light and water, but no carbon dioxide it can use. Could a brighter lamp alone keep photosynthesis going? Explain."]]}, {"start": 152.58333333333334, "end": 164.29166666666666, "stop": null, "title": "Energy cannot replace carbon", "hint": "", "speaker": "Teacher", "phrases": [[152.83333333333334, 157.05733333333333, "No. More light can supply more energy, but it can't supply carbon."], [157.17733333333334, 163.53466666666668, "Now let's put carbon dioxide back. With both materials and light, the plant can make sugar again."]]}, {"start": 164.29166666666666, "end": 174.41666666666666, "stop": null, "title": "Mystery solved!", "hint": "", "speaker": "Learner", "phrases": [[164.54166666666666, 173.62966666666665, "I've got it! Water and carbon dioxide give the plant the materials. Light gives it energy to make sugar. And the roots didn't dig up a single spoonful!"]]}];
+const steps=[{"start": 0.0, "end": 6.333333333333333, "stop": null, "title": "A sweet mystery", "hint": "", "speaker": "Learner", "phrases": [[0.25, 5.562, "This tomato tastes sweet. But all I gave the plant was water! Where did the sugar come from?"]]}, {"start": 6.333333333333333, "end": 16.083333333333332, "stop": 12.083333333333332, "title": "Where did the sugar come from?", "hint": "Think about what the roots take in when you water a plant.", "speaker": "Teacher", "phrases": [[6.583333333333333, 11.831333333333333, "Did the roots collect sugar from the soil? Or did the plant make it? Pick one and say why."]], "followup": "Water enters through the roots. What else reaches the plant through the leaves?", "prompt": "Did the roots collect sugar or did the plant make it? Why?"}, {"start": 16.083333333333332, "end": 26.958333333333332, "stop": null, "title": "Follow the water", "hint": "", "speaker": "Teacher", "phrases": [[16.333333333333332, 18.146666666666665, "The plant makes its own sugar."], [18.266666666666666, 20.186666666666667, "Watch the blue water enter the roots."], [20.306666666666665, 26.194666666666663, "It travels up tiny tubes in the stem, all the way to a leaf. Water is one of the ingredients."]]}, {"start": 26.958333333333332, "end": 32.958333333333336, "stop": null, "title": "What else goes in?", "hint": "", "speaker": "Learner", "phrases": [[27.208333333333332, 32.20033333333333, "Hang on. Sugar contains carbon. There's no carbon in water. Where does the plant get it?"]]}, {"start": 32.958333333333336, "end": 43.333333333333336, "stop": null, "title": "A doorway in the leaf", "hint": "", "speaker": "Teacher", "phrases": [[33.208333333333336, 37.70966666666667, "Let's zoom in under the leaf. See that tiny opening? It's called a stoma."], [37.82966666666667, 42.56566666666667, "Carbon dioxide gas from the air slips through. That's where the carbon comes from."]]}, {"start": 43.333333333333336, "end": 54.708333333333336, "stop": 50.708333333333336, "title": "What does light bring?", "hint": "Think about what a solar panel gets from the sun.", "speaker": "Learner", "phrases": [[43.583333333333336, 50.431333333333335, "So the leaf has water and carbon dioxide. Does sunlight bring another ingredient, or does it supply energy?"]], "followup": "Does a solar panel collect pieces of the sun, or use something carried by the light?", "prompt": "Does sunlight supply another material or energy?"}, {"start": 54.708333333333336, "end": 65.95833333333333, "stop": null, "title": "Inside a leaf cell", "hint": "", "speaker": "Teacher", "phrases": [[54.958333333333336, 60.73966666666667, "Light supplies energy. Inside a leaf cell are tiny green structures called chloroplasts."], [60.85966666666667, 65.169, "A green pigment inside them, called chlorophyll, captures light energy."]]}, {"start": 65.95833333333333, "end": 80.625, "stop": null, "title": "Two materials and one energy source", "hint": "", "speaker": "Teacher", "phrases": [[66.20833333333333, 69.323, "Watch the blue water and purple carbon dioxide."], [69.443, 76.26966666666667, "Using energy from light, the plant rearranges atoms from these materials to make a sugar called glucose."], [76.38966666666666, 79.86699999999999, "Oxygen is released too. This is a simplified model."]]}, {"start": 80.625, "end": 91.95833333333333, "stop": null, "title": "Photosynthesis", "hint": "", "speaker": "Teacher", "phrases": [[80.875, 85.71766666666667, "That process is called photosynthesis. The plant can use the sugar to grow."], [85.83766666666666, 91.19233333333334, "It can also transport sugar from the leaf to the fruit. That's why our tomato tastes sweet."]]}, {"start": 91.95833333333333, "end": 105.20833333333333, "stop": 100.20833333333333, "title": "The only lamp goes out", "hint": "Which job was the lamp doing?", "speaker": "Learner", "phrases": [[92.20833333333333, 99.95233333333333, "What if I switch off the only light? There's still water and carbon dioxide. Can photosynthesis keep going in the dark? Why?"]], "followup": "You still have both materials. What powered the process of joining them into sugar?", "prompt": "The only light goes off. Can photosynthesis continue? Explain."}, {"start": 105.20833333333333, "end": 114.45833333333333, "stop": null, "title": "What is missing?", "hint": "", "speaker": "Teacher", "phrases": [[105.45833333333333, 113.67166666666667, "No. Both materials are still here, but there's no light energy to drive the change. The plant can still use sugar it made earlier."]]}, {"start": 114.45833333333333, "end": 124.41666666666667, "stop": 120.41666666666667, "title": "Rebuild the recipe", "hint": "What does sugar contain that water doesn't?", "speaker": "Teacher", "phrases": [[114.70833333333333, 120.127, "The light is back. We have water. Which gas must enter the leaf? And what does it supply?"]], "followup": "Look for the gas whose name includes the atom that water cannot supply.", "prompt": "Which gas must enter the leaf, and what does it supply?"}, {"start": 124.41666666666667, "end": 137.41666666666666, "stop": null, "title": "Read the word equation", "hint": "", "speaker": "Teacher", "phrases": [[124.66666666666667, 132.13333333333333, "Carbon dioxide supplies carbon. Water and carbon dioxide are the materials. Light supplies the energy."], [132.25333333333333, 134.42933333333335, "The products are glucose and oxygen."]]}, {"start": 137.41666666666666, "end": 152.58333333333334, "stop": 147.58333333333334, "title": "Would a brighter lamp help?", "hint": "Which job can the lamp do? Which job needs a material?", "speaker": "Teacher", "phrases": [[137.66666666666666, 147.33066666666664, "Here's a pond plant. It has light and water, but no carbon dioxide it can use. Could a brighter lamp alone keep photosynthesis going? Explain."]], "followup": "Imagine building sugar one atom at a time. Which input would have to provide the carbon?", "prompt": "There is no usable carbon dioxide. Could a brighter lamp alone help? Why?"}, {"start": 152.58333333333334, "end": 164.29166666666666, "stop": null, "title": "Energy cannot replace carbon", "hint": "", "speaker": "Teacher", "phrases": [[152.83333333333334, 157.05733333333333, "No. More light can supply more energy, but it can't supply carbon."], [157.17733333333334, 163.53466666666668, "Now let's put carbon dioxide back. With both materials and light, the plant can make sugar again."]]}, {"start": 164.29166666666666, "end": 174.41666666666666, "stop": null, "title": "Mystery solved!", "hint": "", "speaker": "Learner", "phrases": [[164.54166666666666, 173.62966666666665, "I've got it! Water and carbon dioxide give the plant the materials. Light gives it energy to make sugar. And the roots didn't dig up a single spoonful!"]]}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
 steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
 el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
 el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
 el("showSpeech").onchange=update;
+function startChallenge(parent,video){
+  const box=parent.querySelector('.challenge');
+  if(!box)return;
+  const result=box.querySelector('.result'), status=result.querySelector('[role=status]');
+  const choices=box.querySelectorAll('.pick'), reasoning=result.querySelector('details');
+  function select(pick){
+    video.pause();
+    reasoning.open=false;
+    for(const button of choices)button.setAttribute('aria-pressed',String(button===pick));
+    result.hidden=!pick;
+    status.textContent=pick?pick.nextElementSibling.textContent:'';
+    if(!pick)choices[0].focus();
+  }
+  for(const button of choices)button.onclick=()=>select(button);
+  box.querySelector('.restart').onclick=()=>select(null);
+}
+
+// A coaching replay stops after its example. Scrubbing elsewhere cancels the return.
+function bindReplays(parent,video,steps,playFrom){
+  let active=null;
+  for(const button of parent.querySelectorAll('[data-revisit]')){
+    button.onclick=()=>{
+      const step=steps[Number(button.dataset.revisit)];
+      active={button,step};
+      video.scrollIntoView({block:'center'});
+      playFrom(step.start+.01);
+    };
+  }
+  video.addEventListener('seeking',()=>{
+    if(active&&(video.currentTime<active.step.start-.05||video.currentTime>=active.step.end))active=null;
+  });
+  video.addEventListener('timeupdate',()=>{
+    if(!active||!video.isConnected||video.seeking||video.currentTime<active.step.end-.04)return;
+    const {button}=active;
+    active=null;
+    video.pause();
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:'center'});
+  });
+}
+
+startChallenge(document,movie);
+bindReplays(document,movie,steps,go);
 let printClosed=[];
 window.addEventListener("beforeprint",()=>{
   printClosed=Array.from(document.querySelectorAll("details:not([open])"));
@@ -89,7 +173,7 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
-  if(!value)hintOpen=false;
+  if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -101,6 +185,7 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(el("prompt").textContent!==(step.prompt||""))el("prompt").textContent=step.prompt||"";
   if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
   const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
   el("speech").hidden=!el("showSpeech").checked;
@@ -122,11 +207,12 @@ function go(t){
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{const next=hintOpen&&steps[index].followup;hintOpen=true;movie.pause();hold(true);el("clue").textContent=next||steps[index].hint;el("clue").hidden=false;
+el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another hint"};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);
-el("auto").onchange=update;
+el("auto").onchange=()=>{if(held&&!el("auto").checked)go(steps[index].end+.01);else update()};
 el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
 movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
 movie.addEventListener("timeupdate",update);

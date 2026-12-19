@@ -19,7 +19,7 @@ The example is an excerpt. For a full lesson include `practice` with goal,
 course, url, tomorrow, next_week, mistake, retry, partial and model_answer. Each day
 has three [question, reasoned answer] pairs. Add `coaching` as a list of
 [difficulty, zero-based demonstration index, fresh task]. Put ` | ` between
-speech beats. Use title if the heading is absent, think for a 3–5 second
+speech beats. Use title if the heading is absent, prompt for the short on-screen question, think for a 3–5 second
 pause and pronunciations for spoken substitutions. Review content and
 readability instead of counting the number of effects.
 
@@ -101,3 +101,28 @@ legibility, transitions and first/middle/last poses at 390 px. A failed
 prototype stays private until corrected. Update this short reference only
 when the public interface changes. Require passing tests and human or
 agent visual review before recommending a component. Never auto-publish.
+
+### A check after watching
+
+Include a `challenge` inside `practice` for a new lesson. The same fields work
+as a dictionary in Python. A lesson-specific illustration is optional. Use
+a registered name in challenge_art.py only when the exact picture fits.
+
+```json
+{
+  "question": "A character says the room was an oven. What does this suggest?",
+  "choices": [
+    ["It felt very hot", "Yes. You used what you know about an oven to imagine the room."],
+    ["It was a kitchen", "An oven might be in a kitchen. But the writer compared the entire room to an oven."]
+  ],
+  "compare": "A metaphor borrows a feature. Here the clue is heat. The words do not tell us the room’s purpose.",
+  "transfer": "The playground was a freezer. What does the comparison help you imagine?",
+  "reasoning": "It felt very cold. A freezer is cold, and the writer carries that idea across to the playground.",
+  "replay": 0
+}
+```
+
+Point replay to the zero-based worked example. The player asks for a reason
+before selection and reveals the second answer only on request. It records
+nothing. Rebuild existing public teaching aids with `python refresh_players.py`
+only after reviewing the chapter timings and examples in cases.py.

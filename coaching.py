@@ -29,12 +29,12 @@ DEMOS = {
         ),
         (
             "How rising rock can melt",
-            7,
+            8,
             "Trace the marked rock upwards. Explain how the weight above it changes, then explain the melting without adding heat.",
         ),
         (
             "Where volcanoes form near a sinking plate",
-            15,
+            16,
             "Draw the ocean to the left. Mark where water is released and where magma forms. Reverse your drawing and try again.",
         ),
     ],
@@ -56,3 +56,73 @@ DEMOS = {
         ),
     ],
 }
+
+DEMOS.update(
+    {
+        "fractions": [
+            (
+                "What makes a fair half?",
+                2,
+                "Draw a rectangle and split it into two unequal parts. Move the cut until each person gets the same amount.",
+            ),
+            (
+                "Why can two names mean the same share?",
+                6,
+                "Fold a page in half, then in half again. Point to one half after unfolding it. How many quarters are there in that half?",
+            ),
+        ],
+        "diffusion": [
+            (
+                "What makes a particle turn?",
+                4,
+                "Trace one particle. Would it have to know which side has less dye to change direction?",
+            ),
+            (
+                "How do I find net movement?",
+                11,
+                "Draw five arrows to the left and three to the right. Cross out pairs going opposite ways. What remains?",
+            ),
+            (
+                "Does an even colour mean no movement?",
+                17,
+                "Move one counter each way between two equal groups. What changed and what stayed the same?",
+            ),
+        ],
+        "sunlight": [
+            (
+                "Where does the carbon come from?",
+                4,
+                "Imagine labelling a carbon atom in the air. How could it end up in a tomato?",
+            ),
+            (
+                "What job does light do?",
+                7,
+                "Point to the two materials and the energy source. Explain why the lamp alone cannot make sugar.",
+            ),
+        ],
+        "volcanoes": [
+            (
+                "How can rock melt as it rises?",
+                4,
+                "Trace the rock upwards. What happens to the weight pressing on it?",
+            ),
+            (
+                "Why inland from the trench?",
+                11,
+                "Follow the slab down to where it releases water. Point to the mantle above it.",
+            ),
+        ],
+        "lesson": [
+            (
+                "Where did the drops come from?",
+                4,
+                "Imagine a dry, empty metal bowl chilled in the fridge. What could supply drops on the outside?",
+            ),
+            (
+                "What changes when a gas is squeezed?",
+                2,
+                "Draw the same ten gas particles before and after a piston moves in. Which distance changes?",
+            ),
+        ],
+    }
+)

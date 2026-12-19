@@ -16,6 +16,7 @@ button:disabled{opacity:.5}
 button:focus-visible{outline:3px solid #aff1d5}
 nav{margin:16px 0;justify-content:flex-start}
 aside{background:#222b52;border-radius:12px;padding:16px;margin:12px 0}
+#prompt{display:block;margin-bottom:5px}
 #clue{margin-top:10px;color:#aff1d5}
 footer{margin:20px 0;font-size:15px}
 input{width:19px;height:19px;vertical-align:middle}
@@ -31,7 +32,9 @@ li+li{margin-top:24px}
 summary{cursor:pointer;color:#a6f4db;font-weight:650;padding:8px 0}
 li details p{margin:0}
 #chapters{max-width:100%}
+.answerkey{display:none}
 @media print{
+ .answerkey{display:block;break-before:page} .days details{display:none}
  body{background:white;color:black;padding:0}
  body>*:not(article),article button,summary{display:none}
  #practice{margin:0;padding:0;border:none}
@@ -40,13 +43,38 @@ li details p{margin:0}
  li{break-inside:avoid}
  details p{font-style:italic}
 }
-</style>
+.challenge {margin:24px auto;padding:clamp(16px,3vw,30px);border-radius:20px;background:#eef6f7;color:#122e43;max-width:820px;line-height:1.5;text-align:left}
+.challenge small{color:#245d65;font:bold 13px system-ui;letter-spacing:.1em}
+.challenge h2,.challenge h3{color:#122e43;margin:.35em 0 .6em}
+.challenge svg{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:14px}
+.challenge p{margin:10px 0}
+.challenge .question{font-size:1.12em;font-weight:650}
+.challenge .options{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.challenge button{font:600 16px/1.35 system-ui;background:white;color:#153950;border:2px solid #99b7bf;border-radius:12px;min-height:46px;padding:11px 14px}
+.challenge .pick{flex:1 1 170px;text-align:left}
+.challenge .pick[aria-pressed=true]{background:#134d63;color:white;border-color:#134d63;box-shadow:inset 5px 0 #ffd063}
+.challenge button:focus-visible{outline:3px solid #ae5216;outline-offset:3px}
+.challenge .result{margin-top:16px}
+.challenge .result [role=status]{padding:12px 14px;background:white;border-left:5px solid #168378;border-radius:6px}
+.challenge .result h3{margin-top:20px}
+.challenge .result summary{color:#075e64;padding:12px 0}
+.challenge .restart{border:none;background:transparent;text-decoration:underline}
+.challenge [hidden]{display:none!important}
+@media print{.challenge{display:none}}
+</style><style>@media screen{
+ body{background:#0a1927;color:#f5fcff}
+ small,a,summary,.days h3,#clue,#speech{color:#ffda76}
+ aside,.days section,.adult{background:color-mix(in srgb,#f5fcff 8%,#0a1927);border-radius:6px}
+ button,select,video{border-radius:6px}
+ #answer{background:#ffda76;color:#142338}
+ }</style>
 <header><small>LESSON MOTION</small><small id="progress"></small></header>
 <h1 id="heading"></h1>
 <video id="movie" playsinline controls preload="metadata" src="volcanoes.mp4"></video>
 <p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
-  Take your time. Try explaining your answer out loud.
+  <strong id="prompt"></strong>
+  Paused. Make a prediction and explain the evidence.
   <div id="clue" hidden></div>
 </aside>
 <nav>
@@ -57,29 +85,85 @@ li details p{margin:0}
 </nav>
 <footer>
 <label id="speechChoice"><input type="checkbox" id="showSpeech"> Show dialogue</label>
-<label><input id="auto" type="checkbox"> Wait for me at questions</label>
+<label><input id="auto" type="checkbox" checked> Wait for me at questions</label>
 <select aria-label="Playback speed" id="speed"><option value=".75">0.75×</option><option selected value="1">1× speed</option><option value="1.25">1.25×</option></select>
 <a download href="volcanoes.mp4">Download MP4</a>
 </footer>
 <label>Replay a step <select id="chapters"></select></label>
-<article id="practice"><small>AFTER THE LESSON</small>
+<section class="challenge" aria-labelledby="case-title">
+<small>AFTER WATCHING</small><h2 id="case-title">Try a new case</h2>
+<svg aria-hidden="true" viewBox="0 0 340 142" width="510" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="case-bg" x2="0.6" y2="1"><stop stop-color="#21485a"/><stop offset="1" stop-color="#112539"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#73bdca"/><stop offset=".33" stop-color="#ddf7f4"/><stop offset="1" stop-color="#5486a0"/></linearGradient></defs>
+<rect width="340" height="142" fill="url(#case-bg)"/>
+<g fill="#fff" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="600" font-size="15"><path d="M0 55L136 38L170 55L205 38L340 55V90H0" fill="#b58a61"/><path d="M0 84H340V142H0" fill="#a64d36"/><path d="M150 24H70L83 14M70 24L83 34M190 24H270L257 14M270 24L257 34" stroke="#ffda86" stroke-width="4" fill="none"/><circle cx="170" cy="113" r="18" fill="#fdad56" stroke="#ffe0ac" stroke-width="3"/><text x="72" y="118">Hot rock</text><text x="270" y="118">Rising ↑</text></g></svg><p class="question">Imagine hot, mostly solid rock rising below two plates that are moving apart. Its temperature changes very little. Could some of the rock melt?</p>
+<p>Give a reason aloud, then choose.</p>
+<div class="options"><button type="button" class="pick" aria-pressed="false" data-pick="0">No, it must get hotter</button><p hidden data-feedback="0">Heating can melt rock. But you also need to ask what happens to the pressure as the rock rises.</p><button type="button" class="pick" aria-pressed="false" data-pick="1">Yes, as pressure falls</button><p hidden data-feedback="1">Exactly. There is less rock pressing down on it as it rises.</p></div>
+<div class="result" hidden><p role="status"></p><p>At lower pressure, this hot rock can begin to melt at a lower temperature. Only some of it melts. A crack can provide a route for magma, but cannot guarantee a supply.</p>
+<button type="button" class="revisit" data-revisit="4">Watch the example again</button>
+<h3>Now try without choices</h3><p>Two plates slide sideways past each other. A crack opens in cold rock. Does the crack alone tell you to expect an eruption?</p>
+<details><summary>Check my explanation</summary><p>No. Look for evidence of a magma supply. Sideways movement alone does not produce the sustained rise of hot mantle shown at a spreading ridge.</p></details>
+<button type="button" class="restart">Try again</button></div></section><section class="coaching"><h3>What would you like to practise?</h3><details><summary>How can rock melt as it rises?</summary><p>Trace the rock upwards. What happens to the weight pressing on it?</p><button type="button" data-revisit="4">Replay Follow the rock inside the ring</button></details><details><summary>Why inland from the trench?</summary><p>Follow the slab down to where it releases water. Point to the mantle above it.</p><button type="button" data-revisit="11">Replay One plate sinks</button></details></section><details class="transcript"><summary>Read the transcript</summary><p><b>Teacher</b> Two islands in the North Atlantic. Iceland and Ireland. Which is more likely to have an eruption today? What&#x27;s your guess?</p><p><b>Teacher</b> Iceland. Trace this line down the Atlantic. Earth&#x27;s rigid outer shell is broken into huge moving pieces called plates. Here two plates spread apart, right through Iceland. Ireland sits inside a plate.</p><p><b>Learner</b> So if I found a deep crack in Ireland, could lava come straight up through it?</p><p><b>Teacher</b> Look beneath the plates. This hot layer is the mantle. It&#x27;s mostly solid rock. A crack alone can&#x27;t supply molten rock. So what makes rock melt under Iceland?</p><p><b>Teacher</b> Watch the rock inside the ring as the plates pull apart. Hot mantle rises slowly to fill the space. With less rock pressing down, the pressure drops. Now some rock can melt, even without getting hotter. This underground melt is called magma.</p><p><b>Teacher</b> Magma is usually less dense than the solid rock around it. It can rise through cracks. Once it erupts, we call it lava. Repeated eruptions can build a volcano. We&#x27;ve sped this up and exaggerated the sizes.</p><p><b>Learner</b> So spreading helps make magma along that whole ridge. Ireland is away from it. But why does Iceland stick up above the sea?</p><p><b>Teacher</b> Unusually hot mantle also supplies extra magma there. That&#x27;s a hotspot. Hotspots can even form volcanoes far from plate edges, as in Hawaii.</p><p><b>Teacher</b> Try two other plate boundaries. At A, plates slide sideways past each other. At B, they spread apart. Which favours melting, and why?</p><p><b>Teacher</b> At B, rising rock experiences less pressure, so some melts. At A, sliding can cause earthquakes, but usually makes little magma. A boundary alone isn&#x27;t enough.</p><p><b>Learner</b> What about the Andes in South America? The plates move towards each other there. How can volcanoes form without pulling apart?</p><p><b>Teacher</b> Here the ocean plate bends under the continent. That&#x27;s subduction. As it sinks, it releases water into hot mantle above it. Water lowers the temperature needed for melting. Some mantle melts and magma can rise.</p><p><b>Teacher</b> Now the ocean is on the other side. Follow the sinking plate. Would you look for a chain of volcanoes at the deep sea trench, or inland? Explain why.</p><p><b>Learner</b> I&#x27;d look inland. Water leaves the plate at depth, so rock can melt above it, under the land. That happens all along the coast, so volcanoes can form in a line.</p><p><b>Teacher</b> That&#x27;s why so many volcanoes follow spreading ridges and sinking plate margins around the Pacific. Next time you see a volcano, ask what helped the rock melt there.</p></details><article id="practice"><small>AFTER THE LESSON</small>
 <h2>Can you explain it without notes?</h2>
 <p>Use plate motion to explain where rock melts and where volcanoes can form.</p><p>Try each question aloud before opening the answer.</p>
 <div class="days"><section><h3>Tomorrow</h3><ol><li>Does a new crack in the ground guarantee an eruption?<details><summary>Check the reasoning</summary><p>No. A crack may provide a path, but there must be magma beneath it.</p></details></li><li>How could hot solid rock start melting without getting hotter?<details><summary>Check the reasoning</summary><p>When mantle rock rises, the pressure on it falls. Some can then melt at its existing temperature.</p></details></li><li>At what point does magma become lava?<details><summary>Check the reasoning</summary><p>When molten rock erupts at the surface. While underground we call it magma.</p></details></li></ol></section><section><h3>Next week</h3><ol><li>A submarine finds fresh lava along a long underwater ridge. What motion might explain it?<details><summary>Check the reasoning</summary><p>Two plates could be spreading apart. Rising mantle melts partly as pressure falls, supplying magma along the ridge.</p></details></li><li>A plate sinks beneath a row of islands. Why might several islands have volcanoes?<details><summary>Check the reasoning</summary><p>The sinking plate releases water along its length. This helps the hot mantle above it melt. Magma can rise to build a row of volcanoes.</p></details></li><li>An island far inside a plate erupts. Does this disprove the link to plate edges?<details><summary>Check the reasoning</summary><p>No. Many volcanoes follow plate edges, but a hotspot can supply magma within a plate too.</p></details></li></ol></section></div>
-<details class="adult"><summary>Parent guide</summary>
+<div class="answerkey"><h2>Answer guide</h2><h3>Tomorrow</h3><ol><li>No. A crack may provide a path, but there must be magma beneath it.</li><li>When mantle rock rises, the pressure on it falls. Some can then melt at its existing temperature.</li><li>When molten rock erupts at the surface. While underground we call it magma.</li></ol><h3>Next week</h3><ol><li>Two plates could be spreading apart. Rising mantle melts partly as pressure falls, supplying magma along the ridge.</li><li>The sinking plate releases water along its length. This helps the hot mantle above it melt. Magma can rise to build a row of volcanoes.</li><li>No. Many volcanoes follow plate edges, but a hotspot can supply magma within a plate too.</li></ol></div><details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>Iceland sits on a spreading ridge. Hot mantle rises, pressure drops and some rock melts. A hotspot supplies extra magma. Magma can rise through cracks and erupt as lava. Ireland lies away from that ridge, so the same process is much less likely there.</p>
-<h3>Listen for this mistake</h3><p>All plate edges produce volcanoes because the Earth is liquid underneath. Most of the mantle is solid, and sliding alone rarely produces much melt.</p>
+<h3>Almost there</h3><p>“The plates move apart.” Ask how the pressure on rising rock changes and why that matters.</p><h3>Listen for this mistake</h3><p>All plate edges produce volcanoes because the Earth is liquid underneath. Most of the mantle is solid, and sliding alone rarely produces much melt.</p>
 <h3>If they get stuck, ask Codex</h3><p>Show how rising and sinking plates can lead to melting in different ways. Ask me to point to where magma forms in each drawing.</p></details>
 <p><a href="https://www.curriculumonline.ie/getmedia/2a7a8d03-00e6-4980-bf20-f58def95688f/JC_Geography-en.pdf" rel="noreferrer">Junior Cycle Geography · Common level · 1.1 · Volcano formation and distribution</a></p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>
 <script>
-const steps=[{"start": 0.0, "end": 11.625, "stop": 7.625, "title": "Where might lava erupt today?", "hint": "Think about where you\u2019ve heard of recent lava flows.", "speaker": "Teacher", "phrases": [[0.25, 3.8766666666666665, "Two islands in the North Atlantic. Iceland and Ireland."], [3.9966666666666666, 7.367333333333334, "Which is more likely to have an eruption today? What's your guess?"]]}, {"start": 11.625, "end": 26.125, "stop": null, "title": "A clue beneath Iceland", "hint": "", "speaker": "Teacher", "phrases": [[11.875, 12.813666666666666, "Iceland."], [12.933666666666667, 19.973666666666666, "Trace this line down the Atlantic. Earth's rigid outer shell is broken into huge moving pieces called plates."], [20.093666666666667, 25.34166666666667, "Here two plates spread apart, right through Iceland. Ireland sits inside a plate."]]}, {"start": 26.125, "end": 33.625, "stop": null, "title": "Would any crack do?", "hint": "", "speaker": "Learner", "phrases": [[26.375, 28.401666666666667, "So if I found a deep crack in Ireland,"], [28.52166666666667, 30.185666666666666, "could lava come straight up through it?"]]}, {"start": 33.625, "end": 45.958333333333336, "stop": null, "title": "What lies underneath?", "hint": "", "speaker": "Teacher", "phrases": [[33.875, 38.931, "Look beneath the plates. This hot layer is the mantle. It's mostly solid rock."], [39.051, 44.00033333333333, "A crack alone can't supply molten rock. So what makes rock melt under Iceland?"]]}, {"start": 45.958333333333336, "end": 64.29166666666667, "stop": null, "title": "Follow the rock inside the ring", "hint": "", "speaker": "Teacher", "phrases": [[46.208333333333336, 49.55766666666667, "Watch the rock inside the ring as the plates pull apart."], [49.67766666666667, 55.779, "Hot mantle rises slowly to fill the space. With less rock pressing down, the pressure drops."], [55.899, 61.70166666666667, "Now some rock can melt, even without getting hotter. This underground melt is called magma."]]}, {"start": 64.29166666666667, "end": 80.625, "stop": null, "title": "From magma to lava", "hint": "", "speaker": "Teacher", "phrases": [[64.54166666666667, 68.18966666666667, "Magma is usually less dense than the solid rock around it."], [68.30966666666667, 69.88833333333334, "It can rise through cracks."], [70.00833333333334, 78.20033333333333, "Once it erupts, we call it lava. Repeated eruptions can build a volcano. We've sped this up and exaggerated the sizes."]]}, {"start": 80.625, "end": 90.95833333333333, "stop": null, "title": "Why Iceland?", "hint": "", "speaker": "Learner", "phrases": [[80.875, 83.755, "So spreading helps make magma along that whole ridge."], [83.875, 87.907, "Ireland is away from it. But why does Iceland stick up above the sea?"]]}, {"start": 90.95833333333333, "end": 101.91666666666667, "stop": null, "title": "Extra heat beneath Iceland", "hint": "", "speaker": "Teacher", "phrases": [[91.20833333333333, 96.15766666666666, "Unusually hot mantle also supplies extra magma there. That's a hotspot."], [96.27766666666666, 101.14166666666667, "Hotspots can even form volcanoes far from plate edges, as in Hawaii."]]}, {"start": 101.91666666666667, "end": 116.33333333333333, "stop": 111.33333333333333, "title": "Which boundary makes magma?", "hint": "Imagine looking beneath each line. Where would hot rock rise into a space?", "speaker": "Teacher", "phrases": [[102.16666666666667, 103.98, "Try two other plate boundaries."], [104.10000000000001, 111.07600000000001, "At A, plates slide sideways past each other. At B, they spread apart. Which favours melting, and why?"]]}, {"start": 116.33333333333333, "end": 127.83333333333333, "stop": null, "title": "Look for rising rock", "hint": "", "speaker": "Teacher", "phrases": [[116.58333333333333, 120.48733333333332, "At B, rising rock experiences less pressure, so some melts."], [120.60733333333333, 127.07133333333333, "At A, sliding can cause earthquakes, but usually makes little magma. A boundary alone isn't enough."]]}, {"start": 127.83333333333333, "end": 137.33333333333334, "stop": null, "title": "Can plates move together?", "hint": "", "speaker": "Learner", "phrases": [[128.08333333333331, 130.046, "What about the Andes in South America?"], [130.166, 135.24333333333334, "The plates move towards each other there. How can volcanoes form without pulling apart?"]]}, {"start": 137.33333333333334, "end": 152.83333333333334, "stop": null, "title": "One plate sinks", "hint": "", "speaker": "Teacher", "phrases": [[137.58333333333334, 141.274, "Here the ocean plate bends under the continent. That's subduction."], [141.394, 145.08466666666666, "As it sinks, it releases water into hot mantle above it."], [145.20466666666667, 150.602, "Water lowers the temperature needed for melting. Some mantle melts and magma can rise."]]}, {"start": 152.83333333333334, "end": 167.45833333333334, "stop": 162.45833333333334, "title": "A mystery coast", "hint": "The trench is the dip where the ocean plate starts to bend. Where is the plate already deep?", "speaker": "Teacher", "phrases": [[153.08333333333334, 156.774, "Now the ocean is on the other side. Follow the sinking plate."], [156.894, 162.20600000000002, "Would you look for a chain of volcanoes at the deep sea trench, or inland? Explain why."]]}, {"start": 167.45833333333334, "end": 181.375, "stop": null, "title": "Why a line of volcanoes?", "hint": "", "speaker": "Learner", "phrases": [[167.70833333333334, 168.66833333333335, "I'd look inland."], [168.78833333333336, 172.863, "Water leaves the plate at depth, so rock can melt above it, under the land."], [172.983, 176.92966666666666, "That happens all along the coast, so volcanoes can form in a line."]]}, {"start": 181.375, "end": 193.70833333333334, "stop": null, "title": "Where can rock melt?", "hint": "", "speaker": "Teacher", "phrases": [[181.625, 187.577, "That's why so many volcanoes follow spreading ridges and sinking plate margins around the Pacific."], [187.697, 191.473, "Next time you see a volcano, ask what helped the rock melt there."]]}];
+const steps=[{"start": 0.0, "end": 11.625, "stop": 7.625, "title": "Where might lava erupt today?", "hint": "Think about where you\u2019ve heard of recent lava flows.", "speaker": "Teacher", "phrases": [[0.25, 3.8766666666666665, "Two islands in the North Atlantic. Iceland and Ireland."], [3.9966666666666666, 7.367333333333334, "Which is more likely to have an eruption today? What's your guess?"]], "followup": "Where in the Atlantic are the plates spreading apart beneath an island?", "prompt": "Which is more likely to erupt today, Iceland or Ireland?"}, {"start": 11.625, "end": 26.125, "stop": null, "title": "A clue beneath Iceland", "hint": "", "speaker": "Teacher", "phrases": [[11.875, 12.813666666666666, "Iceland."], [12.933666666666667, 19.973666666666666, "Trace this line down the Atlantic. Earth's rigid outer shell is broken into huge moving pieces called plates."], [20.093666666666667, 25.34166666666667, "Here two plates spread apart, right through Iceland. Ireland sits inside a plate."]]}, {"start": 26.125, "end": 33.625, "stop": null, "title": "Would any crack do?", "hint": "", "speaker": "Learner", "phrases": [[26.375, 28.401666666666667, "So if I found a deep crack in Ireland,"], [28.52166666666667, 30.185666666666666, "could lava come straight up through it?"]]}, {"start": 33.625, "end": 45.958333333333336, "stop": null, "title": "What lies underneath?", "hint": "", "speaker": "Teacher", "phrases": [[33.875, 38.931, "Look beneath the plates. This hot layer is the mantle. It's mostly solid rock."], [39.051, 44.00033333333333, "A crack alone can't supply molten rock. So what makes rock melt under Iceland?"]]}, {"start": 45.958333333333336, "end": 64.29166666666667, "stop": null, "title": "Follow the rock inside the ring", "hint": "", "speaker": "Teacher", "phrases": [[46.208333333333336, 49.55766666666667, "Watch the rock inside the ring as the plates pull apart."], [49.67766666666667, 55.779, "Hot mantle rises slowly to fill the space. With less rock pressing down, the pressure drops."], [55.899, 61.70166666666667, "Now some rock can melt, even without getting hotter. This underground melt is called magma."]]}, {"start": 64.29166666666667, "end": 80.625, "stop": null, "title": "From magma to lava", "hint": "", "speaker": "Teacher", "phrases": [[64.54166666666667, 68.18966666666667, "Magma is usually less dense than the solid rock around it."], [68.30966666666667, 69.88833333333334, "It can rise through cracks."], [70.00833333333334, 78.20033333333333, "Once it erupts, we call it lava. Repeated eruptions can build a volcano. We've sped this up and exaggerated the sizes."]]}, {"start": 80.625, "end": 90.95833333333333, "stop": null, "title": "Why Iceland?", "hint": "", "speaker": "Learner", "phrases": [[80.875, 83.755, "So spreading helps make magma along that whole ridge."], [83.875, 87.907, "Ireland is away from it. But why does Iceland stick up above the sea?"]]}, {"start": 90.95833333333333, "end": 101.91666666666667, "stop": null, "title": "Extra heat beneath Iceland", "hint": "", "speaker": "Teacher", "phrases": [[91.20833333333333, 96.15766666666666, "Unusually hot mantle also supplies extra magma there. That's a hotspot."], [96.27766666666666, 101.14166666666667, "Hotspots can even form volcanoes far from plate edges, as in Hawaii."]]}, {"start": 101.91666666666667, "end": 116.33333333333333, "stop": 111.33333333333333, "title": "Which boundary makes magma?", "hint": "Imagine looking beneath each line. Where would hot rock rise into a space?", "speaker": "Teacher", "phrases": [[102.16666666666667, 103.98, "Try two other plate boundaries."], [104.10000000000001, 111.07600000000001, "At A, plates slide sideways past each other. At B, they spread apart. Which favours melting, and why?"]], "followup": "Which type of movement lets hot rock rise and the pressure on it fall?", "prompt": "Where is melting more likely, sliding or spreading? Explain."}, {"start": 116.33333333333333, "end": 127.83333333333333, "stop": null, "title": "Look for rising rock", "hint": "", "speaker": "Teacher", "phrases": [[116.58333333333333, 120.48733333333332, "At B, rising rock experiences less pressure, so some melts."], [120.60733333333333, 127.07133333333333, "At A, sliding can cause earthquakes, but usually makes little magma. A boundary alone isn't enough."]]}, {"start": 127.83333333333333, "end": 137.33333333333334, "stop": null, "title": "Can plates move together?", "hint": "", "speaker": "Learner", "phrases": [[128.08333333333331, 130.046, "What about the Andes in South America?"], [130.166, 135.24333333333334, "The plates move towards each other there. How can volcanoes form without pulling apart?"]]}, {"start": 137.33333333333334, "end": 152.83333333333334, "stop": null, "title": "One plate sinks", "hint": "", "speaker": "Teacher", "phrases": [[137.58333333333334, 141.274, "Here the ocean plate bends under the continent. That's subduction."], [141.394, 145.08466666666666, "As it sinks, it releases water into hot mantle above it."], [145.20466666666667, 150.602, "Water lowers the temperature needed for melting. Some mantle melts and magma can rise."]]}, {"start": 152.83333333333334, "end": 167.45833333333334, "stop": 162.45833333333334, "title": "A mystery coast", "hint": "The trench is the dip where the ocean plate starts to bend. Where is the plate already deep?", "speaker": "Teacher", "phrases": [[153.08333333333334, 156.774, "Now the ocean is on the other side. Follow the sinking plate."], [156.894, 162.20600000000002, "Would you look for a chain of volcanoes at the deep sea trench, or inland? Explain why."]], "followup": "Trace the slab until it is deep enough to release water. Which land lies above it?", "prompt": "Trench or inland? Follow the sinking plate and explain."}, {"start": 167.45833333333334, "end": 181.375, "stop": null, "title": "Why a line of volcanoes?", "hint": "", "speaker": "Learner", "phrases": [[167.70833333333334, 168.66833333333335, "I'd look inland."], [168.78833333333336, 172.863, "Water leaves the plate at depth, so rock can melt above it, under the land."], [172.983, 176.92966666666666, "That happens all along the coast, so volcanoes can form in a line."]]}, {"start": 181.375, "end": 193.70833333333334, "stop": null, "title": "Where can rock melt?", "hint": "", "speaker": "Teacher", "phrases": [[181.625, 187.577, "That's why so many volcanoes follow spreading ridges and sinking plate margins around the Pacific."], [187.697, 191.473, "Next time you see a volcano, ask what helped the rock melt there."]]}];
 const el=id=>document.getElementById(id);
 const movie=el("movie");
 steps.forEach((step,i)=>el("chapters").add(new Option((i+1)+" · "+step.title,i)));
 el("chapters").onchange=e=>go(steps[Number(e.target.value)].start+.01);
 el("speechChoice").hidden=!steps.some(s=>s.phrases.length);
 el("showSpeech").onchange=update;
+function startChallenge(parent,video){
+  const box=parent.querySelector('.challenge');
+  if(!box)return;
+  const result=box.querySelector('.result'), status=result.querySelector('[role=status]');
+  const choices=box.querySelectorAll('.pick'), reasoning=result.querySelector('details');
+  function select(pick){
+    video.pause();
+    reasoning.open=false;
+    for(const button of choices)button.setAttribute('aria-pressed',String(button===pick));
+    result.hidden=!pick;
+    status.textContent=pick?pick.nextElementSibling.textContent:'';
+    if(!pick)choices[0].focus();
+  }
+  for(const button of choices)button.onclick=()=>select(button);
+  box.querySelector('.restart').onclick=()=>select(null);
+}
+
+// A coaching replay stops after its example. Scrubbing elsewhere cancels the return.
+function bindReplays(parent,video,steps,playFrom){
+  let active=null;
+  for(const button of parent.querySelectorAll('[data-revisit]')){
+    button.onclick=()=>{
+      const step=steps[Number(button.dataset.revisit)];
+      active={button,step};
+      video.scrollIntoView({block:'center'});
+      playFrom(step.start+.01);
+    };
+  }
+  video.addEventListener('seeking',()=>{
+    if(active&&(video.currentTime<active.step.start-.05||video.currentTime>=active.step.end))active=null;
+  });
+  video.addEventListener('timeupdate',()=>{
+    if(!active||!video.isConnected||video.seeking||video.currentTime<active.step.end-.04)return;
+    const {button}=active;
+    active=null;
+    video.pause();
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:'center'});
+  });
+}
+
+startChallenge(document,movie);
+bindReplays(document,movie,steps,go);
 let printClosed=[];
 window.addEventListener("beforeprint",()=>{
   printClosed=Array.from(document.querySelectorAll("details:not([open])"));
@@ -89,7 +173,7 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
-  if(!value)hintOpen=false;
+  if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;
   el("clue").hidden=true;
@@ -101,6 +185,7 @@ function update(){
   if(next<0)next=steps.length-1;
   if(index!==next){index=next;hold(false)}
   const step=steps[index];
+  if(el("prompt").textContent!==(step.prompt||""))el("prompt").textContent=step.prompt||"";
   if(document.activeElement!==el("chapters"))el("chapters").value=String(index);
   const phrase=step.phrases.find(([start,end])=>current>=start && current<end);
   el("speech").hidden=!el("showSpeech").checked;
@@ -122,11 +207,12 @@ function go(t){
   movie.currentTime=t;
   movie.play().catch(()=>{});
 }
-el("hint").onclick=()=>{hintOpen=true;movie.pause();hold(true);el("clue").textContent=steps[index].hint;el("clue").hidden=false};
+el("hint").onclick=()=>{const next=hintOpen&&steps[index].followup;hintOpen=true;movie.pause();hold(true);el("clue").textContent=next||steps[index].hint;el("clue").hidden=false;
+el("hint").hidden=!!next||!steps[index].followup;el("hint").textContent="Another hint"};
 el("again").onclick=()=>go(steps[index].start+.01);
 el("previous").onclick=()=>go(steps[Math.max(0,index-1)].start+.01);
 el("answer").onclick=()=>go(steps[index].end+.01);
-el("auto").onchange=update;
+el("auto").onchange=()=>{if(held&&!el("auto").checked)go(steps[index].end+.01);else update()};
 el("speed").onchange=e=>{movie.playbackRate=Number(e.target.value)};
 movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.01)});
 movie.addEventListener("timeupdate",update);

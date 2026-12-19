@@ -16,6 +16,7 @@ class Practice:
     retry: str
     model_answer: str
     partial: str = ""
+    challenge: dict | None = None
 
     def __post_init__(self):
         if not all(

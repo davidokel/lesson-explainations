@@ -1,12 +1,13 @@
 """An offline companion to the MP4. Never send a learner's responses anywhere."""
 
-from companion import captions, printable, transcript
 import html
 import json
 import math
 import re
 from pathlib import Path
 from zipfile import ZipFile
+
+from companion import captions, printable, transcript
 
 
 def timeline(scenes, fps):
@@ -22,6 +23,16 @@ def timeline(scenes, fps):
                 "end": end,
                 "stop": end - scene.pause if scene.pause else None,
                 "title": scene.title,
+                "prompt": (
+                    getattr(scene, "prompt", "")
+                    or (
+                        scene.narration.replace(" | ", " ")
+                        .replace("[[", "")
+                        .replace("]]", "")
+                        if scene.pause
+                        else ""
+                    )
+                ),
                 "hint": scene.hint.partition(" || ")[0],
                 "followup": scene.hint.partition(" || ")[2],
                 "speaker": "Learner" if scene.speaker == "am_fenrir" else "Teacher",
@@ -39,34 +50,55 @@ def timeline(scenes, fps):
 
 
 def write_player(scenes, video, fps, practice=None, age=None, coaching=()):
-    from direction import AGES, theme
-    from coaching import panel
 
     data = timeline(scenes, fps)
+    case = getattr(practice, "challenge", None)
+    name = video.stem.removesuffix("-voiced").removesuffix("-recorded")
+    if name in {"fractions", "diffusion", "sunlight", "heart", "ridge", "clues"}:
+        from cases import CASES, enrich
+
+        enrich(name, data)
+        case = case or CASES[name]
     if any(item["phrases"] for item in data):
         video.with_suffix(".vtt").write_text(captions(data))
-    steps = json.dumps(data).replace("<", "\\u003c")
+    practice_html = (
+        practice.html().replace(
+            '<details class="adult"', printable(practice) + '<details class="adult"'
+        )
+        if practice
+        else ""
+    )
+    from coaching import panel
+
+    write_timed(video, data, age, panel(coaching, data), practice_html, case)
+
+
+def write_timed(video, data, age, support, practice_html, case=None):
+    """Re-use speech timings when only the teaching aids have changed."""
+    from challenge import Challenge, assets
+    from direction import AGES, theme
+
+    if isinstance(case, dict):
+        case = Challenge(**case)
+    css, js = assets()
     template = Path(__file__).with_name("player.html").read_text()
     if age:
         template = template.replace("</style>", "</style>" + theme(age), 1).replace(
             "Try explaining your answer out loud.", AGES[age][2]
         )
+    template = template.replace("</style>", css + "</style>", 1).replace(
+        "let printClosed",
+        js
+        + "\nstartChallenge(document,movie);\nbindReplays(document,movie,steps,go);\nlet printClosed",
+        1,
+    )
+    content = (
+        (case.html(data) if case else "") + support + transcript(data) + practice_html
+    )
     video.with_suffix(".html").write_text(
         template.replace("LESSON_FILE", html.escape(video.name, quote=True))
-        .replace("LESSON_STEPS", steps)
-        .replace(
-            "<!--PRACTICE-->",
-            panel(coaching, data)
-            + transcript(data)
-            + (
-                practice.html().replace(
-                    '<details class="adult"',
-                    printable(practice) + '<details class="adult"',
-                )
-                if practice
-                else ""
-            ),
-        )
+        .replace("LESSON_STEPS", json.dumps(data).replace("<", "\\u003c"))
+        .replace("<!--PRACTICE-->", content)
     )
 
 

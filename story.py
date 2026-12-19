@@ -53,6 +53,9 @@ def compile_story(data):
                 raise ValueError("Use teacher or learner")
             hint = row.pop("hint", "")
             pause = row.pop("think", 4 if hint else 0)
+            prompt = row.pop("prompt", "")
+            if not isinstance(prompt, str) or (prompt and not pause):
+                raise ValueError("A pause prompt belongs on a thinking question")
             if pause and pause not in (3, 4, 5):
                 raise ValueError("Think time must be 3, 4 or 5")
             if pause and row.get("answer") is not None:
@@ -128,6 +131,7 @@ def compile_story(data):
                     speech,
                     learner=role == "learner",
                     think=pause,
+                    prompt=prompt,
                     hint=hint,
                     full_bleed=True,
                     background=STYLES[age].paper,
