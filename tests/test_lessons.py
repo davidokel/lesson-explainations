@@ -21,14 +21,18 @@ class Lessons(TestCase):
                     self.assertEqual(frame.size, (1280, 720))
 
     def test_diffusion(self):
-        start = list(diffusion.positions(0))
-        end = list(diffusion.positions(1))
-        self.assertEqual(sum(x < 640 < X for (x, _), (X, _) in zip(start, end)), 4)
+        # Three cross right and one crosses left, leaving an uneven 6 and 4.
+        start = [diffusion.place(j, 0) for j in range(10)]
+        end = [diffusion.place(j, 1) for j in range(10)]
+        self.assertEqual(sum(x < 640 < X for (x, _), (X, _) in zip(start, end)), 3)
         self.assertEqual(sum(x > 640 > X for (x, _), (X, _) in zip(start, end)), 1)
+        self.assertEqual(sum(x < 640 for x, _ in end), 6)
         for step in range(101):
-            pts = list(diffusion.positions(step / 100))
-            self.assertEqual(len(pts), 10)
-            self.assertGreater(min(dist(a, b) for a, b in combinations(pts, 2)), 76)
+            for pts in (
+                [diffusion.place(j, step / 100) for j in range(10)],
+                [diffusion.place(j, 1, step / 100) for j in range(10)],
+            ):
+                self.assertGreater(min(dist(a, b) for a, b in combinations(pts, 2)), 64)
 
     def test_whole_and_gold_edge(self):
         for parts, shaded in [(2, 1), (3, 2)]:

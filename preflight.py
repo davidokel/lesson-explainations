@@ -1,6 +1,6 @@
 """Sample the actual timed painters. Record geometry, never student responses."""
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 from motion import Stage
 
@@ -45,7 +45,8 @@ def inspect_frame(scene, t):
             boxes.append((text, box))
             return result
 
-    stage.d = Probe(stage.image)
+    # Measure text at stage scale on a scratch image; the real frame is unaffected.
+    stage.d = Probe(Image.new("RGB", (1280, 720)))
     stage.phrases = scene.phrases
     if not scene.full_bleed:
         stage.text(640, 88, scene.title, 62)

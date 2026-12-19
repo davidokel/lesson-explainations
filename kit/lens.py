@@ -178,7 +178,7 @@ def rotation(s, t, age, heading, degrees=90, point=(3, 2), duration=2.6):
     for label, pos in [("x", (644, 365)), ("y", (415, 144))]:
         d.text(pos, label, anchor="mm", fill=ink, font=alternate(34))
 
-    overlay = ImageDraw.Draw(s.image, "RGBA")
+    overlay = s.overlay()
     for angle, colour in ((0, base), (a, accent)):
         foot = xy(_turn((point[0], 0), angle))
         vertex = xy(_turn(point, angle))

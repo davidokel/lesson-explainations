@@ -1,0 +1,234 @@
+"""Clean, lit 2D parts: the polish layer every illustrated lesson builds on.
+
+The house look is outline-free shapes lit from the top left: soft gradients,
+a gentle drop shadow under anything that floats, glossy highlights on round
+things and a vignette that pulls the eye to the centre. Everything is drawn at
+the stage's supersampled size, cached as a sprite and composited, so frames
+stay fast. Coordinates are 1280 x 720 stage units like the rest of the kit.
+"""
+
+from functools import lru_cache
+
+import numpy as np
+from PIL import Image, ImageColor, ImageDraw, ImageFilter
+
+from motion import SS
+
+
+def _rgb(colour):
+    return np.array(ImageColor.getrgb(colour)[:3], dtype=np.float32)
+
+
+def _mix(a, b, f):
+    return a + (b - a) * f
+
+
+def blit(s, sprite, x, y):
+    """Composite a supersampled RGBA sprite with its centre at stage (x, y)."""
+    left = round(x * SS - sprite.width / 2)
+    top = round(y * SS - sprite.height / 2)
+    s.hi.paste(sprite, (left, top), sprite)
+
+
+@lru_cache(64)
+def _backdrop(top, bottom, glow, vignette):
+    w, h = 1280 * SS, 720 * SS
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = (yy / h)[..., None]
+    img = _mix(_rgb(top), _rgb(bottom), v)
+    if glow:
+        gx, gy, colour, strength = glow
+        d = np.hypot((xx - gx * SS) / w, (yy - gy * SS) / h)
+        img = _mix(img, _rgb(colour), (strength * np.exp(-(d / 0.32) ** 2))[..., None])
+    if vignette:
+        d = np.hypot(xx / w - 0.5, (yy / h - 0.5) * 0.8)
+        img *= (1 - vignette * np.clip((d - 0.25) / 0.45, 0, 1) ** 1.6)[..., None]
+    # A whisper of grain stops large gradients from banding after compression.
+    img += np.random.default_rng(3).normal(0, 1.2, img.shape[:2])[..., None]
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
+
+
+def backdrop(s, top, bottom, glow=None, vignette=0.35):
+    """Vertical gradient with an optional soft light pool (x, y, colour, 0-1)."""
+    s.hi.paste(_backdrop(top, bottom, glow, vignette))
+
+
+@lru_cache(256)
+def _sphere(r, colour, light):
+    """A glossy ball lit from the top left, with a soft contact shadow."""
+    R = r * SS
+    pad = int(R * 0.6)
+    size = 2 * (R + pad)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    cx = cy = size / 2
+    nx, ny = (xx - cx) / R, (yy - cy) / R
+    rr = np.hypot(nx, ny)
+    inside = np.clip((1 - rr) * R / 1.2, 0, 1)
+    nz = np.sqrt(np.clip(1 - rr**2, 0, 1))
+    lx, ly, lz = -0.45, -0.6, 0.66
+    diffuse = np.clip(nx * lx + ny * ly + nz * lz, 0, 1)
+    base = _rgb(colour)
+    dark = base * 0.55
+    lit = _mix(base, np.array([255.0, 255.0, 255.0]), 0.28)
+    rgb = _mix(dark, lit, (diffuse**0.9)[..., None])
+    # Bounce light along the lower rim keeps the shadow side from going dead.
+    rim = np.clip((rr - 0.72) / 0.28, 0, 1) * np.clip(ny, 0, 1)
+    rgb = _mix(rgb, _mix(base, np.array([255.0, 255.0, 255.0]), 0.35), (0.45 * rim)[..., None])
+    if light:
+        spec = np.exp(-(((nx + 0.38) ** 2 + (ny + 0.42) ** 2) / 0.035))
+        rgb = _mix(rgb, np.array([255.0, 255.0, 255.0]), (0.85 * spec)[..., None])
+    alpha = inside * 255
+    ball = np.dstack([np.clip(rgb, 0, 255), alpha]).astype(np.uint8)
+    sprite = Image.new("RGBA", (size, size))
+    shadow = Image.new("L", (size, size))
+    ImageDraw.Draw(shadow).ellipse(
+        (cx - R * 0.95, cy + R * 0.55, cx + R * 0.95, cy + R * 1.15), 70
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(R * 0.22))
+    sprite.paste((10, 20, 40, 255), (0, 0), shadow)
+    sprite.alpha_composite(Image.fromarray(ball, "RGBA"))
+    return sprite
+
+
+def sphere(s, x, y, r, colour, light=True):
+    """Draw a lit ball of radius r: particles, cells, molecules, planets."""
+    blit(s, _sphere(round(r), colour, light), x, y)
+
+
+@lru_cache(64)
+def _glow(r, colour, strength):
+    R = r * SS
+    size = 2 * R
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    d = np.hypot(xx - R, yy - R) / R
+    a = np.clip(1 - d, 0, 1) ** 2 * 255 * strength
+    rgb = np.broadcast_to(_rgb(colour), (size, size, 3))
+    return Image.fromarray(np.dstack([rgb, a]).astype(np.uint8), "RGBA")
+
+
+def glow(s, x, y, r, colour, strength=0.6):
+    """A soft halo to mark the thing being followed."""
+    blit(s, _glow(round(r), colour, strength), x, y)
+
+
+@lru_cache(128)
+def _card(w, h, radius, fill, shade, lift):
+    W, H, R = w * SS, h * SS, radius * SS
+    pad = int(lift * SS * 2.2) + 2
+    sprite = Image.new("RGBA", (W + 2 * pad, H + 2 * pad))
+    if lift:
+        shadow = Image.new("L", sprite.size)
+        ImageDraw.Draw(shadow).rounded_rectangle(
+            (pad, pad + lift * SS * 0.6, pad + W, pad + H + lift * SS * 0.6), R, 85
+        )
+        shadow = shadow.filter(ImageFilter.GaussianBlur(lift * SS * 0.7))
+        sprite.paste((8, 16, 36, 255), (0, 0), shadow)
+    mask = Image.new("L", (W, H))
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, W - 1, H - 1), R, 255)
+    v = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    top = _mix(_rgb(fill), np.array([255.0, 255.0, 255.0]), shade)
+    body = _mix(top, _rgb(fill), np.clip(v * 1.6, 0, 1))
+    body = np.broadcast_to(body, (H, W, 3))
+    face = Image.fromarray(np.clip(body, 0, 255).astype(np.uint8), "RGB")
+    sprite.paste(face, (pad, pad), mask)
+    # A thin light edge along the top reads as a bevel without a black outline.
+    edge = Image.new("L", (W, H))
+    ImageDraw.Draw(edge).rounded_rectangle((0, 0, W - 1, H - 1), R, None, 70, 2 * SS)
+    edge.paste(0, (0, H // 3, W, H))
+    sprite.paste((255, 255, 255, 255), (pad, pad), edge)
+    return sprite
+
+
+def card(s, box, fill, radius=24, shade=0.12, lift=10):
+    """A floating rounded panel: gradient face, light top edge, soft shadow."""
+    l, t, r, b = (round(v) for v in box)
+    blit(s, _card(r - l, b - t, radius, fill, shade, lift), (l + r) / 2, (t + b) / 2)
+
+
+@lru_cache(16)
+def _tank(w, h, water_top, water_bottom):
+    """A glass tank seen face-on: water gradient, back-wall depth, glass glints."""
+    W, H = w * SS, h * SS
+    pad = 22 * SS
+    sprite = Image.new("RGBA", (W + 2 * pad, H + 2 * pad))
+    shadow = Image.new("L", sprite.size)
+    ImageDraw.Draw(shadow).rounded_rectangle(
+        (pad + 10 * SS, pad + H - 6 * SS, pad + W - 10 * SS, pad + H + 16 * SS), 20 * SS, 120
+    )
+    sprite.paste((5, 12, 28, 255), (0, 0), shadow.filter(ImageFilter.GaussianBlur(12 * SS)))
+    R = 30 * SS
+    mask = Image.new("L", (W, H))
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, W - 1, H - 1), R, 255)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    water = _mix(_rgb(water_top), _rgb(water_bottom), (yy / H)[..., None])
+    # Brighter in the middle, darker at the ends: the water has depth.
+    water *= (1.04 - 0.16 * ((xx / W - 0.5) * 2) ** 2)[..., None]
+    caustic = 0.5 + 0.5 * np.sin(xx / (38 * SS) + 2.2 * np.sin(yy / (60 * SS)))
+    water += (caustic * 7 * (1 - yy / H))[..., None]
+    body = Image.fromarray(np.clip(water, 0, 255).astype(np.uint8), "RGB")
+    sprite.paste(body, (pad, pad), mask)
+    d = ImageDraw.Draw(sprite)
+    d.rounded_rectangle((pad, pad, pad + W - 1, pad + H - 1), R, None, (220, 240, 255, 150), 3 * SS)
+    d.rounded_rectangle(
+        (pad + 5 * SS, pad + 5 * SS, pad + W - 6 * SS, pad + H - 6 * SS), R - 5 * SS, None,
+        (255, 255, 255, 40), 2 * SS,
+    )
+    glint = Image.new("L", sprite.size)
+    g = ImageDraw.Draw(glint)
+    g.rounded_rectangle((pad + 26 * SS, pad + 18 * SS, pad + 34 * SS, pad + H * 0.55), 4 * SS, 70)
+    g.rounded_rectangle((pad + 44 * SS, pad + 18 * SS, pad + 48 * SS, pad + H * 0.35), 2 * SS, 45)
+    sprite.paste((255, 255, 255, 255), (0, 0), glint.filter(ImageFilter.GaussianBlur(1.5 * SS)))
+    return sprite
+
+
+def tank(s, box, water_top="#5cc4ea", water_bottom="#1f6fa8"):
+    """Glass tank of water filling box (left, top, right, bottom)."""
+    l, t, r, b = (round(v) for v in box)
+    blit(s, _tank(r - l, b - t, water_top, water_bottom), (l + r) / 2, (t + b) / 2)
+
+
+def arrow(s, a, b, colour="#ffffff", width=8, head=22):
+    """A clean arrow with a rounded tail and a sharp head."""
+    (x0, y0), (x1, y1) = a, b
+    dx, dy = x1 - x0, y1 - y0
+    n = max(1e-6, (dx * dx + dy * dy) ** 0.5)
+    ux, uy = dx / n, dy / n
+    bx, by = x1 - ux * head, y1 - uy * head
+    s.d.line((x0, y0, bx, by), colour, width)
+    s.d.ellipse((x0 - width / 2, y0 - width / 2, x0 + width / 2, y0 + width / 2), colour)
+    px, py = -uy, ux
+    s.d.polygon(
+        [(x1, y1), (bx + px * head * 0.62, by + py * head * 0.62),
+         (bx - px * head * 0.62, by - py * head * 0.62)],
+        colour,
+    )
+
+
+def pill(s, x, y, label, fill="#FFFFFF", size=32, colour=None, lift=6):
+    """A floating label: soft card sized to its text. No black outline."""
+    from motion import INK, text_face
+
+    width = text_face(size, label).getlength(label) + size * 1.6
+    height = size * 1.75
+    card(s, (x - width / 2, y - height / 2, x + width / 2, y + height / 2), fill,
+         radius=height / 2, shade=0.25, lift=lift)
+    s.text(x, y - 1, label, size, colour or INK)
+
+
+def caption(s, label, y=596, size=38):
+    """The on-screen sentence, on a frosted strip so it reads over any scene."""
+    pill(s, 640, y, label, "#FFFFFF", size, lift=8)
+
+
+def sky(top="#F3F9FF", bottom="#CFE3F4", glow=(640, 360, "#FFFFFF", 0.55), vignette=0.22):
+    """A Scene background painter: airy studio gradient with a pool of light."""
+
+    def paint(s):
+        backdrop(s, top, bottom, glow, vignette)
+
+    paint.__name__ = f"sky_{top}_{bottom}"
+    return paint
+
+
+STUDIO = sky()
+WARM = sky("#FFF8EC", "#F3DFC4", (640, 380, "#FFFFFF", 0.5))

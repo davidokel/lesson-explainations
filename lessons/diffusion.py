@@ -1,45 +1,90 @@
 """Junior Cycle science. A counting example of net movement."""
 
 from functools import lru_cache
-from math import cos, sin
+from math import cos, pi, sin
 
 from lessons.bakery import beat
 from lessons.diffusion_practice import PRACTICE  # noqa: F401
 from lessons.illustrations import collision, pipette
-from motion import BLUE, GOLD, INK, MINT, ROSE, WHITE, Scene, tween
+from kit import look
+from motion import INK, WHITE, Scene, ease, tween
 
 
-def positions(progress):
-    for row in range(2):
-        for col in range(4):
-            x = 215 + col * 113
-            if col >= 2:
-                x += progress * 315
-            yield x, 287 + row * 159
-    yield 1065, 287
-    yield 1065 - progress * 720, 366
+DYE = "#E2457E"
+RIGHT = "#F7B500"  # crossers going right
+LEFT = "#17B3A3"  # crossers going left
+TANK = (114, 196, 1166, 528)
+
+# Eight dye particles crowd the left half, two sit on the right.
+START = [(215 + c * 113, 287 + r * 159) for r in range(2) for c in range(4)]
+START += [(872, 318), (1040, 440)]
+# One possible exchange: three cross right, one crosses left, leaving 6 and 4.
+CROSS = {3: (1040, 262, 0.0), 7: (812, 452, 0.18), 2: (770, 262, 0.36), 8: (498, 368, 0.1)}
+# Later, two swap sides: the even spread survives the swap.
+SWAP = {1: (700, 340, -60), 2: (560, 460, 0)}
 
 
-def chamber(s, t, k, exchange=None, highlight=False, counting=False):
-    s.panel(114, 191, 1052, 337, WHITE, 35)
-    for y in range(206, 515, 27):
-        s.d.line((640, y, 640, y + 14), INK, 4)
-    for j, (x, y) in enumerate(positions(k)):
-        if exchange is not None and j in (1, 6):
-            x, y = (
-                (328 + 356 * exchange, 287) if j == 1 else (756 - 320 * exchange, 446)
-            )
-        x += 6 * sin(t * 3 + j)
+def tint(j, active):
+    if j in CROSS and active:
+        return RIGHT if CROSS[j][0] > START[j][0] else LEFT
+    return DYE
+
+
+def place(j, k, swap=0):
+    """Where particle j is after crossing progress k and swap progress."""
+    x, y = START[j]
+    if j in CROSS:
+        ex, ey, delay = CROSS[j]
+        u = ease(min(1, max(0, (k - delay) / 0.62)))
+        x, y = x + (ex - x) * u, y + (ey - y) * u - 46 * sin(pi * u)
+    if swap and j in SWAP:
+        ex, ey, arc = SWAP[j]
+        u = ease(swap)
+        x, y = x + (ex - x) * u, y + (ey - y) * u + arc * sin(pi * u)
+    return x, y
+
+
+def divider(s, box=TANK):
+    for y in range(box[1] + 16, box[3] - 16, 26):
+        s.d.line((640, y, 640, y + 13), (255, 255, 255), 4)
+
+
+def counts(s, xs):
+    left = sum(x < 640 for x in xs)
+    look.pill(s, 377, 156, f"{left} dye particles", "#FFFFFF", 30)
+    look.pill(s, 903, 156, f"{len(xs) - left} dye particles", "#FFFFFF", 30)
+
+
+def chamber(s, t, k, swap=None, highlight=False, counting=False, trails=False):
+    look.tank(s, TANK)
+    divider(s)
+    xs = []
+    for j in range(10):
+        x, y = place(j, k, swap or 0)
+        if trails and j in CROSS and k > CROSS[j][2]:
+            colour = tint(j, True)
+            sx, sy = START[j]
+            if abs(x - sx) > 40:
+                look.arrow(s, (sx, sy), (x - (22 if x > sx else -22), y), colour, 6, 20)
+        x += 5 * sin(t * 3 + j)
         y += 4 * cos(t * 4 + j)
+        xs.append(x)
         if highlight and j < 8 and t > j * 0.33:
-            s.d.ellipse((x - 43, y - 43, x + 43, y + 43), GOLD)
-        s.dot(x, y, 34, GOLD if exchange is not None and j in (1, 6) else ROSE)
-        s.d.ellipse((x - 19, y - 20, x - 5, y - 6), WHITE)
-        if counting and t >= 4 + j * 0.43:
-            s.text(x, y, str(j % 8 + 1), 32)
-    if (not counting or t >= 8.2) and k in (0, 1) and exchange is None:
-        s.badge(380, 191, "8 particles" if k == 0 else "5 particles", GOLD)
-        s.badge(900, 191, "2 particles" if k == 0 else "5 particles", GOLD)
+            look.glow(s, x, y, 62, "#FFE27A", 0.9)
+        colour = DYE
+        if swap is not None:
+            if j in SWAP:
+                colour = RIGHT  # the narration follows "the two yellow particles"
+        elif j in CROSS and k > CROSS[j][2]:
+            colour = tint(j, True)
+        if colour != DYE:
+            look.glow(s, x, y, 58, colour, 0.55)
+        look.sphere(s, x, y, 30, colour)
+        if counting and t >= 4 + j * 0.43 and j < 10:
+            s.text(x, y + 1, str(j % 8 + 1) if j < 8 else str(j - 7), 28, WHITE)
+    if (not counting or t >= 8.2) and swap is None:
+        counts(s, xs)
+    return xs
 
 
 @lru_cache(None)
@@ -69,122 +114,128 @@ def random_path(t, j):
 
 
 def water(s):
-    s.panel(114, 191, 1052, 337, WHITE, 35)
-    s.panel(130, 211, 1020, 297, BLUE, 24, 0)
+    look.tank(s, TANK)
 
 
 def motion(s, t):
     water(s)
     path = [random_path(j / 24, 3) for j in range(int(t * 24) + 1)]
     if len(path) > 1:
-        s.d.line(path[-100:], INK, 5)
-    s.dot(*path[-1], 21, ROSE)
-    s.text(640, 585, "Random motion changes direction.", 40)
+        o = s.overlay()
+        tail = path[-100:]
+        for i in range(1, len(tail)):
+            o.line((*tail[i - 1], *tail[i]), (255, 255, 255, int(40 + 200 * i / len(tail))), 5)
+    look.glow(s, *path[-1], 60, "#FFFFFF", 0.5)
+    look.sphere(s, *path[-1], 24, DYE)
+    look.caption(s, "Random motion changes direction.")
 
 
 def concentration(s, t):
     chamber(s, t, 0, counting=True)
-    s.text(640, 596, "Concentration = amount per unit volume", 39)
+    look.caption(s, "Concentration = amount per unit volume", size=36)
 
 
 def ask(s, t):
     chamber(s, t, 0)
-    s.text(640, 595, "Which side is more concentrated? Why?", 41)
+    look.caption(s, "Which side is more concentrated?")
 
 
 def explain(s, t):
     chamber(s, t, 0, highlight=True)
-    s.text(640, 597, "Equal volumes. More dye on the left.", 41)
+    look.caption(s, "Equal volumes. More dye on the left.")
 
 
 def cross(s, t):
-    k = tween(t, 3, 8, 0, 1)
-    chamber(s, t, k)
-    s.text(
-        640,
-        599,
-        "Four go right. One goes left."
-        if k == 1
-        else "Imagine half of each group crosses.",
-    )
+    k = tween(t, 3, 9, 0, 1)
+    xs = chamber(s, t, k, trails=True)
+    went_right = sum(1 for j in (3, 7, 2) if xs[j] > 640)
+    went_left = 1 if xs[8] < 640 else 0
+    if k == 0:
+        look.caption(s, "Watch both directions.")
+    else:
+        look.pill(s, 470, 596, f"{went_right} crossed right", RIGHT, 34)
+        look.pill(s, 840, 596, f"{went_left} crossed left", LEFT, 34, WHITE)
 
 
 def tally(s, t):
-    for j in range(4):
-        x = 340 + j * 198
-        s.dot(x, 247, 35, ROSE)
-        s.text(x, 327, "Right", 32)
-    s.dot(340, 415, 35, ROSE)
-    s.text(340, 491, "Left", 32)
+    look.card(s, (150, 180, 1130, 540), "#FFFFFF", 30, 0.0, 12)
+    for j in range(3):
+        x = 380 + j * 190
+        look.sphere(s, x, 262, 32, RIGHT)
+        look.arrow(s, (x - 40, 318), (x + 40, 318), RIGHT, 6, 18)
+    look.sphere(s, 380, 432, 32, LEFT)
+    look.arrow(s, (420, 488), (340, 488), LEFT, 6, 18)
+    s.text(230, 262, "Right", 32)
+    s.text(230, 432, "Left", 32)
     if t > 2:
         k = tween(t, 2, 3.5, 0, 1)
-        s.d.line((271, 192, 271 + 136 * k, 192 + 338 * k), INK, 7)
+        s.d.line((380, 300, 380, 300 + 100 * k), INK, 6)
     if t > 5:
-        s.text(750, 452, "3 more went right.", 42)
-    s.text(640, 591, "Net movement means the overall change.", 40)
+        s.text(840, 432, "2 more went right.", 40)
+    look.caption(s, "Net movement means the overall change.")
 
 
 def check(s, t):
-    s.badge(640, 249, "6 dye particles go right", GOLD)
-    s.badge(640, 376, "2 dye particles go left", GOLD)
-    s.text(640, 536, "What is the net movement?")
-    s.text(640, 600, "Give a number and a direction.", 36)
+    look.pill(s, 640, 262, "6 dye particles go right", RIGHT, 34)
+    look.pill(s, 640, 382, "2 dye particles go left", LEFT, 34, WHITE)
+    look.caption(s, "What is the net movement?", 530, 42)
+    s.text(640, 612, "Give a number and a direction.", 34)
 
 
 def feedback(s, t):
+    look.card(s, (150, 180, 1130, 520), "#FFFFFF", 30, 0.0, 12)
     for row, n in enumerate([6, 2]):
-        s.text(225, 258 + row * 151, ["Right", "Left"][row], 37)
+        s.text(240, 268 + row * 151, ["Right", "Left"][row], 34)
         for j in range(n):
-            s.dot(374 + j * 134, 258 + row * 151, 36, ROSE)
+            look.sphere(s, 384 + j * 128, 268 + row * 151, 34, [RIGHT, LEFT][row])
     for j in range(2):
         if t > 1.5 + j * 2:
-            s.d.line((330 + j * 134, 210, 417 + j * 134, 455), INK, 7)
+            s.d.line((384 + j * 128, 312, 384 + j * 128, 375), INK, 6)
     if t > 5:
-        s.text(640, 576, "6 right  −  2 left  =  4 right")
+        look.caption(s, "6 right  −  2 left  =  4 right", size=40)
 
 
 def concept(s, t):
-    chamber(s, t, tween(t, 4, 10, 0, 1))
-    s.text(640, 581, "Net movement from higher to lower concentration", 37)
-    s.text(640, 637, "caused by random motion", 34)
+    chamber(s, t, tween(t, 4, 10, 0, 1), trails=True)
+    look.caption(s, "Net movement: higher to lower concentration", 586, 34)
+    s.text(640, 648, "caused by random motion", 32)
 
 
 def transfer(s, t):
-    chamber(s, 0, 1)
-    s.text(640, 587, "Do the particles stop moving? Explain.", 39)
+    chamber(s, t, 1)
+    look.caption(s, "Have the particles stopped moving?")
 
 
 def balanced(s, t):
     chamber(s, t, 1, tween(t, 2, 7, 0, 1))
-    s.text(640, 599, "On average, as many cross each way.", 40)
+    look.caption(s, "On average, as many cross each way.")
 
 
 def reverse(reveal):
     def paint(s, t):
-        # Mirror the starting distribution without reversing the text.
-        s.panel(114, 191, 1052, 315, WHITE, 35)
-        for y in range(207, 488, 27):
-            s.d.line((640, y, 640, y + 14), INK, 4)
-        k = tween(t, 1, 6, 0, 1) if reveal else 0
-        for j, (x, y) in enumerate(positions(k)):
-            if reveal and j == 9:
-                x = 1065 - 720 * tween(t, 5, 8, 0, 1)
-            x = 1280 - x + 6 * sin(4 * t + j)
-            y += 9 * cos(3 * t + j)
-            s.dot(x, y, 30, GOLD if reveal and j == 9 else ROSE)
-            s.d.ellipse((x - 16, y - 17, x - 5, y - 6), WHITE)
+        # Mirror the crowded half to the right without mirroring any text.
+        look.tank(s, TANK)
+        divider(s)
+        k = tween(t, 1, 7, 0, 1) if reveal else 0
+        for j in range(10):
+            x, y = place(j, k)
+            x = 1280 - x + 5 * sin(4 * t + j)
+            y += 7 * cos(3 * t + j)
+            odd = reveal and j == 8 and k > 0.1
+            if odd:
+                look.glow(s, x, y, 58, RIGHT, 0.6)
+            look.sphere(s, x, y, 28, RIGHT if odd else "#8A7BD8")
         if reveal:
             x = tween(t, 4, 6, 795, 475)
             if x < 791:
-                s.d.line((795, 525, x, 525), INK, 7)
-                s.d.polygon([(x, 506), (x - 26, 525), (x, 544)], INK)
-        s.text(
-            640,
-            597,
-            "More will go left than right, at first."
+                look.arrow(s, (795, 562), (x, 562), INK, 7, 24)
+        look.caption(
+            s,
+            "Overall: left. One particle can still go right."
             if reveal
             else "Which way overall? Can any go back?",
-            41,
+            632 if reveal else 596,
+            34 if reveal else 38,
         )
 
     return paint
@@ -194,8 +245,8 @@ def spread(s, t):
     water(s)
     for j in range(120):
         x, y = random_path(4 * t, j)
-        s.dot(x, y, 10, ROSE)
-    s.text(640, 586, "Time sped up   •   Only dye shown", 37)
+        look.sphere(s, x, y, 10, DYE, light=False)
+    look.caption(s, "Time sped up   •   Only dye shown", size=34)
 
 
 SCENES = [
@@ -205,7 +256,7 @@ SCENES = [
         "A drop of dye in still water",
         14,
         pipette,
-        BLUE,
+        "#9DDCFF",
         "A drop of dye starts at one end of a narrow tank. Nobody stirs. Could the colour reach the other end? What might make it move?",
         4,
         hint="Think about what is moving even when there is no current.",
@@ -214,14 +265,14 @@ SCENES = [
         "A closer look",
         11,
         collision,
-        BLUE,
+        "#9DDCFF",
         "Zoom in. Even in still water, water molecules move. Watch these blue molecules bump into the pink dye particle. Each knock changes its direction. This is a simplified view.",
     ),
     Scene(
         "Follow just one dye particle",
         10,
         motion,
-        BLUE,
+        look.STUDIO,
         "Trace the pink particle's path with your finger. Sometimes it goes back on itself. We call this random motion. So how can the colour spread overall?",
     ),
     beat("riddle", 5.5),
@@ -229,85 +280,85 @@ SCENES = [
         "Where is the dye crowded?",
         11,
         concentration,
-        MINT,
+        look.STUDIO,
         "Let's count just the dye particles. That dotted line is imaginary. It splits the water into two equal volumes. Concentration tells us how much dye there is per unit of volume.",
     ),
     Scene(
         "Compare equal volumes",
         4,
         ask,
-        BLUE,
+        look.STUDIO,
         "So which side has the higher concentration?",
     ),
     Scene(
         "Eight compared with two",
         10,
         explain,
-        MINT,
+        look.STUDIO,
         "The left. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left.",
     ),
     Scene(
         "One possible exchange",
         12,
         cross,
-        MINT,
-        "Let's slow things down. Imagine half of each group happens to cross. Watch both directions. Four go right. One goes left. The fraction can be different each time.",
+        look.STUDIO,
+        "Let's slow things down and watch both directions. Three dye particles happen to cross to the right. One crosses to the left. Next time the numbers could be different.",
     ),
     beat("cross", 3.5),
     Scene(
         "What counts as overall?",
         10,
         tally,
-        MINT,
-        "Match one journey to the right with one to the left. Those two balance. That leaves three more going right. We call that overall change the net movement.",
+        look.STUDIO,
+        "Match one journey to the right with one to the left. Those two balance. That leaves two more going right. We call that overall change the net movement.",
     ),
     Scene(
         "Another moment in a tank",
         4,
         check,
-        BLUE,
+        look.STUDIO,
         "Try a different count. Six go right and two go left. What's the net movement?",
     ),
     Scene(
         "Match opposite journeys",
         10,
         feedback,
-        MINT,
+        look.STUDIO,
         "Pair off two going right with the two going left. That leaves four going right. Eight is the total number of crossings. Four to the right is the net movement.",
     ),
     Scene(
         "Diffusion",
         12,
         concept,
-        MINT,
+        look.STUDIO,
         "The dye has no preferred direction. But more particles start on the crowded side. Random motion produces a net movement from higher to lower concentration. That's diffusion.",
     ),
     Scene(
         "Back to the tank",
         11,
         spread,
-        BLUE,
+        look.STUDIO,
         "Back to our tank. We've sped up the motion and hidden the water. Each dye particle moves randomly. Together, the particles spread through the water without stirring.",
     ),
     Scene(
         "Now the colour looks even",
         4,
         transfer,
-        BLUE,
+        look.STUDIO,
         "Here is a snapshot taken later. Someone says the particles must have stopped, because the colour looks even. Are they right?",
     ),
     Scene(
         "Movement continues",
         10,
         balanced,
-        MINT,
+        look.STUDIO,
         "They still move. Follow the two yellow particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even.",
     ),
     Scene(
         "Try a gas instead",
         17,
         reverse(False),
-        BLUE,
+        look.STUDIO,
         "Imagine scent particles in still air. The two halves have equal volumes. The scent is more concentrated on the right. Predict the net direction. Could an individual particle move the other way?",
         5,
         hint="Separate what one particle can do from what happens to the group.",
@@ -316,7 +367,7 @@ SCENES = [
         "Overall and individual motion",
         12,
         reverse(True),
-        MINT,
+        look.STUDIO,
         "The net movement is to the left, from the higher concentration towards the lower one. An individual particle can still go right. Random motion explains both observations.",
     ),
     beat("finish", 6.5),

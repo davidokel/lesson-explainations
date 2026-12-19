@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache
+import inspect
 from math import ceil
 from pathlib import Path
 
@@ -56,10 +57,125 @@ def alternate(size):
     )
 
 
+# Every stage is drawn at twice the size and box-filtered down, so edges, curves
+# and strokes come out smooth. Painters keep using 1280 x 720 coordinates: the
+# proxies below scale geometry, line widths, radii and fonts on the way in.
+SS = 2
+
+
+def _scaled(value):
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return value * SS
+    if isinstance(value, (list, tuple)):
+        return type(value)(_scaled(v) for v in value)
+    return value
+
+
+@lru_cache(None)
+def _big(face):
+    """The same face at the supersampled size, keeping Fredoka's weight axis."""
+    path = str(getattr(face, "path", ""))
+    if path.endswith("Fredoka.ttf"):
+        return font(face.size * SS)
+    if path.endswith("OpenSans-Bold.ttf"):
+        return alternate(face.size * SS)
+    return face.font_variant(size=face.size * SS)
+
+
+_MEASURE = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+_SCALE = {"xy", "radius", "width", "stroke_width", "spacing", "bounding_circle"}
+
+
+class Draw:
+    """ImageDraw in stage coordinates, drawing on the supersampled canvas."""
+
+    def __init__(self, image, mode=None):
+        self._d = ImageDraw.Draw(image, mode)
+
+    def _call(self, name, *args, **kw):
+        method = getattr(ImageDraw.ImageDraw, name)
+        bound = inspect.signature(method).bind(self._d, *args, **kw)
+        bound.apply_defaults()
+        a = bound.arguments
+        for key in _SCALE & a.keys():
+            if key == "width":
+                a[key] = max(a[key], 1) * SS if name == "line" else a[key] * SS
+            else:
+                a[key] = _scaled(a[key])
+        if a.get("font") is not None:
+            a["font"] = _big(a["font"])
+        if name == "point":
+            for x, y in _points(a["xy"]):
+                self._d.rectangle((x, y, x + SS - 1, y + SS - 1), a.get("fill"))
+            return None
+        return method(*bound.args, **bound.kwargs)
+
+    def textbbox(self, xy, text, font=None, *args, **kw):
+        return _MEASURE.textbbox(xy, text, font, *args, **kw)
+
+    def textlength(self, text, font=None, *args, **kw):
+        return _MEASURE.textlength(text, font, *args, **kw)
+
+    def __getattr__(self, name):
+        if name in {"line", "ellipse", "rectangle", "rounded_rectangle", "polygon",
+                    "arc", "pieslice", "chord", "regular_polygon", "text", "point"}:
+            return lambda *args, **kw: self._call(name, *args, **kw)
+        raise AttributeError(name)
+
+
+def _points(xy):
+    flat = list(xy)
+    if flat and isinstance(flat[0], (int, float)):
+        return list(zip(flat[0::2], flat[1::2]))
+    return [tuple(p) for p in flat]
+
+
+class Canvas:
+    """The stage image. Pasted art is upscaled; reads see the finished frame."""
+
+    def __init__(self, hi):
+        self.hi = hi
+        self.size = (hi.width // SS, hi.height // SS)
+        self.width, self.height = self.size
+        self._cache = {}
+
+    def _up(self, im, resample=Image.Resampling.BICUBIC):
+        if not isinstance(im, Image.Image):
+            return im
+        key = id(im)
+        hit = self._cache.get(key)
+        if hit is None or hit[0] is not im:
+            hit = (im, im.resize((im.width * SS, im.height * SS), resample))
+            self._cache[key] = hit
+        return hit[1]
+
+    def paste(self, im, box=None, mask=None):
+        self.hi.paste(
+            self._up(im),
+            _scaled(box) if box is not None else None,
+            self._up(mask, Image.Resampling.BILINEAR) if mask is not None else None,
+        )
+
+    def final(self):
+        return self.hi.reduce(SS)
+
+    def __getattr__(self, name):
+        return getattr(self.final(), name)
+
+
 class Stage:
     def __init__(self, background):
-        self.image = Image.new("RGB", (1280, 720), background)
-        self.d = ImageDraw.Draw(self.image)
+        # A background is a colour or a painter, such as a lit kit.look backdrop.
+        flat = WHITE if callable(background) else background
+        self.hi = Image.new("RGB", (1280 * SS, 720 * SS), flat)
+        self.image = Canvas(self.hi)
+        self.d = Draw(self.hi)
+        if callable(background):
+            background(self)
+
+    def overlay(self):
+        """A translucent drawing layer in stage coordinates."""
+        return Draw(self.hi, "RGBA")
 
     def text(self, x, y, s, size=44, colour=INK):
         face = text_face(size, s)
@@ -125,4 +241,4 @@ class Scene:
             stage.text(640, 88 + tween(t, 0, 0.36, -17, 0), self.title, 62)
         self.paint(stage, t)
         stage.pause(t - self.seconds + self.pause, self.pause)
-        return stage.image
+        return stage.image.final()

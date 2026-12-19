@@ -14,6 +14,14 @@ from motion import Scene
 from player import write_player
 
 
+def _own_challenge(name):
+    path = Path("lessons") / (name + ".json")
+    if not path.is_file():
+        return None
+    case = json.loads(path.read_text()).get("practice", {}).get("challenge")
+    return Challenge(**case) if case else None
+
+
 class LearningChecks(unittest.TestCase):
     def test_catalogue(self):
         data = json.loads(
@@ -26,7 +34,9 @@ class LearningChecks(unittest.TestCase):
         for name, entry in data.items():
             with self.subTest(name=name):
                 steps = entry["steps"]
-                self.assertEqual(entry["challenge"], CASES[name].html(steps))
+                # A lesson rewritten since the shared cases may carry its own check.
+                own = _own_challenge(name)
+                self.assertEqual(entry["challenge"], (own or CASES[name]).html(steps))
                 self.assertIn("Almost there", entry["practice"])
                 self.assertIn("answerkey", entry["practice"])
                 self.assertIn("data-revisit", entry["support"])

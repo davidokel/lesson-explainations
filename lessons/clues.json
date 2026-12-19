@@ -154,5 +154,22 @@
    "reasoning": "It is the same idea as the round tower's ladder. With the bridge pulled up, attackers have no easy way across, so the people and treasures inside are safer.",
    "replay": 6
   }
- }
+ },
+ "coaching": [
+  [
+   "Why the door was so high",
+   6,
+   "Pretend you are a raider at the bottom of the tower. Explain what you would need to get in, and why the monks made sure you didn't have it."
+  ],
+  [
+   "What made books so precious",
+   2,
+   "Imagine copying one page of your favourite book by hand, decorating the first letter. How long would a whole book take?"
+  ],
+  [
+   "What the top windows were for",
+   8,
+   "Stand in the middle of a room and call out. Now imagine calling from the top of a 30-metre tower with windows facing every way. Who could hear you?"
+  ]
+ ]
 }
