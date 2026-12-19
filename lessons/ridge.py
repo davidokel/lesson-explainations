@@ -98,9 +98,8 @@ SCENES = [
     shot(
         5,
         "A crack in Ireland",
-        "So if a deep crack opened in Ireland, would lava come straight out of it? | Think about what would have to be waiting underneath.",
+        "So if a deep crack opened in Ireland, would lava come straight out of it?",
         True,
-        hint="A crack is only a path. || Is there molten rock under Ireland today?",
     ),
     shot(
         6,
@@ -136,13 +135,13 @@ SCENES = [
     shot(
         12,
         "Test the rule",
-        "Here are two boundaries, seen from above. At [[A]], plates slide past each other. At [[B]], they move apart. | So where would hot rock rise and start melting?",
+        "Here are two boundaries, seen from above. Watch the arrows. | Where would hot rock rise and start melting, [[A]] or [[B]]?",
         hint="Which motion leaves a gap for rock to rise into? || Where would the pressure on that rock fall?",
     ),
     shot(
         13,
         "Check your prediction",
-        "At [[B]]! Spreading lets hot rock rise and the pressure drops. | At [[A]], sliding can cause earthquakes, but usually produces little magma.",
+        "At [[B]]! There the plates move apart, so hot rock rises and the pressure drops. | At [[A]], the plates slide past each other. That can cause earthquakes, but usually produces little magma.",
         True,
     ),
     shot(
@@ -163,12 +162,13 @@ SCENES = [
     shot(
         17,
         "An unfamiliar coastline",
-        "Here's the same kind of boundary on another coast, with the ocean on the right. | Follow the plate down from the trench. | The volcanoes won't be at the trench. They form further inland.",
+        "Here's the same kind of boundary on another coast, with the ocean on the right. | Follow the plate down from the trench. | Where will volcanoes form: at the trench, or further inland? Explain why.",
+        hint="Where is the plate deep enough to release water? || Which surface lies above that part of the plate?",
     ),
     shot(
         18,
         "Check your reasoning",
-        "Why inland? At the trench the plate has only just started to sink. | Further down, water helps mantle above the plate melt. | That's under the land, so that's where magma can rise.",
+        "Inland, not at the trench. At the trench the plate has only just started to sink. | Further down, water helps mantle above the plate melt. | That's under the land, so that's where magma can rise.",
         True,
     ),
     shot(
@@ -177,14 +177,9 @@ SCENES = [
         "Look along the coast from above. | The oceanic plate sinks along a whole stretch of coastline. | That's why volcanoes can form a chain roughly parallel to the trench.",
     ),
     shot(
-        20,
-        "Back to the Atlantic",
-        "Back to our two islands. | Now we can explain why eruptions are much more likely in Iceland than in Ireland today.",
-    ),
-    shot(
         21,
         "Explain the difference",
-        "Iceland sits on a spreading ridge. Hot mantle rises, pressure drops, and some rock melts. | A hotspot supplies extra magma too. | Ireland has evidence of ancient lava, but today it's far from that spreading boundary.",
+        "Back to our two islands. Iceland sits on a spreading ridge. Hot mantle rises, pressure drops, and some rock melts. | A hotspot supplies extra magma too. | Ireland has evidence of ancient lava, but today it's far from that spreading boundary.",
         True,
     ),
 ]

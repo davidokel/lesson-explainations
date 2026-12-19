@@ -136,13 +136,22 @@ def atlas(s, t, i, l, b, c):
     s.image.paste(chart("andes" if i == 14 else "atlantic"))
     if i == 14:
         l("South America", 790, 236)
-        l("Pacific", 201, 296)
-        path = [(476, 110), (458, 175), (467, 242), (553, 328), (563, 402), (531, 586)]
-        reveal(d, path, ease(t / 3), GOLD, 10)
-        l("Andes", 801, 420, (558, 387))
+        l("Nazca plate", 201, 296)
+        coast = [(476, 110), (458, 175), (467, 242), (553, 328), (563, 402), (531, 586)]
+        # The boundary is offshore: a trench just west of the coast.
+        trench = [(x - 46, y) for x, y in coast]
+        reveal(d, trench, ease(t / 3), GOLD, 10)
+        l("Trench", 300, 520, trench[4])
+        if t > 2:
+            # The Andes are mountains on land, a little way inland.
+            for x, y in coast[1:]:
+                for dy in (-20, 22):
+                    px, py = x + 46, y + dy
+                    d.polygon([(px - 16, py + 12), (px, py - 16), (px + 16, py + 12)], ASH, W, 2)
+            l("Andes", 830, 430, (611, 412))
         if t > b:
-            arrow(d, (300, 384), (445, 384), W, 10)
-            arrow(d, (740, 360), (627, 360), W, 10)
+            arrow(d, (250, 384), (395, 384), W, 10)
+            arrow(d, (760, 330), (650, 330), W, 10)
         return
     f = ease((t - b) / 2.3) if i == 2 else 0 if i == 20 else 1
     path = [
@@ -361,7 +370,8 @@ def compare(s, t, i, l, b):
                 W,
                 10,
             )
-        l(("A   Sliding", "B   Spreading")[j], cx, 565, focus=bool(i == 13 and j))
+        names = ("A   Sliding", "B   Spreading") if i == 13 else ("A", "B")
+        l(names[j], cx, 565, focus=bool(i == 13 and j))
     l("Seen from above", 640, 160)
     if i == 13:
         for k in range(8):
@@ -434,10 +444,6 @@ def coast(s, t, i, l, b, c):
                 growth = ease((a - 0.8) * 5)
                 cone(s, X(760), 201, growth)
                 d.line((X(760), 202, X(760), 201 - 109 * growth), HOT, 12)
-    if i == 17 and t > c:
-        cone(s, X(760), 201, ease((t - c) / 1.2))
-        if t > c + 1.2:
-            l("Volcanoes form here", X(1010), 120, (X(760), 160))
     if i == 19:
         cone(s, X(760), 201, 1)
         # Expand the overhead view from the same volcanic centre.
@@ -489,7 +495,7 @@ titles = [
     "The Andes",
     "Subduction",
     "Where does the rock melt?",
-    "Inland, not at the trench",
+    "Where will volcanoes form?",
     "Why inland?",
     "A coast seen from above",
     "Why Iceland today?",

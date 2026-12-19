@@ -172,7 +172,7 @@ KEPT = {
     "sunlight": (0, 4),
     "fractions": (0, 4),
     "diffusion": (0, 4),
-    "ridge": (1, 2),
+    "ridge": (2, 3),
     "heart": (0, 2),
 }
 # Lessons rewritten since publication. A fresh render brings its own prompts
