@@ -20,32 +20,21 @@
    "heading": "A monastery",
    "focus": "church",
    "label": "The church",
-   "say": "A monastery was like a small village around a church. | Monks lived here. They prayed in the church many times every day, and even at night."
-  },
-  {
-   "show": "sequence",
-   "heading": "A monk's day",
-   "items": [
-    "Pray",
-    "Farm and build",
-    "Teach and write"
-   ],
-   "loop": true,
-   "say": "Between prayers, they worked. | They farmed, cooked and built. | They taught young students, and some copied books by hand."
+   "say": "A monastery was like a small village around a church. | Monks prayed there many times a day. In between, they farmed, taught and copied books."
   },
   {
    "show": "manuscript",
    "heading": "Copying a book by hand",
    "focus": "letter",
    "label": "Decorated letter",
-   "say": "There was no printing yet, so every book was written by hand. | Letter by letter, with a goose-feather quill. The most important letters were decorated with gold, spirals and knots."
+   "say": "There was no printing yet, so every book was copied by hand. | Letter by letter, with a goose-feather quill. The most important letters were decorated in bright colours, with spirals and knots."
   },
   {
    "show": "manuscript",
    "heading": "A treasure",
    "focus": "page",
    "label": "Calfskin page",
-   "say": "{warm} Every page was made from calfskin. | One great book could take years, and the skins of many calves. The Book of Kells was made the same way, around the year eight hundred. You can still see it in Trinity College Dublin."
+   "say": "{warm} The pages were calfskin, and one great book could take years. | The Book of Kells, made around the year eight hundred, is one. You can still see it in Trinity College Dublin. Books, silver cups and bells were a monastery's treasures."
   },
   {
    "show": "monastery",
@@ -53,7 +42,7 @@
    "focus": "door",
    "label": "Door high up",
    "voice": "learner",
-   "say": "{surprised} Wait, look at that tall tower. | Its door is halfway up the wall! How would you even get in?"
+   "say": "{surprised} Wait, look at that tall tower. | Its door is way above my head! How would you even get in?"
   },
   {
    "show": "compare",
@@ -90,18 +79,18 @@
    "show": "sequence",
    "heading": "Safer, not perfect",
    "items": [
-    "No door to smash",
-    "Ladder taken in",
+    "No door at ground level",
+    "Ladder pulled inside",
     "Treasures upstairs"
    ],
-   "say": "So there was no door at the bottom to smash. | The ladder came inside, and the treasures were kept upstairs. | It wasn't perfect. In the year nine fifty, raiders set fire to the tower at Slane."
+   "say": "So there was no door at ground level to smash. | The ladder was pulled inside, and the treasures were kept upstairs. | It wasn't perfect. In the year nine fifty, raiders set fire to the tower at Slane."
   },
   {
    "show": "monastery",
    "heading": "A bell house",
    "focus": "windows",
    "label": "Bell windows",
-   "say": "And the view? | At the very top, windows faced every way. A monk rang a hand bell there to call everyone to prayer. That's why the Irish name for a round tower is cloigtheach. It means bell house."
+   "say": "And the view? | At the very top, windows faced every way, so a hand bell rung there could be heard all around. It called everyone to prayer. That's why the Irish name for a round tower is cloigtheach. It means bell house."
   },
   {
    "show": "guide",
@@ -138,17 +127,17 @@
   "tomorrow": [
    [
     "Why did round towers have their door so high up?",
-    "To keep treasures like books and gold safe from raiders. Once the ladder was taken inside, there was no easy way in."
+    "To keep treasures like books and silver safe from raiders. Once the ladder was taken inside, there was no easy way in."
    ],
    [
-    "What were the windows at the top for?",
-    "A monk rang a hand bell there to call everyone to prayer. The Irish name, cloigtheach, means bell house."
+    "Why were there windows facing every way at the top?",
+    "So a hand bell rung there could be heard all around, calling everyone to prayer. The Irish name, cloigtheach, means bell house."
    ]
   ],
   "next_week": [
    [
     "Why was a book like the Book of Kells such a treasure?",
-    "Every letter was written and decorated by hand, often with gold, on calfskin pages. One book took years and many calves."
+    "Every letter was written and decorated by hand, in bright colours, on calfskin pages. One book took years and many calves."
    ]
   ],
   "mistake": "Saying the door was high for the view, or that the towers made monasteries completely safe.",
@@ -170,7 +159,7 @@
    "compare": "The height of the door is what matters. A door at ground level can be broken down. A raised door has to be climbed to first, and the ladder can be pulled inside. That is why round towers kept treasures safer, though not perfectly.",
    "transfer": "Imagine a fort whose only way in is a wooden bridge over a deep ditch. The defenders can pull the bridge up. Why would they?",
    "reasoning": "It is the same idea as the round tower's ladder. With the bridge pulled up, attackers have no easy way across, so the people and treasures inside are safer.",
-   "replay": 8
+   "replay": 7
   }
  }
 }
