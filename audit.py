@@ -86,12 +86,27 @@ ACTIONS = re.compile(
 )
 
 
+HYPOTHETICAL = re.compile(r"\b(would|could|can|might|may|will|if)\b", re.I)
+
+
+def promised(line):
+    """The first motion word said as happening now, outside questions and
+    what-ifs ("Would it rise?", "Magma can rise" describe, not show)."""
+    for sentence in re.split(r"(?<=[.!?])\s+", line):
+        if sentence.rstrip().endswith("?") or HYPOTHETICAL.search(sentence):
+            continue
+        word = ACTIONS.search(sentence)
+        if word:
+            return word
+    return None
+
+
 def still_actions(steps, moving):
     """Spoken beats that describe motion while nothing on screen changes."""
     found = []
     for i, step in enumerate(steps, 1):
         for a, b, line in step["phrases"]:
-            word = ACTIONS.search(line)
+            word = promised(line)
             if word and b - a >= 1 and not any(a - 0.25 <= t <= b + 0.5 for t in moving):
                 found.append(f"{i} says '{word[0]}' but nothing moves: {line[:48]}")
     return found
