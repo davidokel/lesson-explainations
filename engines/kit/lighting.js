@@ -2,6 +2,10 @@
 // Filmic tone mapping, soft real shadows, image-based reflections, a low key light
 // and a cool rim so silhouettes read against the sky. Build functions receive the
 // renderer as their fourth argument; without it the lights still work.
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 export const MOODS={
@@ -40,4 +44,21 @@ export function lighting(T,scene,renderer,{mood='golden',target=[0,0,0],span=4,s
 export function shadows(root){
  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
  return root;
+}
+
+// Soft bloom so emissive things (lava, sparks, glowing cells) breathe light.
+// film.mjs calls renderer.render(scene,camera); this routes that call through a
+// composer, and the composer's own inner render calls go straight through.
+export function bloom(T,renderer,scene,camera,{strength=.55,radius=.5,threshold=.82}={}){
+ if(!renderer)return;
+ const size=renderer.getSize(new T.Vector2());
+ const composer=new EffectComposer(renderer);
+ composer.addPass(new RenderPass(scene,camera));
+ composer.addPass(new UnrealBloomPass(size,strength,radius,threshold));
+ composer.addPass(new OutputPass());
+ const raw=renderer.render.bind(renderer);let inside=false;
+ renderer.render=(s,c)=>{
+  if(inside)return raw(s,c);
+  inside=true;try{composer.render()}finally{inside=false}
+ };
 }

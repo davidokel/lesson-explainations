@@ -1,7 +1,16 @@
 import {mix,smooth,seed,noise,crags,grid,sunset,mist} from './landscape.js';
-export function build(T,scene,camera){
+import {bloom} from './kit/lighting.js';
+export function build(T,scene,camera,renderer){
  const rand=seed(),C=c=>new T.Color(c);
- sunset(T,scene);
+ const key=sunset(T,scene);
+ if(renderer){
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ }
+ // A low sun rakes across the crags; real shadows give the slopes their form.
+ key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+ const sc=key.shadow.camera;sc.left=sc.bottom=-9;sc.right=sc.top=9;sc.near=.5;sc.far=40;
+ key.shadow.bias=-.0005;key.shadow.normalBias=.03;
  const basin=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshBasicMaterial({color:0x202236}));basin.rotation.x=-Math.PI/2;basin.position.y=-.72;scene.add(basin);
  function river(z){return (.82*Math.sin(z*1.35)+.75*Math.sin(z*.61))*smooth(z*.6)}
  const rock=grid(T,23,22,206,200,(x,z)=>{
@@ -11,12 +20,18 @@ export function build(T,scene,camera){
    const cone=3.8*Math.exp(-.46*Math.max(0,r-.68))-Math.max(0,.68-r)*2;
    const rim=Math.max(0,1-Math.abs(r-.72)*2);
    const floor=cone+(.49*n+.09*Math.cos(Math.atan2(z,x)*19))*Math.min(1,r)*smooth((5-r)*.35);
-   const y=floor+(1-stream)*(.8*n+.17*noise(x*8,z*8)+.33)-.28*stream+rim*.12;
+   const y=floor+(1-stream)*(.62*n+.06*noise(x*8,z*8)+.3)-.28*stream+rim*.12;
    const col=C(0x161831).lerp(C(0x636176),smooth(n+.4));
    col.lerp(C(0xbd3924),Math.max(stream*.98,1-smooth(r-1)));
    return [y,col]
  });
- const mount=new T.Mesh(rock,new T.MeshLambertMaterial({vertexColors:true,flatShading:true}));scene.add(mount);
+ const mount=new T.Mesh(rock,new T.MeshStandardMaterial({vertexColors:true,flatShading:false,roughness:.88,metalness:0}));
+ mount.castShadow=mount.receiveShadow=true;scene.add(mount);
+ // Molten rock lights its own surroundings: warm light pools at the vent and down the flow.
+ const vent=new T.PointLight(0xff6a2a,38,9,1.6);vent.position.set(0,4.5,0);scene.add(vent);
+ for(const z of [1.6,3.2,4.8,6.4]){
+  const glow=new T.PointLight(0xff5a1e,9,3.2,1.8);glow.position.set(river(z),.9,z);scene.add(glow);
+ }
  // A ribbon draped over the actual vertices keeps melt on the surface.
  const p=rock.attributes.position;
  const coords=[],uv=[],tri=[];
@@ -56,8 +71,10 @@ export function build(T,scene,camera){
  const a=rand()*6.28,v=rand()*1.34,m=new T.Mesh(gem,amber);scene.add(m);
  sparks.push({m,x:v*Math.cos(a),z:v*Math.sin(a),speed:.56+rand()*.52,h:.54+rand()*1.24});
  }
+ bloom(T,renderer,scene,camera,{strength:.75,radius:.55,threshold:.72});
  return (t,u)=>{
   mat.uniforms.tm.value=t;
+  vent.intensity=38+6*Math.sin(t*5.1)+4*Math.sin(t*8.3);
   sparks.forEach(({m,x,z,h,speed},i)=>{const f=(t*speed+i*.618)%1;m.position.set(x*f,3.64+h*4*f*(1-f)-f*f*.5,z*f);m.scale.setScalar(.35+Math.sin(f*Math.PI)*.65)});
   plume.forEach((m,i)=>{let f=i<9?i/30:((i-9)/23+t*.09)%1;
   m.position.set(f*f*4+Math.sin(t*.84+i)*f,3.99+f*5,-.15+Math.sin(i)*f);

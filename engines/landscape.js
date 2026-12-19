@@ -23,7 +23,7 @@ export function grid(T,w,h,n,m,vertex){
  return geo;
 }
 export function sunset(T,scene){
- scene.fog=new T.FogExp2(0xbe8c91,.035);
+ scene.fog=new T.FogExp2(0xb98592,.028);
  const sky=new T.Mesh(new T.SphereGeometry(120,40,24),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,
  vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -39,11 +39,12 @@ export function sunset(T,scene){
  }`}));
  scene.add(sky);
  const key=new T.DirectionalLight(0xffbe80,2.7);key.position.set(-6,3,-4);
- scene.add(key,new T.HemisphereLight(0x9bcfff,0x72456a,1.6));
+ scene.add(key,new T.HemisphereLight(0x9bcfff,0x72456a,1.25));
  for(let k=0;k<3;k++){
  const g=grid(T,80,9,160,10,(x,z)=>[.4+k*.65+crags(x*.37+31*k,z*.25)*4-Math.abs(z)*.46,new T.Color(0x383953)]);
  const hill=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}));hill.position.z=-10-6*k;scene.add(hill);
  }
+ return key;
 }
 export function mist(T){
  const cv=document.createElement('canvas');cv.width=cv.height=128;

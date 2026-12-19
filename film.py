@@ -34,7 +34,9 @@ def plate(stage, name, count, t, labels=None, age="middle"):
     folder = Path("out") / f"{name}-{count}"
     i = max(0, min(count - 1, round(t * 24)))
     with Image.open(folder / f"{i:04d}.jpg") as image:
-        stage.image.paste(image.resize((1280, 720), Image.Resampling.BICUBIC))
+        # Straight onto the supersampled canvas: one resize, no double blur.
+        size = stage.hi.size
+        stage.hi.paste(image.convert("RGB").resize(size, Image.Resampling.LANCZOS))
     if labels and t * 24 >= SETTLE.get(name, count - 1) + 6:
         from studio import Layout
 

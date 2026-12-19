@@ -13,7 +13,7 @@ const dir='out/' +name+'-'+count;
 await mkdir(dir,{recursive:true});
 const {outputFiles:[bundle]}=await build({stdin:{contents:`import * as T from 'three';${entry}
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-renderer.setSize(960,540);
+renderer.setSize(1920,1080);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,16/9,.05,300);
 const draw=${model?'model(T,scene,camera,data,renderer)':'build(T,scene,camera,renderer)'};
 window.frame=async(i,n)=>{

@@ -1,5 +1,10 @@
 // Track the marked erythrocyte through a bend in a small blood vessel.
-export function build(T, scene, camera) {
+import {bloom} from './kit/lighting.js'
+export function build(T, scene, camera, renderer) {
+  if (renderer) {
+    renderer.toneMapping = T.ACESFilmicToneMapping
+    renderer.toneMappingExposure = .82
+  }
   const {sin, cos, PI} = Math
   camera.fov = 36
   camera.near = 0.1
@@ -20,8 +25,10 @@ export function build(T, scene, camera) {
     return new T.Vector2(1.65*r, -1.65*cos(a)*(.103 + 1.001*q - .561*q*q))
   })
   const shape = new T.LatheGeometry(profile, 96)
-  const red = new T.MeshPhongMaterial({
-    color: 0xf62b32, specular: 0xff8372, shininess: 29, emissive: 0x4b031c
+  // Soft, wet and slightly translucent: sheen on the rim, a gentle clear coat.
+  const red = new T.MeshPhysicalMaterial({
+    color: 0xe8252f, roughness: .42, clearcoat: .55, clearcoatRoughness: .3,
+    sheen: .35, sheenColor: 0xff8f86, sheenRoughness: .5, emissive: 0x420418
   })
   const hero = new T.Group()
   scene.add(hero)
@@ -29,14 +36,17 @@ export function build(T, scene, camera) {
   mesh(hero, new T.TorusGeometry(1.86, .037, 12, 128),
        new T.MeshBasicMaterial({color:0xffd55e, fog:false}))
   const dot = new T.SphereGeometry(.157,32,24)
-  const cyan = new T.MeshPhongMaterial({
-    color:0x58ffff, emissive:0x29bfcf, specular:0xffffff, shininess:12, fog:false
+  // Oxygen glows softly so the eye finds it at once against the red.
+  const cyan = new T.MeshPhysicalMaterial({
+    color:0x5ff4ff, emissive:0x18b8cc, emissiveIntensity:1.1, roughness:.25,
+    clearcoat:1, fog:false
   })
-  const ink = new T.MeshBasicMaterial({color:0x162345, side:T.BackSide})
+  // A thin deep-teal rim separates each oxygen from the red behind it.
+  const rim = new T.MeshBasicMaterial({color:0x0b3f52, side:T.BackSide, fog:false})
   for (const x of [-.46,0,.46]) {
     const oxygen = mesh(hero,dot,cyan)
     oxygen.position.set(x,0,.66)
-    mesh(oxygen,dot,ink).scale.setScalar(1.17)
+    mesh(oxygen,dot,rim).scale.setScalar(1.13)
   }
   // Depth and streaming highlights along the folded endothelium.
   const path = new T.CatmullRomCurve3([
@@ -57,12 +67,12 @@ export function build(T, scene, camera) {
   }
   tube.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   tube.computeVertexNormals()
-  mesh(scene,tube,new T.MeshPhongMaterial({
-    vertexColors:true, side:T.BackSide, specular:0x391323, shininess:14, emissive:0x370721
+  mesh(scene,tube,new T.MeshStandardMaterial({
+    vertexColors:true, side:T.BackSide, roughness:.5, emissive:0x2c0619
   }))
   scene.add(new T.HemisphereLight(0xffd8be,0xd46791,1.1))
   for(const [x,y,z,c,power] of [
-    [-3,4,4,0xffeee4,94],[4,-1,-2,0xff7464,75],[-3,0,-9,0xff7043,140],
+    [-3,4,4,0xffeee4,94],[4,-1,-2,0xff7464,40],[-3,0,-9,0xff7043,140],
     [0,-3,2,0xffadb2,18]
   ]) {
     const light=new T.PointLight(c,power)
@@ -87,6 +97,7 @@ export function build(T, scene, camera) {
     size:.027, color:0xffc3a3, transparent:true, opacity:.47, depthWrite:false
   }))
   scene.add(plasma)
+  bloom(T, renderer, scene, camera, {strength:.45, radius:.4, threshold:.9})
   return (t,u) => {
     hero.position.set(0,.25,0)
     hero.rotation.x = -.87+.51*sin(u*PI*.76)
