@@ -7,8 +7,8 @@ AGE = "junior"
 DRAWING_INPUTS = ["studio.py"]
 FILMS = {"lava": 240, "section": 144}
 SHOT_FILMS = {"ridge-0": "lava", "ridge-4": "section"}
-SHOT_INPUTS = {f"ridge-{i}": ["terrain.py"] for i in range(1, 22)}
-for index in (2, 3, 4, 20, 21):
+SHOT_INPUTS = {f"ridge-{i}": ["terrain.py"] for i in range(1, 22) if i != 20}
+for index in (2, 3, 4, 21):
     SHOT_INPUTS[f"ridge-{index}"].append("assets/atlantic.png")
 SHOT_INPUTS["ridge-14"].append("assets/andes.png")
 
