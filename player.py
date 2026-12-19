@@ -3,6 +3,8 @@
 import html
 import json
 import math
+
+from dialogue import plain
 import re
 from pathlib import Path
 from zipfile import ZipFile
@@ -26,7 +28,7 @@ def timeline(scenes, fps):
                 "prompt": (
                     getattr(scene, "prompt", "")
                     or (
-                        scene.narration.replace(" | ", " ")
+                        plain(scene.narration).replace(" | ", " ")
                         .replace("[[", "")
                         .replace("]]", "")
                         if scene.pause
@@ -40,7 +42,7 @@ def timeline(scenes, fps):
                     [
                         start + a,
                         start + b,
-                        re.sub(r"\[\[([A-Z])\]\]", r"\1", line).replace(" | ", " "),
+                        re.sub(r"\[\[([A-Z])\]\]", r"\1", plain(line)).replace(" | ", " "),
                     ]
                     for a, b, line in scene.phrases
                 ],

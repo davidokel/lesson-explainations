@@ -15,7 +15,7 @@ AGES = {
     "middle": (
         10,
         5,
-        "Show what happened using an object.",
+        "Point to what you saw and explain it out loud.",
         "Name the real parts before symbols. Move one part at a time.",
     ),
     "senior": (
