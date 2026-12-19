@@ -18,8 +18,14 @@ def _own_challenge(name):
     path = Path("lessons") / (name + ".json")
     if not path.is_file():
         return None
-    case = json.loads(path.read_text()).get("practice", {}).get("challenge")
-    return Challenge(**case) if case else None
+    from story import load
+
+    # Resolve replay titles exactly as the build does.
+    practice = load(path).PRACTICE
+    case = getattr(practice, "challenge", None)
+    if isinstance(case, Challenge) or case is None:
+        return case
+    return Challenge(**case)
 
 
 class LearningChecks(unittest.TestCase):
