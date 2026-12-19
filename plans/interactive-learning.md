@@ -151,3 +151,21 @@ This is a product and engineering proposal based on main at b210304. It compleme
 **How the team works.** Keep the existing planning and animation skills. One coordinator owns the story. Delegate narrow specialist tasks when useful. Require one independent reviewer to try incorrect choices, challenge the content, inspect visual continuity and test transfer before release. Fix and recheck blockers.
 
 **Ready to publish.** No answer leaks, dead ends, private data or broken handovers. Every core idea has an unfamiliar check. Preserve the public demo allowlist and separate family work. Report what was tested, what remains unverified and any limitations on learning claims.
+
+## The stained-glass workshop
+
+> The dye tank from the film becomes playable. Three glass panels should glow the same shade. Two gates connect them. Can you repair the window without adding a single drop of dye?
+
+**Learn the controls.** Tap a gate to connect two chambers through a dye-permeable screen. Water volumes stay fixed. In a practice round, open the screen and watch particles cross both ways. Speed up the wait to see the average shade settle. Reset freely.
+
+**Set the puzzle.** Three adjacent panels hold 2, 1 and 4 equal volumes of water, with 6, 0 and 8 units of dye. Aim for 2 units per volume. Work out which panel already matches and keep its shade unchanged. Mark which way the dye will spread overall and open just one gate.
+
+**Reveal the solution.** Open the left gate. The left panel has more dye per volume than the middle, so the net spread is towards the middle. Six units shared across three volumes give 2 per volume. The panels now hold 4, 2 and 8 units. The pattern lights up, and the tracker shows particles still moving.
+
+**Let mistakes teach.** Opening the right gate draws dye from the protected panel. Show its pattern fading. Offer a grid dividing each tank into equal volumes, then let the learner rewind. Judge the predicted average, never a lucky fluctuation or the speed of a tap.
+
+**Change the rules of thumb.** On the next window use volumes 1, 4 and 1 with dye amounts 2, 6 and 4. Hide the colours until the gates open. Let the learner identify the panel to protect. This time the right gate must open and dye spreads from 4 towards 6. The smaller chamber is more concentrated. Ask the learner to show why using the grid.
+
+**Check for shortcuts.** Mirror layouts, vary quantities and sometimes start balanced with a “Leave both shut” option. In a final round hide the colour cue and ask the learner to build a balanced window from dye tokens. Offer an accessible numeric view. Record assisted clears separately from independent solutions.
+
+**Design rule for future games.** Name the idea, the move it makes possible and a new board that defeats a superficial strategy. Reviewers should try to win without understanding. For fractions, tile unequal cake orders. For history, reconstruct a timeline from conflicting dated clues and justify each placement.
