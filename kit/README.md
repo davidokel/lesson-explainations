@@ -31,6 +31,17 @@ readability instead of counting the number of effects.
 3. Review under QUALITY.md. Verify motion on either side of every cut.
    Only approved public examples go in docs.
 
+## Draw in the house look
+
+Use [look.py](look.py) for any new 2D part: `sphere` for particles, cells and
+molecules, `disc` for plates and flat round things, `tank` for water, `card`
+and `pill` for panels and labels, `caption` for the on-screen sentence,
+`shadow`, `glow` and `arrow`. Pass `look.STUDIO`, `look.WARM` or `look.sky(...)`
+as a Scene background for a lit backdrop; a plain colour gets a gentle
+gradient of the same hue automatically, while white and black stay flat for
+footage. Draw shapes without black outlines: light, shadow and a fine tonal
+edge give the form.
+
 ## Find the right extension
 
 - `guide` points to a short idea. `monastery` tracks a feature in an imagined

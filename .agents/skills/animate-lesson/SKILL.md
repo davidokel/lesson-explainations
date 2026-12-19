@@ -20,7 +20,12 @@ house styles, lit 3D and rich flat illustration (the monastery and membrane),
 each beside the failure it avoids. Match or beat it. Where space, scale or a
 real setting matters, give the central mechanism a lit 3D shot (Sculta for hard
 surfaces, always with `engines/kit/lighting.js`); for places, history and cells
-the illustrated style is often clearer. Spend the effort there first. Give key
+the illustrated style is often clearer. Every 2D frame is drawn at twice the
+size and reduced, and shared panels, badges and dots are lit, not outlined:
+build new art from [kit/look.py](../../../kit/look.py) (glossy spheres, glass
+tanks, floating cards, pills, soft shadows, lit backdrops) and never a heavy
+black outline. Films render at full HD; give anything molten, glowing or
+emissive `bloom` from the lighting kit. Spend the effort there first. Give key
 lines a `{mood}` tag (README, Two voices) so the voice rises with the story.
 
 - Write the final unfamiliar question and its acceptable reasoning before any
