@@ -89,7 +89,7 @@ def muscle(d):
         oval(d, 875, 537 + i * 11, w - 16, 3, "#ffafa0")
 
 
-def map_view(s, p, n, drop, load, pulse, arm, ask):
+def map_view(s, p, n, drop, load, pulse, arm, ask, blank=False):
     d = s.d
     for sign in (-1, 1):
         x = 875 + sign * 98
@@ -120,7 +120,7 @@ def map_view(s, p, n, drop, load, pulse, arm, ask):
         oval(d, x, 326, 83, 78, "#eb455a")
         oval(d, x, 330, 59 - 16 * pulse, 67 - 13 * pulse, "#771933")
     layout = Layout(s, AGE)
-    layout.label("Lungs", 875, 197, size=33)
+    layout.label("?" if blank else "Lungs", 875, 197, size=33)
     layout.label("?" if ask else "Heart", 875, 330, size=34)
     layout.label("Arm muscle" if arm else "Leg muscle", 875, 458, size=32)
     x, y = route(p)
@@ -135,36 +135,46 @@ def map_view(s, p, n, drop, load, pulse, arm, ask):
             oxygen(s, x - 30 + i * 60 + load * (i * 30 - 15), y - 20 - load * 95, CO2, 9)
 
 
-def exchange(s, t):
+def exchange(s, t, cx=640, cy=372, r=250):
     """A magnified view where a capillary touches a muscle cell: oxygen moves
     into the muscle, carbon dioxide moves into the blood."""
     from kit import look
 
     d = s.d
-    cx, cy, r = 274, 456, 136
-    look.disc(s, cx, cy, r + 8, "#FFFFFF", 0.05, 10)
-    mask_box = (cx - r, cy - r, cx + r, cy + r)
-    d.ellipse(mask_box, "#F6D6D2")
+    u = r / 136
+    look.disc(s, cx, cy, r + 10, "#FFFFFF", 0.05, 14)
+    box = (cx - r, cy - r, cx + r, cy + r)
+    d.ellipse(box, "#F6D6D2")
     # Capillary on the left, muscle cell on the right, a thin shared wall.
-    d.pieslice(mask_box, 90, 270, "#C9374A")
-    d.rectangle((cx - 4, cy - r + 8, cx + 4, cy + r - 8), "#F2B6AE")
+    d.pieslice(box, 90, 270, "#C9374A")
+    d.rectangle((cx - 4 * u, cy - r + 8, cx + 4 * u, cy + r - 8), "#F2B6AE")
     for k in range(4):
-        y = cy - 75 + 50 * k
-        d.line((cx + 24, y, cx + r - 22 - abs(y - cy) * 0.35, y), "#E9A39C", 6)
-    cell(s, cx - 64, cy, 0, False)
-    k = min(1, max(0, t / 2.2))
-    for i, y in enumerate((cy - 40, cy + 2, cy + 44)):
-        oxygen(s, cx - 64 + (140 + 10 * i) * k if i < 2 else cx - 64 + 22, y if i < 2 else cy - 3, O2, 13)
-    m = min(1, max(0, (t - 1.2) / 2.2))
+        y = cy - 75 * u + 50 * u * k
+        d.line((cx + 24 * u, y, cx + r - 22 * u - abs(y - cy) * 0.35, y), "#E9A39C", round(6 * u))
+    big = Stage_cell(s, cx - 64 * u, cy, u)
+    k = min(1, max(0, (t - 0.5) / 2.2))
+    for i, y in enumerate((cy - 40 * u, cy + 2 * u)):
+        oxygen(s, cx - 64 * u + (140 + 10 * i) * u * k, y, O2, 13 * u)
+    m = min(1, max(0, (t - 2.5) / 2.2))
     if m > 0:
-        for i, y in enumerate((cy - 62, cy + 60)):
-            oxygen(s, cx + 70 - 120 * m, y, CO2, 12)
-    s.text(cx - 62, cy + r - 36, "Blood", 24, WHITE)
-    s.text(cx + 64, cy + r - 36, "Muscle cell", 22)
-    if t > 0.6:
-        look.pill(s, cx, cy - r + 4, "Oxygen into the muscle", O2, 22)
+        for y in (cy - 62 * u, cy + 60 * u):
+            oxygen(s, cx + 70 * u - 120 * u * m, y, CO2, 12 * u)
+    s.text(cx - 64 * u, cy + r - 40 * u, "Blood", 40, WHITE)
+    s.text(cx + 64 * u, cy + r - 40 * u, "Muscle cell", 34)
+    if t > 1:
+        look.pill(s, cx + r + 130, cy - 90, "Oxygen in", O2, 34)
     if m > 0.5:
-        look.pill(s, cx, cy + r + 2, "Carbon dioxide into the blood", "#D9D6E8", 22)
+        look.pill(s, cx - r - 150, cy + 90, "Carbon dioxide out", "#D9D6E8", 30)
+    return big
+
+
+def Stage_cell(s, x, y, u):
+    """The marked red blood cell, drawn at magnification u."""
+    from kit import look
+
+    look.disc(s, x, y, 52 * u, GOLD, 0.1)
+    look.disc(s, x, y, 42 * u, "#E2323E", 0.2)
+    s.d.ellipse((x - 22 * u, y - 14 * u, x + 22 * u, y + 10 * u), "#B41739")
 
 
 def kick(s, t, again):
@@ -188,7 +198,7 @@ def close_up(s, t, duration):
     frame = round(119 * min(1, t / duration))
     plate(s, "cell", 120, frame / 24)
     layout = Layout(s, AGE)
-    layout.label("Red blood cell", 202, 176, anchor=(382, 325), size=38)
+    layout.label("Red blood cell", 202, 176, anchor=(470, 330), size=38)
     # Perspective projection of the rightmost dot in engines/cell.js.
     angle = -0.87 + 0.51 * sin(frame / 119 * pi * 0.76)
     scale = 360 / tan(pi / 10) / (8 - 0.66 * cos(angle))
@@ -204,6 +214,10 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
         if key == "deliver" and t < s.beat(1, 2.9):
             close_up(s, t, s.beat(1, 2.9))
             return
+        if key == "deliver":
+            exchange(s, t - s.beat(1, 2.9))
+            Layout(s, AGE).label("Inside the leg muscle", 640, 62, size=40)
+            return
         from kit import look
 
         d = s.d
@@ -218,9 +232,7 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             start = s.beat(k, k * 2.9)
             return tween(t, start, start + duration, 0, 1)
 
-        if key == "deliver":
-            exchange(s, t - s.beat(1, 2.9))
-        else:
+        if True:
             cell(s, 117, 448)
             oxygen(s, 117, 548)
             for name, y in (("Red blood cell", 448), ("Oxygen", 548)):
@@ -247,7 +259,7 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             load = step(2, 1.5) if p == 2 else 0
             n = 3 if p > 2 else 1
             pulse = sin(pi * step(1, 1.4)) + sin(pi * step(4, 1.4))
-        map_view(s, p, n, drop, load, pulse, key in ("test", "arm"), key == "ask")
+        map_view(s, p, n, drop, load, pulse, key in ("test", "arm"), key in ("ask", "test"), key == "test")
 
     return turn(
         title,
@@ -340,6 +352,6 @@ SCENES = [
         "arm",
         "One possible trip",
         "Follow the/ring all the/way round.",
-        "From the arm, blood flows back to the heart. | A squeeze sends it to the lungs. | It picks up oxygen from the air we breathe. | Back to the heart for another push. | Then out to the arm, ready to deliver again.",
+        "From the arm, blood flows back to the heart. | A squeeze sends it to the lungs. The heart only pushes; it adds no oxygen. | The lungs do that: blood picks up oxygen from the air we breathe. | Back to the heart for another push. | Then out to the arm, ready to deliver again.",
     ),
 ]
