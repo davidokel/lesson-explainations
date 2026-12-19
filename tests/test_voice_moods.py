@@ -35,5 +35,30 @@ class MoodTags(unittest.TestCase):
         self.assertGreater(gap("It stops."), gap("and then"))
 
 
+class QuestionCap(unittest.TestCase):
+    def test_story_refuses_a_quiz(self):
+        import json
+
+        from story import compile_story
+
+        data = json.loads(Path("lessons/clues.json").read_text())
+        ask = {"show": "compare", "heading": "Which?", "items": ["A", "B"],
+               "say": "Which one?", "think": 4, "hint": "Look again."}
+        answer = {"show": "compare", "heading": "Which?", "items": ["A", "B"],
+                  "answer": 0, "say": "This one."}
+        data["shots"][2:2] = [ask, answer]
+        with self.assertRaisesRegex(ValueError, "not a quiz"):
+            compile_story(data)
+
+    def test_demo_lessons_ask_at_most_two(self):
+        import importlib
+
+        from dialogue import MAX_QUESTIONS
+
+        for name in ("sunlight", "heart", "ridge", "fractions", "diffusion"):
+            scenes = importlib.import_module("lessons." + name).SCENES
+            self.assertLessEqual(sum(bool(s.pause) for s in scenes), MAX_QUESTIONS, name)
+
+
 if __name__ == "__main__":
     unittest.main()

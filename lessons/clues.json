@@ -1,187 +1,159 @@
 {
-  "age": "middle",
-  "pronunciations": {
-    "Clonmacnoise": "Clon mack noise"
+ "age": "middle",
+ "pronunciations": {
+  "Clonmacnoise": "Clon mack noise",
+  "Glendalough": "Glen da lock",
+  "cloigtheach": "clig hah"
+ },
+ "shots": [
+  {
+   "show": "ireland",
+   "title": "Monasteries in Ireland",
+   "places": [
+    "Clonmacnoise",
+    "Glendalough"
+   ],
+   "say": "{warm} About twelve hundred years ago, Ireland was dotted with monasteries. | Clonmacnoise, beside the River Shannon. Glendalough, deep in the Wicklow mountains."
   },
-  "shots": [
-    {
-      "show": "monastery",
-      "heading": "The missing timetable",
-      "focus": "church",
-      "label": "The church",
-      "say": "Detective, can we work out a monk’s day? Imagine an early Irish monastery. | See the church beside the tower?"
-    },
-    {
-      "show": "guide",
-      "heading": "My first theory",
-      "text": "At sunrise!",
-      "voice": "learner",
-      "say": "I bet I know when the monks prayed there. | At sunrise! Look at the sun behind the tower."
-    },
-    {
-      "show": "compare",
-      "heading": "What can walls tell us?",
-      "items": [
-        "A prayer place",
-        "An exact time"
-      ],
-      "say": "Which could the old walls help us find? A place where monks prayed, or the exact time they prayed? Why?",
-      "think": 5,
-      "hint": "Imagine visiting the ruins after dark. || Which parts of the picture could you still touch?"
-    },
-    {
-      "show": "monastery",
-      "heading": "An imagined view",
-      "focus": "church",
-      "label": "A place to pray",
-      "say": "An artist chose where to put that sun. Now for a real clue. | At Clonmacnoise, a monastery founded in the five hundreds, you can still see ruins of churches."
-    },
-    {
-      "show": "sequence",
-      "heading": "Following the clues",
-      "items": [
-        "Church",
-        "Prayer likely",
-        "What time?"
-      ],
-      "say": "Those ruins are evidence. That means clues from the past. | A church is built for worship, so monks probably prayed there. | But imagine moving their prayers from sunrise to noon. Would the walls change?"
-    },
-    {
-      "say": "The walls would look exactly the same! | Both times fit. Could we look for something the monks wrote?",
-      "voice": "learner",
-      "show": "daylight",
-      "title": "Same walls",
-      "first": "Sunrise",
-      "second": "Noon"
-    },
-    {
-      "say": "Imagine we found a rule from that monastery. I made this example up. | Meet for prayer at sunrise. | What does a rule tell us?",
-      "show": "artifact",
-      "heading": "A made-up rule",
-      "item": "rule",
-      "label": "At sunrise"
-    },
-    {
-      "show": "compare",
-      "heading": "Meet for prayer at sunrise",
-      "items": [
-        "Everyone came",
-        "A planned time"
-      ],
-      "say": "Does the rule show that everyone came, or does it give a planned time? Explain your choice.",
-      "think": 5,
-      "hint": "Think of a rule in school. || Compare the school starting time with the roll call."
-    },
-    {
-      "show": "compare",
-      "heading": "What the rule tells us",
-      "items": [
-        "Everyone came",
-        "A planned time"
-      ],
-      "answer": 1,
-      "say": "Our school starts at nine, but I was late yesterday! | The rule gives a planned time. A monk could have been sick that morning.",
-      "voice": "learner"
-    },
-    {
-      "show": "evidence",
-      "heading": "Our theory so far",
-      "text": "The monks probably prayed here.",
-      "focus": "probably",
-      "note": "Church and rule agree",
-      "say": "In our mystery, the church and the rule both point to prayer. | I’d say the monks probably prayed here. | We still need a clue about who turned up."
-    },
-    {
-      "say": "Now you’re in charge. Imagine finding fish bones | among kitchen scraps from the monks’ time. | What might people have eaten there? Could you prove they ate it every Friday? Explain.",
-      "hint": "Where were the bones found? || What could you learn about a whole week from one bin?",
-      "think": 5,
-      "show": "artifact",
-      "heading": "What meal? Every Friday? Why?",
-      "item": "bones",
-      "label": "Kitchen scraps"
-    },
-    {
-      "show": "sequence",
-      "heading": "The kitchen mystery",
-      "items": [
-        "Fish bones",
-        "A fish meal?",
-        "Which day?"
-      ],
-      "say": "Fish bones can be left over after cooking. | Finding them with food scraps suggests people here may have eaten fish. | The bones can’t tell us which day, or how often."
-    },
-    {
-      "show": "guide",
-      "heading": "My detective report",
-      "text": "Still open",
-      "expression": "pleased",
-      "voice": "learner",
-      "say": "I’ve got a likely place for prayer and a possible meal. | But the case of the missing timetable is still open!"
-    },
-    {
-      "show": "artifact",
-      "heading": "Tomorrow’s mystery",
-      "item": "rule",
-      "lines": [
-        "A new rule",
-        "Read after dinner."
-      ],
-      "label": "Did everyone read?",
-      "say": "Tomorrow, try this new mystery. Imagine a rule saying, read after dinner. | What does that tell us? Can you be sure everyone read? Tell someone why."
-    }
+  {
+   "show": "monastery",
+   "heading": "A monastery",
+   "focus": "church",
+   "label": "The church",
+   "say": "A monastery was like a small village around a church. | Monks lived here. They prayed in the church many times every day, and even at night."
+  },
+  {
+   "show": "sequence",
+   "heading": "A monk's day",
+   "items": [
+    "Pray",
+    "Farm and build",
+    "Teach and write"
+   ],
+   "loop": true,
+   "say": "Between prayers, they worked. | They farmed, cooked and built. | They taught young students, and some copied books by hand."
+  },
+  {
+   "show": "manuscript",
+   "heading": "Copying a book by hand",
+   "focus": "letter",
+   "label": "Decorated letter",
+   "say": "There was no printing yet, so every book was written by hand. | Letter by letter, with a goose-feather quill. The most important letters were decorated with gold, spirals and knots."
+  },
+  {
+   "show": "manuscript",
+   "heading": "A treasure",
+   "focus": "page",
+   "label": "Calfskin page",
+   "say": "{warm} Every page was made from calfskin. | One great book could take years, and the skins of many calves. The Book of Kells was made the same way, around the year eight hundred. You can still see it in Trinity College Dublin."
+  },
+  {
+   "show": "monastery",
+   "heading": "A round tower",
+   "focus": "door",
+   "label": "Door high up",
+   "voice": "learner",
+   "say": "{surprised} Wait, look at that tall tower. | Its door is halfway up the wall! How would you even get in?"
+  },
+  {
+   "show": "compare",
+   "heading": "Why put the door so high?",
+   "items": [
+    "To keep treasures safe",
+    "To get a better view"
+   ],
+   "say": "{curious} Why do you think the monks built the door so high? To keep their treasures safe, or to get a better view?",
+   "think": 5,
+   "hint": "How would you climb up to that door? || What could you take inside with you?"
+  },
+  {
+   "show": "compare",
+   "heading": "Why put the door so high?",
+   "items": [
+    "To keep treasures safe",
+    "To get a better view"
+   ],
+   "answer": 0,
+   "say": "Keeping treasures safe is the big reason. | Monasteries were sometimes attacked. Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books."
+  },
+  {
+   "show": "film",
+   "name": "tower",
+   "title": "Inside a round tower",
+   "labels": {
+    "door": "Raised door",
+    "floor": "Wooden floor"
+   },
+   "say": "Let's look inside a round tower. | You climbed a ladder to the door. Take that ladder inside, and a raider has nothing to climb. Inside, more ladders led up through wooden floors."
+  },
+  {
+   "show": "sequence",
+   "heading": "Safer, not perfect",
+   "items": [
+    "No door to smash",
+    "Ladder taken in",
+    "Treasures upstairs"
+   ],
+   "say": "So there was no door at the bottom to smash. | The ladder came inside, and the treasures were kept upstairs. | It wasn't perfect. In the year nine fifty, raiders set fire to the tower at Slane."
+  },
+  {
+   "show": "monastery",
+   "heading": "A bell house",
+   "focus": "windows",
+   "label": "Bell windows",
+   "say": "And the view? | At the very top, windows faced every way. A monk rang a hand bell there to call everyone to prayer. That's why the Irish name for a round tower is cloigtheach. It means bell house."
+  },
+  {
+   "show": "guide",
+   "heading": "So that's why!",
+   "text": "Safe door, bell on top",
+   "expression": "pleased",
+   "voice": "learner",
+   "say": "{excited} So the high door kept the treasures safe, | and the bell at the top called the monks to pray!"
+  },
+  {
+   "show": "manuscript",
+   "heading": "Raiders are coming!",
+   "focus": "letter",
+   "label": "The best book",
+   "say": "{serious} Now you're a monk. You hear raiders coming, and you have the monastery's best book. | Where do you take it, and what do you do with the ladder? Why?",
+   "think": 5,
+   "hint": "Which building is hardest to get into? || What could a raider use to climb up?"
+  },
+  {
+   "show": "film",
+   "name": "tower",
+   "title": "Into the tower",
+   "labels": {
+    "door": "Up the ladder",
+    "floor": "Book upstairs"
+   },
+   "say": "{calm} Up the ladder, into the round tower, and pull the ladder in after you. | With nothing to climb, the book is much safer. That's the round tower's big idea."
+  }
+ ],
+ "practice": {
+  "goal": "Explain why an Irish round tower had its door high up, and what the top windows were for.",
+  "course": "Primary History, 3rd and 4th classes · Early Christian Ireland",
+  "url": "https://www.curriculumonline.ie/getmedia/4b95f9d8-a307-4ef0-bbf0-b3b9047f31f0/PSEC03a_History_Curriculum.pdf",
+  "tomorrow": [
+   [
+    "Why did round towers have their door so high up?",
+    "To keep treasures like books and gold safe from raiders. Once the ladder was taken inside, there was no easy way in."
+   ],
+   [
+    "What were the windows at the top for?",
+    "A monk rang a hand bell there to call everyone to prayer. The Irish name, cloigtheach, means bell house."
+   ]
   ],
-  "practice": {
-    "goal": "Give a clue, explain what it suggests and say what is still uncertain.",
-    "course": "Primary History, 3rd and 4th classes · Using evidence, p. 40 · Early Christian Ireland, p. 48",
-    "url": "https://www.curriculumonline.ie/getmedia/4b95f9d8-a307-4ef0-bbf0-b3b9047f31f0/PSEC03a_History_Curriculum.pdf",
-    "tomorrow": [
-      [
-        "What real clue survives at Clonmacnoise?",
-        "Church ruins survive. They suggest a place to pray because churches are built for worship."
-      ],
-      [
-        "Why was the sun a tricky clue?",
-        "An artist chose the time of day in the drawing. The same walls could stand at noon."
-      ],
-      [
-        "Imagine a rule saying ‘Read after dinner’. Did everyone read?",
-        "It gives a plan. Someone might have been ill, so we need more evidence about what happened."
-      ]
-    ],
-    "next_week": [
-      [
-        "Imagine a worn stone step. What might have worn it down? Can you name who did it?",
-        "Many feet may have rubbed it down over time. The marks alone cannot identify each visitor."
-      ],
-      [
-        "A pot turns up in an old kitchen. What extra clue could help you work out what people cooked?",
-        "Food stuck inside the pot could tell us about ingredients. Its shape alone fits many meals."
-      ],
-      [
-        "Someone says every monk wrote books. Imagine finding one handwritten book. How would you answer?",
-        "Someone wrote it by hand. It could have been brought in, and one book cannot tell us what every monk did."
-      ]
-    ],
-    "mistake": "Treating a picture, building or rule as proof of exactly what happened each day.",
-    "retry": "Show me two different stories that fit the same old doorway. Ask me what extra clue would help me choose.",
-    "model_answer": "The church ruins suggest monks prayed there because a church is a place of worship. The same walls would stand whatever time they prayed.",
-    "partial": "“They were supposed to read, so everyone did.” They spotted the plan. Ask what evidence might show someone missed it."
-  },
-  "coaching": [
-    [
-      "What can a building tell us?",
-      4,
-      "Imagine an old school building. What might have happened inside? Can the walls tell you when lunch started?"
-    ],
-    [
-      "What can a written rule tell us?",
-      8,
-      "A sign says to leave muddy boots outside. What clue might show whether visitors followed the rule?"
-    ],
-    [
-      "How much can one find prove?",
-      11,
-      "Imagine nutshells in a kitchen bin. What could they suggest? Could they tell us who liked nuts best?"
-    ]
-  ]
+  "next_week": [
+   [
+    "Why was a book like the Book of Kells such a treasure?",
+    "Every letter was written and decorated by hand, often with gold, on calfskin pages. One book took years and many calves."
+   ]
+  ],
+  "mistake": "Saying the door was high for the view, or that the towers made monasteries completely safe.",
+  "retry": "Ask: if you were a raider, how would you try to get into the tower, and what would stop you?",
+  "model_answer": "A round tower was a bell house and a safe store. A monk rang a bell from the top windows to call everyone to prayer. The door was high up, so once the ladder was taken inside, raiders could not easily get in, and books and treasures were safer.",
+  "partial": "“The door was high so nobody could get in.” Ask how the monks got in, and listen for the ladder."
+ }
 }

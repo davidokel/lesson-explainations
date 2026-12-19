@@ -234,12 +234,10 @@ SCENES = [
     ),
     Scene(
         "Compare equal volumes",
-        10,
+        4,
         ask,
         BLUE,
-        "Which side has the higher concentration? Use the numbers in your explanation.",
-        3,
-        hint="The two halves are the same size. Compare their dye counts.",
+        "So which side has the higher concentration?",
     ),
     Scene(
         "Eight compared with two",
@@ -265,12 +263,10 @@ SCENES = [
     ),
     Scene(
         "Another moment in a tank",
-        13,
+        4,
         check,
         BLUE,
-        "Try a different count. Six go right and two go left. What's the net movement? Say how many, and which way.",
-        4,
-        hint="Match one trip in each direction. Repeat until only one direction remains.",
+        "Try a different count. Six go right and two go left. What's the net movement?",
     ),
     Scene(
         "Match opposite journeys",
@@ -295,12 +291,10 @@ SCENES = [
     ),
     Scene(
         "Now the colour looks even",
-        13,
+        4,
         transfer,
         BLUE,
-        "Here is a snapshot taken later. Someone says the particles must have stopped because the colour looks even. What would you say?",
-        4,
-        hint="Can a pair trade places without changing either total?",
+        "Here is a snapshot taken later. Someone says the particles must have stopped, because the colour looks even. Are they right?",
     ),
     Scene(
         "Movement continues",

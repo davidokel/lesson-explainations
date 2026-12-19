@@ -94,12 +94,10 @@ SCENES = [
     beat("bet", 4),
     Scene(
         "You keep all the gold",
-        15,
+        4,
         predict,
         LILAC,
-        "Suppose I cut across the cake along the dotted line. You keep both gold pieces. Will you get more cake, less cake, or exactly the same amount? Why?",
-        4,
-        hint="Did anyone add or take away any cake?",
+        "Suppose I cut across the cake along the dotted line. You keep both gold pieces. Will you get more cake, less cake, or exactly the same amount?",
     ),
     Scene(
         "Watch what changes",
@@ -140,12 +138,10 @@ SCENES = [
     ),
     Scene(
         "Try one step",
-        13,
+        4,
         thirds,
         LILAC,
-        "Now two thirds are gold. Imagine splitting every third in two. First, how many pieces will the whole bar have?",
-        4,
-        hint="Draw three equal parts. Make one extra cut in each.",
+        "Now two thirds are gold. Imagine splitting every third in two. How many pieces will the whole bar have?",
     ),
     Scene(
         "Count the whole first",
@@ -157,12 +153,10 @@ SCENES = [
     ),
     Scene(
         "Now count your share",
-        10,
+        4,
         missing,
         LILAC,
-        "Six pieces altogether. How many of those sixths are gold? Say the whole fraction.",
-        3,
-        hint="Count the gold pieces only. Keep the whole count underneath.",
+        "Six pieces altogether. So how many of those sixths are gold?",
     ),
     Scene(
         "Two groups of two",

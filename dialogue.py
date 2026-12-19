@@ -9,6 +9,12 @@ MOODS = ("excited", "surprised", "curious", "warm", "calm", "serious")
 TAG = re.compile(r"\{(" + "|".join(MOODS) + r")\}\s*")
 
 
+# A lesson explains one idea the child is stuck on. It is not the whole course.
+# One question to commit to a guess and one to try the idea on a fresh case are
+# enough; more turns an explanation into a quiz and breaks its flow.
+MAX_QUESTIONS = 2
+
+
 def plain(text):
     """The words a viewer reads: no delivery tags."""
     return TAG.sub("", text)

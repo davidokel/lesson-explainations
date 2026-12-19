@@ -52,6 +52,15 @@ data. Avoid a procession of identical boxes with new labels. Keep attention on
 one meaningful change at a time. Decorative flourishes can mark a chapter break.
 Keep them brief and away from instructions, thinking time and working memory tasks.
 
+## Explain, don't quiz
+
+The parent asked because the child does not understand something. Spend the
+video explaining it: real facts, a clear model and a voice that asks what the
+child is wondering, then answers. Pause for the viewer to answer **at most
+twice**: a guess at the start and one fresh case at the end. A lesson that
+stops every minute feels like a test, breaks the story and leaves less time to
+teach. Tomorrow's retrieval belongs in the practice guide, not the video.
+
 ## Pacing and feedback
 
 Allow the learner to look before speaking. Model a step, hold the result, and

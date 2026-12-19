@@ -258,10 +258,8 @@ SCENES = [
         "ask",
         "Your turn",
         "Lungs to leg .../which stop/in between?",
-        "Can the cell go straight from the lungs to my leg? Trace the tube. Which stop comes next, and why?",
+        "Can the cell go straight from the lungs to my leg? Or is there another stop first?",
         True,
-        4,
-        "Follow the arrow down from the lungs. || What gives blood the push to reach a muscle?",
     ),
     shot(
         "left",

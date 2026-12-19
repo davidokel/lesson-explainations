@@ -33,9 +33,12 @@ class Practice:
             urlparse(self.url).scheme != "https" or not urlparse(self.url).hostname
         ):
             raise ValueError("Use an HTTPS course reference")
-        for day in (self.tomorrow, self.next_week):
-            if len(day) != 3 or any(not q.strip() or not a.strip() for q, a in day):
-                raise ValueError("Provide three question and answer pairs for each day")
+        # A few questions that check the one idea, not a worksheet for the topic.
+        if not 1 <= len(self.tomorrow) <= 3 or len(self.next_week) > 3:
+            raise ValueError("Ask one to three questions for tomorrow and at most three for next week")
+        for q, a in (*self.tomorrow, *self.next_week):
+            if not q.strip() or not a.strip():
+                raise ValueError("Give every question a reasoned answer")
 
     def html(self):
         sections = []
@@ -43,6 +46,8 @@ class Practice:
             ("Tomorrow", self.tomorrow),
             ("Next week", self.next_week),
         ):
+            if not items:
+                continue
             cards = "".join(
                 f"<li>{escape(q)}<details><summary>Check the reasoning</summary><p>{escape(a)}</p></details></li>"
                 for q, a in items
@@ -63,6 +68,6 @@ class Practice:
 <details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>{escape(self.model_answer)}</p>
 {partial}<h3>Listen for this mistake</h3><p>{escape(self.mistake)}</p>
-<h3>If they get stuck, ask Codex</h3><p>{escape(self.retry)}</p></details>
+<h3>If they get stuck, ask</h3><p>{escape(self.retry)}</p></details>
 <p>{ref}</p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>"""

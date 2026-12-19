@@ -68,8 +68,10 @@ answers. Honour single-voice or silent requests, and use verified voices for
 other languages. Mark option names `[[A]]` and `[[B]]`.
 
 Separate important phrases with a literal ` | ` and start actions on them with
-`stage.beat(1, fallback)`. Questions get `think=3`, `4` or `5` seconds and a
-hint that does not leak the answer, and the next shot explains the reasoning.
+`stage.beat(1, fallback)`. At most two shots are questions. They get `think=3`,
+`4` or `5` seconds and a hint that does not leak the answer, and the next shot
+explains the reasoning. Every other question in the script is asked and
+answered aloud, without a pause.
 Use stable end frames, 1280×720, large labels, redundant shape cues and a
 clear bottom 80 px. Never carry a key fact by sound or colour alone. Per-turn
 speed, PRONUNCIATIONS, DRAWING_INPUTS, `visual_key` and `--recordings` are in

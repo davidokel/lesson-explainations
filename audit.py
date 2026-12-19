@@ -4,7 +4,7 @@ import subprocess
 
 from PIL import Image, ImageChops, ImageDraw
 
-from dialogue import plain
+from dialogue import MAX_QUESTIONS, plain
 from player import timeline
 
 
@@ -19,6 +19,11 @@ def checks(scenes):
             warnings.append(f"{i + 1} check pause length")
         if i + 1 == len(scenes) or scenes[i + 1].pause:
             warnings.append(f"{i + 1} needs immediate feedback")
+    asked = sum(bool(s.pause) for s in scenes)
+    if asked > MAX_QUESTIONS:
+        warnings.append(
+            f"{asked} questions. Explain, don't quiz: keep at most {MAX_QUESTIONS}."
+        )
     if len({s.speaker for s in scenes if s.narration}) == 1:
         warnings.append("One voice. Check whether a learner question would help.")
     return warnings

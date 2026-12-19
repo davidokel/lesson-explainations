@@ -66,7 +66,8 @@ Availability depends on the environment. If speech is unavailable Codex should
 supply a silent lesson and explain the limitation.
 
 Read [the teaching guide](TEACHING.md) for the design plan. The examples
-include ten learner-controlled questions between them. Hints are optional.
+ask at most two questions each, a first guess and a fresh case: they explain
+an idea rather than quiz the whole topic. Hints are optional.
 The player never records answers or scores a child. In Codex, give an example
 of what the learner said to get a follow-up at a more appropriate level.
 

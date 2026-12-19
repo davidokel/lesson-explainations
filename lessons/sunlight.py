@@ -62,8 +62,6 @@ SCENES = [
         "What does light bring?",
         "So the leaf has water and carbon dioxide. Does sunlight bring another ingredient, or does it supply energy?",
         True,
-        4,
-        "Think about what a solar panel gets from the sun.",
     ),
     shot(
         "cell",
@@ -86,8 +84,6 @@ SCENES = [
         "The only lamp goes out",
         "What if I switch off the only light? There's still water and carbon dioxide. Can photosynthesis keep going in the dark? Why?",
         True,
-        5,
-        "Which job was the lamp doing?",
     ),
     shot(
         "dark",
@@ -97,9 +93,7 @@ SCENES = [
     shot(
         "recall",
         "Rebuild the recipe",
-        "The light is back. We have water. Which gas must enter the leaf? And what does it supply?",
-        think=4,
-        hint="What does sugar contain that water doesn't?",
+        "The light is back, and we have water. So which gas must enter the leaf, and what does it supply?",
     ),
     shot(
         "recipe",
@@ -524,7 +518,7 @@ CAPTIONS = {
     "return": "Sugar travels from the leaf to the fruit.",
     "off": "Can the plant keep making sugar in the dark?",
     "dark": "The materials are here. Light energy is missing.",
-    "recall": "Name the gas. What does it supply?",
+    "recall": "Which gas goes in? What does it supply?",
     "recipe": "Glucose is a sugar.",
     "pond": "No usable carbon dioxide. Can extra light help?",
     "restore": "Light provides energy. Carbon dioxide supplies carbon.",

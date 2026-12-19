@@ -9,9 +9,9 @@ from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
 
-from dialogue import turn
+from dialogue import MAX_QUESTIONS, turn
 from direction import AGES
-from film import plate
+from film import MARKS, plate
 from kit import find, registry
 from practice import Practice
 from studio import STYLES
@@ -24,6 +24,7 @@ FILMS = {
     "flight_demo": 97,
     "gears": 96,
     "pendulum": 120,
+    "tower": 120,
 }
 
 
@@ -88,13 +89,21 @@ def compile_story(data):
                     plate(s, name, 96, t)
             elif kind == "film":
                 name = row.pop("name")
+                labels = row.pop("labels", {})
                 if row or name not in FILMS:
                     raise ValueError("Use a known film name")
+                if not isinstance(labels, dict) or not set(labels) <= set(
+                    MARKS.get(name, {})
+                ):
+                    raise ValueError(
+                        f"Label only these points on {name}: "
+                        + (", ".join(MARKS.get(name, {})) or "none")
+                    )
                 uses[key] = name
                 films[name] = FILMS[name]
 
-                def draw(s, t, name=name):
-                    plate(s, name, FILMS[name], t)
+                def draw(s, t, name=name, labels=labels):
+                    plate(s, name, FILMS[name], t, labels, age)
             else:
                 if kind not in registry:
                     raise ValueError("Unknown recipe " + kind)
@@ -129,6 +138,12 @@ def compile_story(data):
             raise ValueError(f"Shot {i + 1}: {e}") from e
     if not scenes or scenes[-1].pause:
         raise ValueError("End with a demonstration or explanation")
+    asked = sum(bool(s.pause) for s in scenes)
+    if asked > MAX_QUESTIONS:
+        raise ValueError(
+            f"{asked} questions. This is an explanation, not a quiz:"
+            f" ask at most {MAX_QUESTIONS} and teach through the rest"
+        )
     for a, b in itertools.pairwise(scenes):
         if a.pause and b.pause:
             raise ValueError("Give feedback after a question")
@@ -216,7 +231,9 @@ if __name__ == "__main__":
             json.dumps({"show": "film", "name": "kick"}),
             "available:",
             ", ".join(FILMS),
-            "• gears: opposite rotation and 2:1 ratio • pendulum: swing and equilibrium",
+            "• gears: opposite rotation and 2:1 ratio • pendulum: swing and equilibrium"
+            " • tower: lit cutaway of an Irish round tower; add"
+            ' "labels": {"door": "...", "floor": "..."} for the settled pose',
         )
         print(
             'Orbit any self-contained out/sculta/NAME.glb with {"show":"model","name":"NAME","say":"..."}'

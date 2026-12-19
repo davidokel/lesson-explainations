@@ -244,10 +244,15 @@ def _valley(sun=True):
     inputs=("effects.py", "studio.py"),
 )
 def monastery(s, t, age, heading, label, focus):
-    """Identify a door, roof or church in an illustrative lakeside monastery."""
-    targets = {"door": (778, 403), "roof": (779, 108), "church": (968, 489)}
+    """Identify the raised door, bell windows, roof or church in an illustrative lakeside monastery."""
+    targets = {
+        "door": (778, 403),
+        "roof": (779, 108),
+        "church": (968, 489),
+        "windows": (809, 197),
+    }
     if focus not in targets:
-        raise ValueError("Choose door, roof or church")
+        raise ValueError("Choose door, roof, church or windows")
     p = STYLES[age]
     s.image.paste(_valley())
     d = s.d

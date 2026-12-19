@@ -54,3 +54,4 @@ from . import heritage as heritage
 from . import lens as lens
 from . import timeview as timeview
 from . import ireland as ireland
+from . import scriptorium as scriptorium

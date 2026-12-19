@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
+from dialogue import MAX_QUESTIONS
 from lessons import diffusion, fractions
 from motion import Scene
 from player import bundle, timeline, write_player
@@ -14,7 +15,8 @@ class PlayerTests(unittest.TestCase):
         for scenes in (fractions.SCENES, diffusion.SCENES):
             steps = timeline(scenes, 24)
             questions = [i for i, step in enumerate(steps) if step["stop"] is not None]
-            self.assertGreaterEqual(len(questions), 3)
+            # An explanation asks a guess and a fresh case, not a quiz.
+            self.assertTrue(1 <= len(questions) <= MAX_QUESTIONS)
             for i in questions:
                 self.assertTrue(steps[i]["hint"])
                 self.assertTrue(2.99 <= steps[i]["end"] - steps[i]["stop"] <= 5.01)

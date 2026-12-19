@@ -102,8 +102,6 @@ SCENES = [
         "A crack in Ireland",
         "So if a deep crack opened in Ireland, would lava come straight out of it?",
         True,
-        "What would have to be underneath the crack? || Is there a supply of molten rock?",
-        4,
     ),
     shot(
         6,
@@ -139,13 +137,12 @@ SCENES = [
     shot(
         12,
         "Test the rule",
-        "Here are two boundaries from above. At [[A]], plates slide past each other. At [[B]], they move apart. | Where would you expect hot rock to rise and start melting? Explain your choice.",
-        hint="Which motion makes room for rock to rise? || Look at the space between the moving plates.",
+        "Here are two boundaries from above. At [[A]], plates slide past each other. At [[B]], they move apart. | So where would hot rock rise and start melting?",
     ),
     shot(
         13,
         "Check your prediction",
-        "I chose [[B]]. Spreading lets hot rock rise and the pressure drops. | At [[A]], sliding can cause earthquakes, but usually produces little magma.",
+        "At [[B]]! Spreading lets hot rock rise and the pressure drops. | At [[A]], sliding can cause earthquakes, but usually produces little magma.",
         True,
     ),
     shot(
@@ -183,8 +180,7 @@ SCENES = [
     shot(
         20,
         "Back to the Atlantic",
-        "Back to our two islands. | Without any labels, explain to someone why eruptions are much more likely in Iceland than in Ireland today.",
-        hint="Where are plates spreading? What happens to pressure as rock rises? || Which island also has a hotspot?",
+        "Back to our two islands. | So why are eruptions much more likely in Iceland than in Ireland today?",
     ),
     shot(
         21,

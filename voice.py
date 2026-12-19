@@ -22,6 +22,9 @@ MOOD_STYLE = {
     "calm": (0.9, 0.2, "soft"),
     "serious": (0.9, 0.0, None),
 }
+# Kokoro's default pace drags for a lively explanation; about 1.1x keeps it
+# natural. The teacher stays a touch slower than the learner.
+BASE_SPEED = {"af_heart": 1.02, "am_fenrir": 1.1}
 PARTNERS = {
     "af_heart": {"lively": "af_sarah", "soft": "af_nicole"},
     "am_fenrir": {"lively": "am_puck", "soft": "am_michael"},
@@ -195,7 +198,7 @@ def speak(scenes, folder, dest, fps, pronunciations=None, stats=None):
         mood, text = delivery(text, scene.speaker)
         pace, weight, kind = MOOD_STYLE.get(mood, (1, 0, None))
         partner = PARTNERS.get(scene.speaker, {}).get(kind) if weight else None
-        speed = (scene.speed or (1 if scene.speaker == "am_fenrir" else 0.92)) * pace
+        speed = (scene.speed or BASE_SPEED.get(scene.speaker, 1.1)) * pace
         words = spoken_form(text, pronunciations)
         signature = repr((key, scene.speaker, partner, weight, round(speed, 4), words))
         path = cache / (hashlib.sha256(signature.encode()).hexdigest() + ".npy")

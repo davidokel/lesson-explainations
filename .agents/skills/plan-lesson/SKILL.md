@@ -67,26 +67,35 @@ demonstrate the missing prerequisite. Split a whole chapter into coherent parts.
 
 ## 4. Shape the arc
 
-1. **Puzzle.** Something the child can predict before knowing any terms.
-2. **Model one action slowly.** Show why the plausible wrong answer fails, not
-   just that it is wrong. Give the learner's voice the question the child may be
-   too shy to ask.
-3. **Carry one visible cue** from the object or evidence, to the model, to the
-   notation. Name a concept only after showing it. State where the model stops
-   being true.
-4. **Guided practice** with one step removed. Explain the answer and why.
-5. **Transfer** the same reasoning to a fresh context. Keep a different no-notes
-   question for tomorrow. A finished video is not proof of understanding.
+The child is stuck on one idea. The video's job is to **explain it**, so well
+that it clicks. It is not the whole course, a worksheet or a quiz. Ask **at
+most two** questions in the video (`story.py` refuses more): usually one puzzle
+to commit to a guess and one fresh case at the end. Everywhere else, teach.
+Let the learner's voice ask the questions a child would ask, and answer them
+straight away.
 
-A single good question can do two jobs. Give every question a cue and a sharper
-clue as `hint="cue || next clue"`, and never reveal the answer in either. If a
-previous answer from the child is available, teach the missing reasoning and
-test it on a new example.
+1. **Puzzle.** A real, concrete oddity the child can wonder about before
+   knowing any terms ("Why is the door halfway up the wall?"). Ask for a guess.
+2. **Explain, showing not telling.** Real places, objects and facts, one step
+   at a time. Show why the plausible wrong answer fails. Name a concept only
+   after showing it. State where the model stops being true.
+3. **Carry one visible cue** from the object or evidence, to the model, to the
+   notation, so each step hangs on the last.
+4. **One fresh case.** The same reasoning in a new context, then the answer and
+   why. Tomorrow's no-notes question lives in the practice guide.
+
+Never build the lesson around an invented puzzle about the method (made-up
+rules, imaginary clues) instead of the topic itself: the child should come away
+knowing real things about the subject. Give each question a cue and a sharper
+clue as `hint="cue || next clue"` that never reveals the answer. If a previous
+answer from the child is available, teach the missing reasoning and test it on
+a new example.
 
 ## 5. Practice that lasts
 
 Write PRACTICE with `practice.Practice` (see `lessons/sunlight_practice.py`):
-three short questions for tomorrow and three varied applications for next week,
+one to three short questions for tomorrow (two is usually right) and at most
+three for next week, often one or none,
 each with a reasoned answer, plus a model explanation, the likely mistake, a
 partial answer with a coaching question, and a follow-up prompt. Explain any
 new terms.
