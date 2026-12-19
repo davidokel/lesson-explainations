@@ -56,7 +56,16 @@
     "So monks could see far"
    ],
    "answer": 0,
-   "say": "Seeing far doesn't need a high door: the windows were higher still. Keeping treasures safe was the big reason. | Monasteries were sometimes attacked. Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books. | So, from about the year nine hundred, monks built round towers."
+   "say": "Seeing far doesn't need a high door: the windows were higher still. Keeping treasures safe was the big reason."
+  },
+  {
+   "show": "monastery",
+   "heading": "Raiders",
+   "focus": "door",
+   "label": "Door out of reach",
+   "point": 2,
+   "raiders": 1,
+   "say": "Monasteries were sometimes attacked. | Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books. | So, from about the year nine hundred, monks built round towers."
   },
   {
    "show": "film",
@@ -95,8 +104,7 @@
    "heading": "So that's why!",
    "text": "Safe door, bell on top",
    "expression": "pleased",
-   "voice": "learner",
-   "say": "{excited} So the high door kept the treasures safe, | and the bell at the top called the monks to pray!"
+   "say": "{warm} So the high door kept the treasures safe, | and the bell at the top called the monks to pray."
   },
   {
    "show": "manuscript",
@@ -138,7 +146,7 @@
   "next_week": [
    [
     "Why was a book like the Book of Kells such a treasure?",
-    "Every letter was written and decorated by hand, in bright colours, on calfskin pages. One book took years and many calves."
+    "Every letter was written and decorated by hand, in bright colours. One great book could take years to finish."
    ]
   ],
   "mistake": "Saying the door was high only so monks could see far, or that the towers made monasteries completely safe.",
@@ -177,7 +185,7 @@
   [
    "What the top windows were for",
    8,
-   "Stand in the middle of a room and call out. Now imagine calling from the top of a 30-metre tower with windows facing every way. Who could hear you?"
+   "Stand in the middle of a room and call out. Now imagine calling from the top windows of a tall round tower. Who could hear you?"
   ]
  ]
 }

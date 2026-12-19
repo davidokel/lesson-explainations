@@ -84,12 +84,42 @@ export async function build(T,scene,camera,renderer){
  }
 
  const home=steps&&steps.position.clone();
+
+ // A monk for scale: he stands at the ladder's foot, the door far above his
+ // reach, then climbs in just before the ladder is pulled up after him.
+ const axis=new T.Vector3(.248,.937,-.248).normalize();
+ const monk=new T.Group();
+ if(steps){
+  root.updateMatrixWorld(true);
+  const box=new T.Box3().setFromObject(steps), c=box.getCenter(new T.Vector3());
+  const half=(box.max.y-box.min.y)/2/axis.y;
+  monk.userData.foot=c.clone().addScaledVector(axis,-half);
+  monk.userData.top=c.clone().addScaledVector(axis,half);
+  const out=new T.Vector3(c.x,0,c.z).normalize();
+  monk.userData.side=new T.Vector3(-out.z,0,out.x).multiplyScalar(.1);
+  monk.userData.out=out;
+  const robe=new T.MeshStandardMaterial({color:0x6b4a32,roughness:.95});
+  const skin=new T.MeshStandardMaterial({color:0xe0a988,roughness:.7});
+  const body=new T.Mesh(new T.CylinderGeometry(.022,.05,.16,18),robe);body.position.y=.08;
+  const hood=new T.Mesh(new T.SphereGeometry(.03,16,12),robe);hood.position.set(0,.172,0);
+  const face=new T.Mesh(new T.SphereGeometry(.024,16,12),skin);face.position.copy(monk.userData.out).multiplyScalar(.012).setY(.172);
+  for(const m of [body,hood,face]){m.castShadow=true;monk.add(m);}
+  scene.add(monk);
+ }
  return (t,u)=>{
   // Wide establishing view of the doorway side, then push into the cutaway (5 s).
   const f=ease(Math.min(1,t/4.96*1.1));
   orbit(camera,[0,2.05-1.2*f,0],9.2-6.2*f,-1.25+1.6*f,.10+.18*f);
   // Then the ladder is pulled in: lifted along its length, then drawn in through
   // the door: it rests inside, and the wall below is bare with nothing to climb. Model units, Y up.
+  if(steps&&monk.userData.foot){
+   const {foot,top,side,out}=monk.userData;
+   const climb=ease((t-3.6)/1.4), enter=ease((t-5.0)/.35);
+   monk.position.copy(foot).add(side.clone().multiplyScalar(1-climb)).lerp(top,climb)
+    .addScaledVector(out,climb*.03-enter*.25);
+   monk.rotation.y=Math.atan2(out.x,out.z);
+   monk.visible=enter<1;
+  }
   if(steps){
    const lift=ease((t-5.4)/1.2), draw=ease((t-6.6)/0.7);
    steps.position.copy(home)

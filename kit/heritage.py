@@ -236,6 +236,27 @@ def _valley(sun=True):
     return art
 
 
+def _longship(s, t):
+    """A Viking longship rowing up the lake from the left, from t = 0."""
+    from math import sin as _sin
+
+    if t <= 0:
+        return
+    x = -160 + 120 * min(t, 4.5)
+    y = 478 + 3 * _sin(t * 2.2)
+    d = s.d
+    for k in range(6):
+        ox = x - 70 + 28 * k
+        dip = 8 * _sin(t * 5 + k)
+        d.line((ox, y - 4, ox - 14, y + 22 + dip), "#4A3424", 3)
+    d.polygon([(x - 110, y - 26), (x - 90, y + 4), (x + 90, y + 4), (x + 112, y - 26), (x + 92, y - 6), (x - 92, y - 6)], "#5C3D26")
+    d.line((x - 100, y - 12, x + 100, y - 12), "#8A6040", 3)
+    d.line((x, y - 8, x, y - 112), "#3E2A1A", 4)
+    for j in range(4):
+        d.rectangle((x - 44 + 22 * j, y - 104, x - 22 + 22 * j, y - 30), ["#C8323A", "#F4E7D0"][j % 2])
+    d.polygon([(x + 110, y - 26), (x + 122, y - 44), (x + 112, y - 24)], "#5C3D26")
+
+
 @recipe(
     "monastery",
     "history ireland medieval irish architecture landscape round tower church settlement",
@@ -245,19 +266,23 @@ def _valley(sun=True):
         "focus": "door",
         "bell": 0,
         "caption": "",
+        "point": 1,
+        "raiders": 0,
     },
     "The leader must reach the selected feature and leave its shape readable."
     " bell: the spoken phrase (1+) on which a bell rings from the top windows;"
-    " caption: shown from the phrase after it.",
+    " caption: shown from the phrase after it. point: the phrase on which the"
+    " leader appears. raiders: the phrase on which a longship sails up the lake."
+    " A door focus puts a monk under the door for scale.",
     inputs=("effects.py", "studio.py"),
 )
-def monastery(s, t, age, heading, label, focus, bell=0, caption=""):
+def monastery(s, t, age, heading, label, focus, bell=0, caption="", point=1, raiders=0):
     """Identify the raised door, bell windows, roof or church in an illustrative lakeside monastery."""
     targets = {
         "door": (778, 403),
         "roof": (779, 108),
         "church": (968, 489),
-        "windows": (809, 197),
+        "windows": (789, 200),
     }
     if focus not in targets:
         raise ValueError("Choose door, roof, church or windows")
@@ -284,7 +309,7 @@ def monastery(s, t, age, heading, label, focus, bell=0, caption=""):
 
         # The bell swings in the top window and its sound spreads over the fields.
         ring = t - s.beat(bell, 2.0)
-        bx, by = targets["windows"]
+        bx, by = 827, 197  # the right-hand top window; the leader takes the left
         if ring > 0:
             for k in range(4):
                 r = ((ring * 0.75 + k / 4) % 1) * 520
@@ -292,10 +317,16 @@ def monastery(s, t, age, heading, label, focus, bell=0, caption=""):
                     continue
                 w = max(1, round(7 * (1 - r / 520)))
                 d.arc((bx - r, by - r * 0.62, bx + r, by + r * 0.62), 150, 390, "#fff3c8", w)
-            swing = 24 * sin(ring * 7.5)
-            look.sphere(s, bx + swing * 0.3, by + 4, 13, "#e3a93a")
+            look.bell(s, bx, by - 8, 18, sin(ring * 7.5))
         if caption and t >= s.beat(bell + 1, s.beat(bell, 2.0) + 6):
             look.pill(s, 860, 640, caption, size=34)
+    if raiders:
+        _longship(s, t - s.beat(raiders, 1.0))
+    if focus == "door":
+        from kit import look
+
+        # A monk for scale: even reaching up, he is far below the door.
+        look.figure(s, 800, 518, 46, robe="#ECE6D8", reach=ease((t - s.beat(point, 1.35)) / 0.8))
     d.rounded_rectangle((40, 42, 546, 140), p.radius, p.paper)
     d.text(
         (293, 89),
@@ -304,7 +335,7 @@ def monastery(s, t, age, heading, label, focus, bell=0, caption=""):
         fill=p.ink,
         anchor="mm",
     )
-    f = ease((t - s.beat(1, 1.35) + 0.55) / 0.55)
+    f = ease((t - s.beat(bell or point, 1.35) + 0.55) / 0.55)
     face = _type(age, label, 465, p.size + 4)
     if f:
         x, y = targets[focus]

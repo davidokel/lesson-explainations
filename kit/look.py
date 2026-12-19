@@ -319,3 +319,41 @@ def tinted(colour):
     bottom = "#%02x%02x%02x" % darken(colour, 0.05 if luma > 0.45 else 0.25)
     glow = "#FFFFFF" if luma > 0.45 else "#%02x%02x%02x" % lighten(colour, 0.3)
     return (top, bottom, (640, 300, glow, pool), 0.2 if luma > 0.45 else 0.35)
+
+
+def figure(s, x, foot, height, robe="#6B4A32", skin="#E0A988", reach=0.0):
+    """A person for scale: robed, hooded, one arm raised by reach (0-1).
+
+    Put one beside anything whose size matters ("way above my head")."""
+    d, h = s.d, height
+    shadow(s, (x - 0.3 * h, foot - 0.05 * h, x + 0.3 * h, foot + 0.05 * h), 0.05 * h, 0.8)
+    # Robe: a lit front and a shaded right side.
+    body = [(x - 0.2 * h, foot), (x - 0.09 * h, foot - 0.78 * h), (x + 0.09 * h, foot - 0.78 * h), (x + 0.2 * h, foot)]
+    d.polygon(body, robe)
+    d.polygon([(x + 0.05 * h, foot), (x + 0.06 * h, foot - 0.78 * h), (x + 0.09 * h, foot - 0.78 * h), (x + 0.2 * h, foot)], darken(robe, 0.25))
+    d.line((x - 0.12 * h, foot - 0.42 * h, x + 0.12 * h, foot - 0.42 * h), darken(robe, 0.35), max(2, round(0.03 * h)))
+    # The raised arm swings up from the shoulder.
+    sx, sy = x - 0.08 * h, foot - 0.7 * h
+    hx, hy = sx - 0.2 * h * (1 - reach), sy + 0.25 * h * (1 - reach) - 0.42 * h * reach
+    d.line((sx, sy, hx, hy), robe, max(3, round(0.08 * h)))
+    d.ellipse((hx - 0.045 * h, hy - 0.045 * h, hx + 0.045 * h, hy + 0.045 * h), skin)
+    # Hood and face.
+    d.ellipse((x - 0.12 * h, foot - h, x + 0.12 * h, foot - 0.76 * h), darken(robe, 0.1))
+    d.ellipse((x - 0.075 * h, foot - 0.95 * h, x + 0.075 * h, foot - 0.8 * h), skin)
+    return hx, hy
+
+
+def bell(s, x, y, size, swing=0.0, colour="#E3A93A"):
+    """A hand bell hanging at (x, y), tipped by swing (-1 to 1)."""
+    from math import cos, sin
+
+    a = 0.5 * swing
+    rot = lambda px, py: (x + px * cos(a) - py * sin(a), y + px * sin(a) + py * cos(a))
+    w, h = size * 0.5, size
+    d = s.d
+    d.line([rot(0, -0.35 * h), rot(0, 0)], darken(colour, 0.4), max(2, round(size * 0.08)))
+    d.polygon([rot(-0.28 * w, 0), rot(0.28 * w, 0), rot(w, 0.85 * h), rot(-w, 0.85 * h)], colour)
+    d.polygon([rot(0.1 * w, 0), rot(0.28 * w, 0), rot(w, 0.85 * h), rot(0.5 * w, 0.85 * h)], darken(colour, 0.2))
+    d.polygon([rot(-1.1 * w, 0.8 * h), rot(1.1 * w, 0.8 * h), rot(1.1 * w, h), rot(-1.1 * w, h)], darken(colour, 0.1))
+    cx, cy = rot(0.25 * w * swing, 1.08 * h)
+    d.ellipse((cx - 0.15 * size, cy - 0.15 * size, cx + 0.15 * size, cy + 0.15 * size), darken(colour, 0.45))
