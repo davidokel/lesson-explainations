@@ -163,6 +163,12 @@ class Canvas:
         return getattr(self.final(), name)
 
 
+# Plain background colours are drawn as a soft gradient of the same hue.
+LIT = True
+# White and black stay flat: they are canvases for footage, stills and keys.
+FLAT = {"#ffffff", "white", "#000000", "black"}
+
+
 class Stage:
     def __init__(self, background):
         # A background is a colour or a painter, such as a lit kit.look backdrop.
@@ -172,6 +178,10 @@ class Stage:
         self.d = Draw(self.hi)
         if callable(background):
             background(self)
+        elif LIT and str(background).lower() not in FLAT:
+            from kit import look
+
+            self.hi.paste(look._backdrop(*look.tinted(background)))
 
     def overlay(self):
         """A translucent drawing layer in stage coordinates."""
@@ -185,16 +195,29 @@ class Stage:
         self.d.text((x, y), s, font=face, anchor="mm", fill=colour)
 
     def panel(self, x, y, w, h, colour, r=26, stroke=5):
-        self.d.rounded_rectangle((x, y, x + w, y + h), r, colour, INK, stroke)
+        """A rounded card. Outlined panels are drawn lit: a soft shadow and a
+        fine tonal edge replace the old heavy ink outline; an ink panel, once
+        a hand-drawn shadow, becomes a real soft one."""
+        from kit import look
+
+        box = (x, y, x + w, y + h)
+        if not stroke:
+            self.d.rounded_rectangle(box, r, colour)
+        elif colour == INK:
+            look.shadow(self, box, r)
+        else:
+            look.shadow(self, (x, y + 3, x + w, y + h + 3), r, 0.55)
+            self.d.rounded_rectangle(box, r, colour, look.edge(colour), 2)
 
     def badge(self, x, y, s, colour=GOLD):
-        width = text_face(32, s).getlength(s) + 60
-        self.panel(x - width / 2 + 3, y - 26, width, 66, INK, 33)
-        self.panel(x - width / 2, y - 32, width, 66, colour, 33)
-        self.text(x, y - 1, s, 32)
+        from kit import look
+
+        look.pill(self, x, y - 1, s, colour, 32)
 
     def dot(self, x, y, r, colour):
-        self.d.ellipse((x - r, y - r, x + r, y + r), colour, INK, 4)
+        from kit import look
+
+        look.sphere(self, x, y, r, colour)
 
     phrases = ()
 

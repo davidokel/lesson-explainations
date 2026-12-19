@@ -256,7 +256,7 @@ SCENES = [
         "A drop of dye in still water",
         14,
         pipette,
-        "#9DDCFF",
+        look.STUDIO,
         "A drop of dye starts at one end of a narrow tank. Nobody stirs. Could the colour reach the other end? What might make it move?",
         4,
         hint="Think about what is moving even when there is no current.",
@@ -265,7 +265,7 @@ SCENES = [
         "A closer look",
         11,
         collision,
-        "#9DDCFF",
+        look.STUDIO,
         "Zoom in. Even in still water, water molecules move. Watch these blue molecules bump into the pink dye particle. Each knock changes its direction. This is a simplified view.",
     ),
     Scene(

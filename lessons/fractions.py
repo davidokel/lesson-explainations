@@ -8,35 +8,29 @@ from motion import GOLD, INK, LILAC, MINT, WHITE, Scene, tween
 
 
 def bar(s, y, count, shaded, cut=1):
+    from kit import look
+
     width = 864
     cell = width // count
-    # The gold paper changes into equal tabs as the scissors pass.
-    s.panel(208, y + 7, width, 112, INK, 18)
-    s.panel(208, y, width, 112, WHITE, 18)
-    s.panel(208, y, shaded * cell, 112, GOLD, 18)
+    # A lit paper strip: soft shadow, gold share, fine folds between parts.
+    look.shadow(s, (208, y, 208 + width, y + 112), 18)
+    s.d.rounded_rectangle((208, y, 208 + width, y + 112), 18, WHITE, look.edge(WHITE), 2)
+    s.d.rounded_rectangle((208, y, 208 + shaded * cell, y + 112), 18, GOLD)
     # Keep the end of the selected region square.
-    s.d.rectangle(
-        (208 + shaded * cell - 22, y + 5, 208 + shaded * cell - 1, y + 106), GOLD
-    )
-    for j in range(shaded):
-        x = 208 + j * cell
-        for k in (0, 2):
-            cx = x + cell * (k + 1) / 4
-            s.d.line((cx - 10, y + 70, cx + 10, y + 42), INK, 5)
+    s.d.rectangle((208 + shaded * cell - 22, y, 208 + shaded * cell - 1, y + 111), GOLD)
+    s.d.rectangle((216, y + 4, 208 + shaded * cell - 8, y + 26), "#FFE48F")
     for j in range(1, count):
         x = 208 + j * cell
-        s.d.line((x, y, x, y + 111), INK, 6)
+        s.d.line((x, y, x, y + 111), INK, 5)
     if cut > 0:
         for j in range(count):
             x = 208 + cell * (j + 0.5)
-            s.d.line((x, y, x, y + 111 * cut), INK, 6)
+            s.d.line((x, y, x, y + 111 * cut), INK, 4)
             if cut < 1:
                 tip = y + 111 * cut
                 for side in [-1, 1]:
-                    s.d.line((x + side * 18, tip - 48, x - side * 9, tip + 9), INK, 7)
-                    s.dot(x + side * 18, tip - 48, 13, "#FF6684")
-                    s.dot(x + side * 18, tip - 48, 6, WHITE)
-                s.dot(x, tip - 10, 6, GOLD)
+                    s.d.line((x + side * 18, tip - 48, x - side * 9, tip + 9), "#5A6378", 6)
+                    look.sphere(s, x + side * 18, tip - 48, 12, "#FF6684")
 
 
 def thirds(s, t):
@@ -124,10 +118,10 @@ SCENES = [
     ),
     Scene(
         "Can we show it on paper?",
-        9,
+        12,
         fold,
         LILAC,
-        "Let's change the shape. Fold a paper strip in the middle. The ends match. Just like the cake, one of the two equal parts is a half.",
+        "Let's change the shape. Fold a paper strip in the middle. The ends match, so each part is a half. Now fold it again, and open it up. Four equal quarters. And the gold half covers exactly two of them.",
     ),
     Scene(
         "Where is one half?",

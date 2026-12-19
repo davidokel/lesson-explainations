@@ -6,24 +6,73 @@ from math import cos, pi, sin
 from motion import BLUE, GOLD, INK, MINT, ROSE, WHITE, tween
 
 
-def fold(s, t):
-    """Orthographic projection of the right half folding over the left."""
-    angle = pi * tween(t, 2, 5, 0, 1)
-    s.panel(208, 276, 432, 126, GOLD, 12)
-    x = 640 + 432 * cos(angle)
-    lift = 86 * sin(angle)
-    if abs(x - 640) > 2:
-        colour = WHITE if x > 640 else "#FFAC6A"
-        s.d.polygon(
-            [(640, 278), (x, 278 - lift), (x, 400 - lift), (640, 400)], colour, INK, 5
-        )
-    s.d.line((640, 214, 640, 448), INK, 5)
-    if t >= 5:
-        s.badge(424, 212, "Exact fit", MINT)
-    s.text(
-        640, 532, "The two parts match." if t >= 5 else "Fold the strip at its middle."
+PAPER = "#FFF3D6"  # the back of the strip
+PAPER_GOLD = "#FFD55E"
+
+
+def _flap(s, hinge, far, top, bottom, angle, front, back):
+    """A strip section hinged at x=hinge folding over towards the left."""
+    from kit import look
+
+    x = hinge + (far - hinge) * cos(angle)
+    lift = 70 * sin(angle)
+    if abs(x - hinge) < 2:
+        return
+    colour = front if x > hinge else back
+    s.d.polygon(
+        [(hinge, top), (x, top - lift), (x, bottom - lift), (hinge, bottom)],
+        colour, look.edge(colour), 2,
     )
-    s.text(640, 604, "One equal part out of two is one half.", 37)
+
+
+def fold(s, t):
+    """Fold a strip in half, fold again, open it: one half is two quarters."""
+    from kit import look
+
+    top, bottom = 286, 396
+    first = pi * (tween(t, 1, 3, 0, 1) - tween(t, 8, 9.5, 0, 1))
+    second = pi * (tween(t, 4.5, 6.5, 0, 1) - tween(t, 7.4, 8.8, 0, 1))
+    opened = t >= 9.5
+    width = 864 if first < 0.01 else (432 if second < 0.01 else 216)
+    look.shadow(s, (208, top, 208 + width, bottom), 6)
+    if opened:
+        # Opened flat again: the creases split the strip into four quarters.
+        s.d.rectangle((208, top, 1072, bottom), PAPER, look.edge(PAPER), 2)
+        s.d.rectangle((208, top, 640, bottom), PAPER_GOLD, look.edge(PAPER_GOLD), 2)
+        for x in (424, 640, 856):
+            for y in range(top + 6, bottom - 6, 18):
+                s.d.line((x, y, x, y + 9), look.edge(PAPER), 3)
+        if t > 10.6:
+            look.pill(s, 424, 236, "1/2 = 2/4", PAPER_GOLD, 34)
+            for j in range(4):
+                s.text(316 + 216 * j, 448, "1/4", 32)
+        look.caption(s, "One half covers two of the four quarters.", 560, 36)
+        return
+    # The left half is gold on both faces; the right half is plain paper.
+    if first < 0.01:
+        s.d.rectangle((208, top, 1072, bottom), PAPER, look.edge(PAPER), 2)
+        s.d.rectangle((208, top, 640, bottom), PAPER_GOLD, look.edge(PAPER_GOLD), 2)
+        for y in range(top + 6, bottom - 6, 18):
+            s.d.line((640, y, 640, y + 9), look.edge(PAPER_GOLD), 3)
+    elif second < 0.01:
+        s.d.rectangle((208, top, 640, bottom), PAPER_GOLD, look.edge(PAPER_GOLD), 2)
+        _flap(s, 640, 1072, top, bottom, first, PAPER, PAPER)
+    else:
+        # Folded once: plain paper on top. The flap's underside is gold.
+        s.d.rectangle((208, top, 640, bottom), PAPER, look.edge(PAPER), 2)
+        _flap(s, 424, 640, top, bottom, second, PAPER, PAPER_GOLD)
+    if first > 2.9 and second < 0.01 and t < 4.5:
+        look.pill(s, 424, 236, "The ends match", "#AFF1D5", 32)
+    label = (
+        "Fold the strip at its middle."
+        if t < 3.2
+        else "Two equal parts: halves."
+        if t < 4.5
+        else "Fold it again."
+        if t < 7.4
+        else "Now open it up."
+    )
+    look.caption(s, label, 560, 38)
 
 
 def number_line(s, t):
@@ -35,7 +84,6 @@ def number_line(s, t):
     for x, msg in [(208, "0"), (1072, "1 whole")]:
         s.text(x, 482, msg, 38)
     if t > 4:
-        s.text(424, 268, "1/4", 36)
         for y in range(324, 411, 15):
             s.d.line((640, y, 640, y + 7), INK, 4)
     for j in range(2):
@@ -63,14 +111,14 @@ def number_line(s, t):
 
 def pizza(show):
     def paint(s, t):
+        from kit import look
+
         x, y, r = 358, 370, 197
-        s.dot(x + 4, y + 10, r + 21, INK)
-        s.dot(x, y, r + 21, WHITE)
-        s.dot(x, y, r + 9, "#A6D2DF")
-        s.dot(x + 4, y + 9, r, INK)
-        s.dot(x, y, r, "#E48D4F")
-        s.dot(x, y, r - 17, "#FFF0BD")
-        s.d.pieslice((x - r + 19, y - r + 19, x + r - 19, y + r - 19), -90, 180, GOLD)
+        look.disc(s, x, y, r + 21, "#FFFFFF", 0.1, 12)  # plate
+        look.disc(s, x, y, r + 9, "#CFE6EE", 0.15)
+        look.disc(s, x, y, r, "#D98244", 0.25)  # crust
+        look.disc(s, x, y, r - 17, "#FFF0BD", 0.12)
+        s.d.pieslice((x - r + 19, y - r + 19, x + r - 19, y + r - 19), -90, 180, "#FFC94A")
         for j in range(8):
             a = (j + 0.5) * pi / 4 - pi / 2
             for rr in (55, 101, 161):
@@ -81,21 +129,19 @@ def pizza(show):
                 xx = x + rr * cos(a)
                 yy = y + rr * sin(a)
                 if j < 6:
-                    s.dot(xx, yy, 20, "#FF6749")
-                    s.d.ellipse((xx + 5, yy + 4, xx + 13, yy + 10), "#FFB348")
-                    s.d.ellipse((xx - 23, yy - 19, xx - 5, yy - 8), "#30AF7D", INK, 2)
-                    s.d.ellipse((xx - 7, yy - 7, xx - 1, yy - 1), WHITE)
+                    look.sphere(s, xx, yy, 20, "#F2553C")
+                    s.d.ellipse((xx - 23, yy - 19, xx - 5, yy - 8), "#30AF7D")
             k = tween(t, 1, 4, 0, 1) if show else 0
-            length = r * (k if j % 2 else 1)
+            length = (r - 17) * (k if j % 2 else 1)
             a = j * pi / 4 - pi / 2
-            s.d.line((x, y, x + length * cos(a), y + length * sin(a)), INK, 5)
-        s.badge(889, 236, "3/4 with tomato")
+            s.d.line((x, y, x + length * cos(a), y + length * sin(a)), "#8A4B22", 4)
+        look.pill(s, 889, 236, "3/4 with tomato", "#FFD55E")
         if show:
             for j in range(6):
                 if t >= 4 + j * 0.7:
-                    s.dot(774 + (j % 2) * 59, 340 + j // 2 * 58, 20, ROSE)
+                    look.sphere(s, 774 + (j % 2) * 59, 340 + j // 2 * 58, 20, "#F2553C")
                     a = (j + 0.5) * pi / 4 - pi / 2
-                    s.dot(x + 109 * cos(a), y + 109 * sin(a), 24, WHITE)
+                    look.disc(s, x + 109 * cos(a), y + 109 * sin(a), 24, "#FFFFFF", 0.05, 6)
                     s.text(x + 109 * cos(a), y + 109 * sin(a), str(j + 1), 28)
             if t > 8:
                 s.text(973, 400, "6/8", 64)
@@ -108,34 +154,41 @@ def pizza(show):
     return paint
 
 
+DYE = "#E2457E"
+
+
 def pipette(s, t):
-    s.panel(112, 254, 1056, 278, WHITE, 30)
-    s.panel(128, 289, 1024, 227, BLUE, 18, 0)
-    s.panel(272, 169, 30, 95, WHITE, 12)
-    s.panel(248, 138, 78, 69, ROSE, 30)
-    y = tween(t, 0.55, 1.5, 261, 362)
+    from kit import look
+
+    look.tank(s, (112, 300, 1168, 540))
+    # Glass dropper: a clear barrel with a soft rubber bulb.
+    look.card(s, (272, 196, 302, 320), "#EEF7FF", 14, 0.4, 6)
+    s.d.line((282, 206, 282, 308), (255, 255, 255), 3)
+    look.card(s, (254, 150, 320, 212), "#C83A6C", 30, 0.3, 8)
+    y = tween(t, 0.55, 1.5, 326, 392)
     if t < 1.5:
-        s.dot(287, y, 16, ROSE)
+        look.sphere(s, 287, y, 14, DYE)  # the drop falls from the tip
     else:
+        k = tween(t, 1.5, 6, 0, 1)
+        look.glow(s, 287 + 60 * k, 400 + 30 * k, round(60 + 110 * k), "#F0609A", 0.55)
         for j in range(62):
-            k = tween(t, 1.5, 6, 0, 1)
             a = j * 2.4
             x = 287 + k * (53 + 132 * cos(a) * (j / 62) ** 0.5)
-            y = 362 + k * (35 + 87 * sin(a) * (j / 62) ** 0.5)
-            s.dot(x, y, 10, ROSE)
-    s.text(640, 589, "Could the dye reach the other end?", 41)
+            y = 392 + k * (35 + 87 * sin(a) * (j / 62) ** 0.5)
+            look.sphere(s, x, y, 9, DYE, light=False)
+    look.caption(s, "Could the dye reach the other end?")
 
 
 def collision(s, t):
     """A slow-motion collision sketch with a new incoming molecule each beat."""
-    s.panel(125, 167, 1030, 345, WHITE, 42)
+    from kit import look
+
+    look.tank(s, (125, 167, 1155, 512))
     # Out-of-focus water behind the collision plane.
     for j in range(38):
         x = 183 + (j * 179) % 910 + 14 * sin(2 * t + j)
         y = 216 + (j * 87) % 239 + 11 * cos(3 * t + j)
-        r = 9 + 4 * (j % 3)
-        s.d.ellipse((x - r, y - r, x + r, y + r), "#DDF4FF")
-        s.d.ellipse((x - r * 0.6, y - r * 0.7, x, y - r * 0.15), WHITE)
+        look.glow(s, x, y, 16 + 5 * (j % 3), "#E6F6FF", 0.45)
     points = [(388, 329), (541, 420), (691, 275), (836, 354)]
     trail = [points[0]]
     for j, (a, b) in enumerate(pairwise(points)):
@@ -151,11 +204,12 @@ def collision(s, t):
         distance = 58 + max(0, 1.5 - (t - start)) * 79 + 42 * k
         norm = (dx * dx + dy * dy) ** 0.5
         if t - start < 3.5:
-            s.dot(a[0] - dx / norm * distance, a[1] - dy / norm * distance, 21, BLUE)
-    s.d.line(trail, INK, 5)
+            look.sphere(s, a[0] - dx / norm * distance, a[1] - dy / norm * distance, 21, "#DDF2FF")
+    o = s.overlay()
+    for i in range(1, len(trail)):
+        o.line((*trail[i - 1], *trail[i]), (255, 255, 255, 200), 5)
     x, y = trail[-1]
-    s.dot(x, y, 37, "#CF426C")
-    s.d.ellipse((x - 32, y - 33, x + 29, y + 24), ROSE)
-    s.d.ellipse((x - 20, y - 22, x - 6, y - 8), WHITE)
-    s.badge(410, 586, "Water molecule", BLUE)
-    s.badge(884, 586, "Dye particle", ROSE)
+    look.glow(s, x, y, 80, "#FFFFFF", 0.35)
+    look.sphere(s, x, y, 37, DYE)
+    look.pill(s, 410, 586, "Water molecule", "#DDF2FF")
+    look.pill(s, 884, 586, "Dye particle", DYE, colour=WHITE)

@@ -161,15 +161,15 @@ DIALOGUE = {
     ),
     "air": (
         ["A clue in", "the air"],
-        "Aha! Tiny scent molecules travel through the air. Let's see how that can happen, even without a draught.",
+        "Aha! Draughts carry scent around a kitchen. But scent spreads even in perfectly still air. Let's see how.",
     ),
     "riddle": (
         ["Random…", "so why does", "it spread?"],
         "If each particle just gets knocked about, how can the dye spread in one direction overall?",
     ),
     "cross": (
-        ["Five crossings.", "How many", "overall?"],
-        "I counted five crossings. Why isn't the answer five?",
+        ["Four crossings.", "How many", "overall?"],
+        "I counted four crossings. So is the answer four?",
     ),
     "pause": (
         ["Did they", "all stop?"],
@@ -181,7 +181,7 @@ DIALOGUE = {
     ),
     "current": (
         ["Diffusion or", "air currents?"],
-        "That's diffusion. In a kitchen, air currents help carry the scent too. Can you explain the difference to someone else?",
+        "That's diffusion. Air currents carry scent faster, but diffusion still happens when the air is perfectly still.",
     ),
 }
 

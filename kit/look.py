@@ -16,7 +16,9 @@ from motion import SS
 
 
 def _rgb(colour):
-    return np.array(ImageColor.getrgb(colour)[:3], dtype=np.float32)
+    if isinstance(colour, str):
+        colour = ImageColor.getrgb(colour)
+    return np.array(colour[:3], dtype=np.float32)
 
 
 def _mix(a, b, f):
@@ -92,7 +94,9 @@ def _sphere(r, colour, light):
 
 def sphere(s, x, y, r, colour, light=True):
     """Draw a lit ball of radius r: particles, cells, molecules, planets."""
-    blit(s, _sphere(round(r), colour, light), x, y)
+    if not isinstance(colour, str):
+        colour = "#%02x%02x%02x" % tuple(colour[:3])
+    blit(s, _sphere(max(1, round(r)), colour, light), x, y)
 
 
 @lru_cache(64)
@@ -232,3 +236,80 @@ def sky(top="#F3F9FF", bottom="#CFE3F4", glow=(640, 360, "#FFFFFF", 0.55), vigne
 
 STUDIO = sky()
 WARM = sky("#FFF8EC", "#F3DFC4", (640, 380, "#FFFFFF", 0.5))
+
+
+def edge(colour):
+    """A fine edge a little darker than the fill: definition without an outline."""
+    return tuple(int(v * 0.78) for v in _rgb(colour))
+
+
+@lru_cache(256)
+def _shadow(w, h, r, strength):
+    blur = 9 * SS
+    pad = 3 * blur
+    W, H = w * SS, h * SS
+    mask = Image.new("L", (W + 2 * pad, H + 2 * pad))
+    ImageDraw.Draw(mask).rounded_rectangle(
+        (pad, pad + 6 * SS, pad + W, pad + H + 6 * SS), r * SS, round(95 * strength)
+    )
+    mask = mask.filter(ImageFilter.GaussianBlur(blur))
+    sprite = Image.new("RGBA", mask.size, (10, 18, 40, 0))
+    sprite.putalpha(mask)
+    return sprite
+
+
+def shadow(s, box, r=24, strength=1.0):
+    """A soft drop shadow under the rounded box (left, top, right, bottom)."""
+    l, t, rr, b = (round(v) for v in box)
+    if rr - l < 2 or b - t < 2:
+        return
+    blit(s, _shadow(rr - l, b - t, round(min(r, (rr - l) / 2, (b - t) / 2)), strength),
+         (l + rr) / 2, (t + b) / 2)
+
+
+@lru_cache(256)
+def _disc(r, colour, shade, lift):
+    R = r * SS
+    pad = int(lift * SS * 2.5) + 2
+    size = 2 * (R + pad)
+    c = size / 2
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    d = np.hypot(xx - c, yy - c) / R
+    # Brighter towards the top left, like the spheres, but nearly flat.
+    light = np.clip(1 - ((xx - c + R * 0.5) ** 2 + (yy - c + R * 0.6) ** 2) ** 0.5 / (2.2 * R), 0, 1)
+    base = _rgb(colour)
+    rgb = _mix(base * (1 - shade * 0.6), _mix(base, np.array([255.0] * 3), shade), light[..., None])
+    alpha = np.clip((1 - d) * R / 1.2, 0, 1) * 255
+    face = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), alpha]).astype(np.uint8), "RGBA")
+    sprite = Image.new("RGBA", (size, size))
+    if lift:
+        m = Image.new("L", (size, size))
+        o = lift * SS * 0.6
+        ImageDraw.Draw(m).ellipse((c - R, c - R + o, c + R, c + R + o), 90)
+        m = m.filter(ImageFilter.GaussianBlur(lift * SS * 0.8))
+        sprite.paste((10, 18, 40, 255), (0, 0), m)
+    sprite.alpha_composite(face)
+    return sprite
+
+
+def disc(s, x, y, r, colour, shade=0.18, lift=0):
+    """A flat round shape with a whisper of light: plates, pizzas, cakes, cells."""
+    if not isinstance(colour, str):
+        colour = "#%02x%02x%02x" % tuple(colour[:3])
+    blit(s, _disc(max(1, round(r)), colour, shade, lift), x, y)
+
+
+def lighten(colour, f):
+    return tuple(int(v) for v in _mix(_rgb(colour), np.array([255.0] * 3), f))
+
+
+def darken(colour, f):
+    return tuple(int(v) for v in _rgb(colour) * (1 - f))
+
+
+def tinted(colour):
+    """Turn a flat background colour into a softly lit one of the same hue."""
+    top = "#%02x%02x%02x" % lighten(colour, 0.35)
+    bottom = "#%02x%02x%02x" % darken(colour, 0.05)
+    backdrop_key = (top, bottom, (640, 300, "#FFFFFF", 0.35), 0.2)
+    return backdrop_key
