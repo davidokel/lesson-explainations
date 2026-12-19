@@ -492,19 +492,20 @@ def coast(s, t, i, l, b, c):
                 d.line((X(760), 202, X(760), 201 - 109 * growth), HOT, 12)
     if i == 19:
         cone(s, X(760), 201, 1)
-        # Expand the overhead view from the same volcanic centre.
+        # Expand the overhead view from the same volcanic centre. As in the
+        # section, the Pacific lies to the west (left) and the land to the east.
         a = ease(t / 2.4)
         if a > 0:
-            rect = (520 - 520 * a, 201 - 200 * a, 520 + 760 * a, 201 + 520 * a)
+            rect = (760 - 760 * a, 201 - 200 * a, 760 + 520 * a, 201 + 520 * a)
             d.rectangle(rect, "#347368")
-            d.rectangle((520 + 137 * a, rect[1], rect[2], rect[3]), "#135579")
+            d.rectangle((rect[0], rect[1], 760 - 137 * a, rect[3]), "#135579")
             p = [
-                (520 + (340 + 20 * sin(k * 0.6)) * a, rect[1] + k * 35 * a)
+                (760 - (340 + 20 * sin(k * 0.6)) * a, rect[1] + k * 35 * a)
                 for k in range(22)
             ]
             d.line(p, ICE, 6)
             for k in range(6):
-                x, y = 520 + 20 * sin(k * 1.7) * a, 201 + (k - 1) * 82 * a
+                x, y = 760 + 20 * sin(k * 1.7) * a, 201 + (k - 1) * 82 * a
                 if k != 1 and t < b + k * 0.36:
                     continue
                 d.polygon(
@@ -519,8 +520,12 @@ def coast(s, t, i, l, b, c):
                 )
                 oval(s, x, y - 17 * a, 8 * a, 8 * a, HOT)
             if a > 0.95:
-                l("Volcanic arc", 253, 301, (503, 279))
-                l("Trench", 1047, 360, (859, 323))
+                l("Volcanic arc", 1030, 301, (785, 279))
+                l("Trench", 233, 360, (421, 323))
+                l("Pacific Ocean", 200, 560)
+                l("South America", 1060, 560)
+                l("West", 90, 150)
+                l("East", 1190, 150)
 
 
 titles = [
@@ -543,7 +548,7 @@ titles = [
     "Where does the rock melt?",
     "Two ocean plates meet",
     "Why away from the trench?",
-    "A coast seen from above",
+    "The Andes from above",
     "Why Iceland today?",
     "Two islands, different settings",
 ]

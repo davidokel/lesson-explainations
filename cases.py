@@ -242,7 +242,7 @@ PROMPTS = {
         "Which island lies on the plate boundary?",
         "Would a deep crack in Ireland necessarily let lava out? Why?",
         "Where would rock rise and begin melting, A or B? Explain.",
-        "The ocean is now on the right. Trench or inland? Why?",
+        "Two ocean plates meet. Point to where volcanoes will form, and explain why.",
         "Why are eruptions more likely in Iceland than in Ireland today?",
     ],
     "heart": [

@@ -42,6 +42,11 @@ def critic(movie, goal, reference):
     report = json.loads((folder / "build.json").read_text())
     if report["export_sha256"] != fingerprint(movie):
         raise ValueError("Stale export")
+    # A failed re-render leaves the previous video in place: never review it.
+    name = movie.stem.removesuffix("-voiced")
+    sources = [p for p in Path("lessons").glob(name + ".*") if p.suffix in (".py", ".json")]
+    if any(p.stat().st_mtime > movie.stat().st_mtime for p in sources):
+        raise ValueError(f"{movie} is older than its lesson: render it again first")
     if not goal.strip() or not reference.strip() or len(goal + reference) > 600:
         raise ValueError("Use a short anonymous goal and course reference")
     stage = STAGES.get(report["age_profile"])

@@ -144,7 +144,7 @@ def map_view(s, p, n, drop, load, pulse, arm, ask, blank=False, fill=1.0):
             oxygen(s, x - 30 + i * 60 + load * (i * 30 - 15), y - 20 - load * 95, CO2, 9)
 
 
-def exchange(s, t, cx=640, cy=372, r=250):
+def exchange(s, t, cx=640, cy=372, r=250, co2=2.5):
     """A magnified view where a capillary touches a muscle cell: oxygen moves
     into the muscle, carbon dioxide moves into the blood."""
     from kit import look
@@ -167,7 +167,7 @@ def exchange(s, t, cx=640, cy=372, r=250):
     for i, y in enumerate((cy - 30 * u, cy)):
         x0 = cx - 64 * u + (i * 2 - 1) * 24 * u
         oxygen(s, x0 + (cx + 76 * u + 10 * i * u - x0) * k, y - 10 * u * k, O2, 13 * u)
-    m = min(1, max(0, (t - 2.5) / 2.2))
+    m = min(1, max(0, (t - co2) / 2.2))
     if m > 0:
         for y in (cy - 62 * u, cy + 60 * u):
             oxygen(s, cx + 70 * u - 120 * u * m, y, CO2, 12 * u)
@@ -227,7 +227,7 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             close_up(s, t, s.beat(1, 2.9))
             return
         if key == "deliver":
-            exchange(s, t - s.beat(1, 2.9))
+            exchange(s, t - s.beat(1, 2.9), co2=s.beat(2, 7.0) - s.beat(1, 2.9))
             Layout(s, AGE).label("Inside the leg muscle", 640, 62, size=40)
             return
         from kit import look
@@ -277,7 +277,7 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             pulse = sin(pi * step(1, 1.4)) + sin(pi * step(4, 1.4))
         map_view(s, p, n, drop, load, pulse, key in ("test", "arm"), key in ("ask", "test"), key == "test", fill)
         if tag:
-            look.pill(s, 1170, 200, *tag, 30)
+            look.pill(s, 600, 650, *tag, 30)
 
     return turn(
         title,

@@ -161,14 +161,14 @@ SCENES = [
     ),
     shot(
         17,
-        "An unfamiliar coastline",
-        "Now a new place, far from any continent. Two ocean plates move towards each other, and the one on the right sinks under the other. | Where will new volcanoes form: right at the trench, or some distance away? Explain why.",
+        "Two ocean plates",
+        "Now a new place, far from any continent. Two ocean plates move towards each other, and the one on the right sinks under the other. | Where will new volcanoes form? Point to the place, and explain why.",
         hint="Where is the sinking plate deep enough to release water? || What lies above that part of the plate?",
     ),
     shot(
         18,
         "Check your reasoning",
-        "Some distance from the trench. At the trench the plate has only just started to sink. | Deeper down, water helps the mantle above the plate melt. | Magma rises through the sea floor there and builds volcanic islands, in a curved chain like the Lesser Antilles in the Caribbean.",
+        "Above the plate that is not sinking, some distance from the trench. At the trench the plate has only just started to sink. | Deeper down, water helps the mantle above the plate melt. | Magma rises through the sea floor there and builds volcanic islands, in a curved chain like the Lesser Antilles in the Caribbean.",
         True,
     ),
     shot(
@@ -179,7 +179,7 @@ SCENES = [
     shot(
         21,
         "Explain the difference",
-        "Back to our two islands. Iceland sits on a spreading ridge. Hot mantle rises, pressure drops, and some rock melts. | A hotspot supplies extra magma too. | Ireland has evidence of ancient lava, but today it's far from that spreading boundary.",
+        "Back to our two islands. Iceland sits on a spreading ridge. Hot mantle rises, pressure drops, and some rock melts. | A hotspot supplies extra magma too. | Ireland has evidence of ancient lava, but today it's far from that spreading boundary, | and far from any sinking plate, where water helps the mantle melt.",
         True,
     ),
 ]
@@ -216,7 +216,7 @@ PRACTICE = Practice(
         ),
     ),
     "All plate edges produce volcanoes because the Earth is liquid underneath. Most of the mantle is solid, and sliding alone rarely produces much melt.",
-    "Naming the inland location is a start. Replay the coast and ask why the mantle above the plate melts. Listen for water lowering the melting temperature.",
+    "Pointing some distance from the trench is a start. Replay the two ocean plates and ask why the mantle above the sinking plate melts. Listen for water lowering the melting temperature.",
     "Iceland sits on a spreading ridge. Hot mantle rises, pressure drops and some rock melts. A hotspot supplies extra magma. Magma can rise through cracks and erupt as lava. Ireland lies away from that ridge, so the same process is much less likely there.",
-    partial='“The volcanoes form inland.” Ask what the sinking plate releases and how that affects the hot rock above it.',
+    partial='“The volcanoes form away from the trench.” Ask what the sinking plate releases and how that affects the hot rock above it.',
 )
