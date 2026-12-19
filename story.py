@@ -165,6 +165,19 @@ def compile_story(data):
     for a, b in itertools.pairwise(scenes):
         if a.pause and b.pause:
             raise ValueError("Give feedback after a question")
+    def step(ref):
+        """A replay names its scene by title, so adding a shot cannot shift it."""
+        if not isinstance(ref, str):
+            return ref
+        found = [i for i, sc in enumerate(scenes) if sc.title == ref and not sc.pause]
+        if len(found) != 1:
+            raise ValueError(f"Replay {ref!r}: name one explaining shot by its heading or title")
+        return found[0]
+
+    practice = data.get("practice")
+    if practice and isinstance(practice.get("challenge"), dict):
+        practice = {**practice, "challenge": {**practice["challenge"], "replay": step(practice["challenge"].get("replay"))}}
+    coaching = [[q, step(ref), *rest] for q, ref, *rest in data.get("coaching", [])]
     return SimpleNamespace(
         __file__=__file__,
         AGE=age,
@@ -173,8 +186,8 @@ def compile_story(data):
         SHOT_FILMS=uses,
         SHOT_INPUTS=deps,
         DRAWING_INPUTS=["studio.py"],
-        PRACTICE=Practice(**data["practice"]) if "practice" in data else None,
-        COACHING=data.get("coaching", []),
+        PRACTICE=Practice(**practice) if practice else None,
+        COACHING=coaching,
         PRONUNCIATIONS=data.get("pronunciations", {}),
     )
 

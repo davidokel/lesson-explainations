@@ -56,7 +56,7 @@
     "So monks could see far"
    ],
    "answer": 0,
-   "say": "Seeing far doesn't need a high door: the windows were higher still. Keeping treasures safe was the big reason."
+   "say": "Seeing far doesn't need a high door: the windows were higher still. | Keeping treasures safe was the big reason."
   },
   {
    "show": "monastery",
@@ -81,13 +81,12 @@
    }
   },
   {
-   "show": "sequence",
+   "show": "monastery",
    "heading": "Safer, not perfect",
-   "items": [
-    "No door at ground level",
-    "Ladder pulled inside",
-    "Treasures upstairs"
-   ],
+   "focus": "door",
+   "label": "Door high up",
+   "point": 1,
+   "fire": 2,
    "say": "So there was no door at ground level to smash. | The ladder was pulled inside, and the treasures were kept upstairs. | It wasn't perfect. In the year nine fifty, raiders set fire to the tower at Slane."
   },
   {
@@ -168,23 +167,23 @@
    "compare": "The height of the door is what matters. A door at ground level can be broken down. A raised door has to be climbed to first, and the ladder can be pulled inside. That is why round towers kept treasures safer, though not perfectly.",
    "transfer": "Imagine a fort whose only way in is a wooden bridge over a deep ditch. The defenders can pull the bridge up. Why would they?",
    "reasoning": "It is the same idea as the round tower's ladder. With the bridge pulled up, attackers have no easy way across, so the people and treasures inside are safer.",
-   "replay": 6
+   "replay": "Inside a round tower"
   }
  },
  "coaching": [
   [
    "Why the door was so high",
-   6,
+   "Inside a round tower",
    "Pretend you are a raider at the bottom of the tower. Explain what you would need to get in, and why the monks made sure you didn't have it."
   ],
   [
    "What made books so precious",
-   2,
+   "Copying a book by hand",
    "Imagine copying one page of your favourite book by hand, decorating the first letter. How long would a whole book take?"
   ],
   [
    "What the top windows were for",
-   8,
+   "A bell house",
    "Stand in the middle of a room and call out. Now imagine calling from the top windows of a tall round tower. Who could hear you?"
   ]
  ]

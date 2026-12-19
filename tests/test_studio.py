@@ -166,3 +166,26 @@ class FilmLabels(unittest.TestCase):
         shot = {"show": "film", "name": "tower", "cue": {"jump": 1}, "say": "Look."}
         with self.assertRaises(ValueError):
             compile_story({"age": "middle", "shots": [shot]})
+
+
+class Replays(unittest.TestCase):
+    def test_a_replay_named_by_title_survives_a_new_shot(self):
+        import json
+
+        from story import compile_story
+
+        data = json.load(open("lessons/clues.json"))
+        before = compile_story(data).COACHING[2][1]
+        data["shots"].insert(1, {"show": "guide", "heading": "Hello", "text": "hi", "say": "Hello there."})
+        after = compile_story(data).COACHING[2][1]
+        self.assertEqual(after, before + 1)
+
+    def test_an_unknown_replay_title_is_refused(self):
+        import json
+
+        from story import compile_story
+
+        data = json.load(open("lessons/clues.json"))
+        data["coaching"][0][1] = "No such shot"
+        with self.assertRaises(ValueError):
+            compile_story(data)

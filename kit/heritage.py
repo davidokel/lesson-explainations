@@ -236,6 +236,27 @@ def _valley(sun=True):
     return art
 
 
+def _blaze(s, t):
+    """Fire in the tower's windows with smoke streaming from its top."""
+    from math import sin as _sin
+
+    from kit import look
+
+    g = min(1.0, t / 1.2)
+    for k in range(7):
+        r = (20 + 16 * k) * g
+        y = 160 - 38 * k * g - 8 * t
+        x = 812 + 26 * k * g + 6 * _sin(t * 1.3 + k)
+        s.d.ellipse((x - r, y - r * 0.8, x + r, y + r * 0.8), (72 + 6 * k, 70 + 6 * k, 78 + 6 * k))
+    for wx, wy, size in [(789, 200, 1.0), (827, 197, 1.0), (815, 285, 0.8), (778, 405, 1.3)]:
+        look.glow(s, wx, wy, 60 * size * g, "#FF8A2A", 0.9)
+        for j in range(3):
+            h = (42 + 12 * _sin(t * 9 + j * 2 + wx)) * size * g
+            w = 11 * size * g
+            fx = wx + (j - 1) * 6 * size
+            s.d.polygon([(fx - w, wy + 8 * size), (fx, wy + 8 * size - h), (fx + w, wy + 8 * size)], ["#FFB12E", "#FF6A1F", "#FFD54A"][j])
+
+
 def _longship(s, t):
     """A Viking longship rowing up the lake from the left, from t = 0."""
     from math import sin as _sin
@@ -268,15 +289,17 @@ def _longship(s, t):
         "caption": "",
         "point": 1,
         "raiders": 0,
+        "fire": 0,
     },
     "The leader must reach the selected feature and leave its shape readable."
     " bell: the spoken phrase (1+) on which a bell rings from the top windows;"
     " caption: shown from the phrase after it. point: the phrase on which the"
     " leader appears. raiders: the phrase on which a longship sails up the lake."
-    " A door focus puts a monk under the door for scale.",
+    " fire: the phrase on which the tower burns. A door focus puts a monk under"
+    " the door for scale.",
     inputs=("effects.py", "studio.py"),
 )
-def monastery(s, t, age, heading, label, focus, bell=0, caption="", point=1, raiders=0):
+def monastery(s, t, age, heading, label, focus, bell=0, caption="", point=1, raiders=0, fire=0):
     """Identify the raised door, bell windows, roof or church in an illustrative lakeside monastery."""
     targets = {
         "door": (778, 403),
@@ -322,6 +345,8 @@ def monastery(s, t, age, heading, label, focus, bell=0, caption="", point=1, rai
             look.pill(s, 860, 640, caption, size=34)
     if raiders:
         _longship(s, t - s.beat(raiders, 1.0))
+    if fire and t > s.beat(fire, 3.0):
+        _blaze(s, t - s.beat(fire, 3.0))
     if focus == "door":
         from kit import look
 
