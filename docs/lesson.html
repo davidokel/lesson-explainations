@@ -110,7 +110,7 @@ li details p{margin:0}
 <div class="answerkey"><h2>Answer guide</h2><h3>Tomorrow</h3><ol><li>The particles are closer together. Their size and number stay the same.</li><li>Water vapour in nearby air cools and condenses on the surface.</li><li>No. Particles still move randomly. Opposite crossings balance on average.</li></ol><h3>Next week</h3><ol><li>Some water molecules escape from its surface into the air. This is evaporation.</li><li>40 g. The particles can move past each other now but none has left the bag.</li><li>No. The colder mirror is more likely to cool the nearby air enough for water vapour to condense.</li></ol></div><details class="adult"><summary>Parent guide</summary>
 <h3>A good explanation</h3><p>Water vapour is already in the air. Near a sufficiently cold surface it cools and becomes liquid. The water molecules remain water molecules.</p>
 <h3>Almost there</h3><p>“It happened because the can was cold.” Ask where the water was before it became a drop.</p><h3>Listen for this mistake</h3><p>Saying that the container leaks or that cold turns air itself into water.</p>
-<h3>If they get stuck, ask Codex</h3><p>Draw the water molecules before and after the drops appear. Where were they at first?</p></details>
+<h3>If they get stuck, ask</h3><p>Draw the water molecules before and after the drops appear. Where were they at first?</p></details>
 <p><a href="https://www.curriculumonline.ie/junior-cycle/junior-cycle-subjects/science/" rel="noreferrer">Junior Cycle Science · Chemical World · Particle model of matter</a></p>
 <button onclick="window.print()">Print practice &amp; answers</button></article>
 <script>
@@ -125,11 +125,26 @@ function startChallenge(parent,video){
   const box=parent.querySelector('.challenge');
   if(!box)return;
   const result=box.querySelector('.result'), status=result.querySelector('[role=status]');
-  const choices=box.querySelectorAll('.pick'), reasoning=result.querySelector('details');
+  const choices=[...box.querySelectorAll('.pick')], reasoning=result.querySelector('details');
+  // The right choice is marked, or its feedback opens with agreement ("Yes.", "Exactly.").
+  const agrees=b=>b.dataset.right!==undefined||/^(yes|exactly|right|correct)\b/i.test(b.nextElementSibling.textContent.trim());
+  const right=choices.filter(agrees).length===1?choices.find(agrees):null;
+  let retry=box.querySelector('.retry');
+  if(!retry){retry=document.createElement('p');retry.className='retry';retry.setAttribute('role','status');retry.hidden=true;box.querySelector('.options').after(retry);}
   function select(pick){
     video.pause();
     reasoning.open=false;
     for(const button of choices)button.setAttribute('aria-pressed',String(button===pick));
+    // A wrong first idea gets its own feedback and a second try, not the worked answer.
+    if(pick&&right&&pick!==right){
+      result.hidden=true;
+      retry.hidden=false;
+      retry.textContent=pick.nextElementSibling.textContent+' Think again, then try the other choice.';
+      pick.disabled=true;
+      return;
+    }
+    retry.hidden=true;
+    if(!pick)for(const button of choices)button.disabled=false;
     result.hidden=!pick;
     status.textContent=pick?pick.nextElementSibling.textContent:'';
     if(!pick)choices[0].focus();
@@ -173,6 +188,8 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
+  // While a question waits, the native controls would cover the Think bar on a phone.
+  movie.controls=!value;
   if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;

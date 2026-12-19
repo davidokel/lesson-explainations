@@ -5,7 +5,7 @@ import re
 from importlib import import_module
 from pathlib import Path
 
-from cases import CASES, enrich
+from cases import challenge_for, enrich
 from coaching import DEMOS, panel
 from companion import printable
 from lessons import particle_practice
@@ -62,7 +62,7 @@ def refresh(root):
         age = {"fractions": "middle", "clues": "middle", "heart": "senior"}.get(
             name, "junior"
         )
-        write_timed(movie, steps, age, support, content, CASES[name])
+        write_timed(movie, steps, age, support, content, challenge_for(name))
     build(root)
 
 

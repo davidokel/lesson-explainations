@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from cases import CASES
+from cases import challenge_for
 from challenge import Challenge
 from lessons.fractions_practice import PRACTICE
 from library import PUBLIC, unchanged
@@ -40,9 +41,7 @@ class LearningChecks(unittest.TestCase):
         for name, entry in data.items():
             with self.subTest(name=name):
                 steps = entry["steps"]
-                # A lesson rewritten since the shared cases may carry its own check.
-                own = _own_challenge(name)
-                self.assertEqual(entry["challenge"], (own or CASES[name]).html(steps))
+                self.assertEqual(entry["challenge"], challenge_for(name).html(steps))
                 self.assertIn("Almost there", entry["practice"])
                 self.assertIn("answerkey", entry["practice"])
                 self.assertIn("data-revisit", entry["support"])

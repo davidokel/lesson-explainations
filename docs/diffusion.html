@@ -61,14 +61,20 @@ li details p{margin:0}
 .challenge .restart{border:none;background:transparent;text-decoration:underline}
 .challenge [hidden]{display:none!important}
 @media print{.challenge{display:none}}
-</style>
+</style><style>@media screen{
+ body{background:#0a1927;color:#f5fcff}
+ small,a,summary,.days h3,#clue,#speech{color:#ffda76}
+ aside,.days section,.adult{background:color-mix(in srgb,#f5fcff 8%,#0a1927);border-radius:6px}
+ button,select,video{border-radius:6px}
+ #answer{background:#ffda76;color:#142338}
+ }</style>
 <header><small>LESSON MOTION</small><small id="progress"></small></header>
 <h1 id="heading"></h1>
 <video id="movie" playsinline controls preload="metadata" src="diffusion.mp4"></video>
 <p id="speech" hidden></p>
 <aside id="waiting" hidden aria-live="polite">
   <strong id="prompt"></strong>
-  Paused. Try explaining your answer out loud.
+  Paused. Make a prediction and explain the evidence.
   <div id="clue" hidden></div>
 </aside>
 <nav>
@@ -119,11 +125,26 @@ function startChallenge(parent,video){
   const box=parent.querySelector('.challenge');
   if(!box)return;
   const result=box.querySelector('.result'), status=result.querySelector('[role=status]');
-  const choices=box.querySelectorAll('.pick'), reasoning=result.querySelector('details');
+  const choices=[...box.querySelectorAll('.pick')], reasoning=result.querySelector('details');
+  // The right choice is marked, or its feedback opens with agreement ("Yes.", "Exactly.").
+  const agrees=b=>b.dataset.right!==undefined||/^(yes|exactly|right|correct)\b/i.test(b.nextElementSibling.textContent.trim());
+  const right=choices.filter(agrees).length===1?choices.find(agrees):null;
+  let retry=box.querySelector('.retry');
+  if(!retry){retry=document.createElement('p');retry.className='retry';retry.setAttribute('role','status');retry.hidden=true;box.querySelector('.options').after(retry);}
   function select(pick){
     video.pause();
     reasoning.open=false;
     for(const button of choices)button.setAttribute('aria-pressed',String(button===pick));
+    // A wrong first idea gets its own feedback and a second try, not the worked answer.
+    if(pick&&right&&pick!==right){
+      result.hidden=true;
+      retry.hidden=false;
+      retry.textContent=pick.nextElementSibling.textContent+' Think again, then try the other choice.';
+      pick.disabled=true;
+      return;
+    }
+    retry.hidden=true;
+    if(!pick)for(const button of choices)button.disabled=false;
     result.hidden=!pick;
     status.textContent=pick?pick.nextElementSibling.textContent:'';
     if(!pick)choices[0].focus();
@@ -167,6 +188,8 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
+  // While a question waits, the native controls would cover the Think bar on a phone.
+  movie.controls=!value;
   if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;

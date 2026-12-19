@@ -256,3 +256,17 @@ PROMPTS = {
         "What meal do the bones suggest? Can you prove it happened every Friday?",
     ],
 }
+
+
+def challenge_for(name):
+    """A lesson rewritten since these cases carries its own check: use it."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).parent / "lessons" / (name + ".json")
+    if path.is_file() and json.loads(path.read_text()).get("practice", {}).get("challenge"):
+        from story import load
+
+        case = load(path).PRACTICE.challenge
+        return case if isinstance(case, Challenge) else Challenge(**case)
+    return CASES[name]
