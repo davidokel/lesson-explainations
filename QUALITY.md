@@ -34,6 +34,38 @@ across cuts. There must be a transfer question, an example of partial
 understanding and a specific next teaching action. Printed answers stay
 separate, and no private details reach public assets.
 
+## Blockers reviewers keep finding
+
+Plan around these from the first draft. Each has caught a lesson more than once.
+`preflight.py` and `audit.py` warn about the ones marked *checked*.
+
+1. **The answer is on screen before the answer.** Labels, titles and captions
+   name the answer during the think time (*checked*: answer words on screen
+   before the reveal). Use neutral labels such as "A" and "B" or "?".
+2. **The narration promises motion the picture never makes.** For example,
+   "slide them back", "both sides pump" or "oxygen passes" over a still frame
+   (*checked*: spoken motion verbs over unchanged frames). Start each move on
+   its spoken phrase with `s.beat`, never on a scene-wide clock.
+3. **Words and picture disagree.** For example, "blue molecules" drawn white,
+   a count that jumps 3, 0, 1, or a gas drawn in water. Draw counts as the same
+   objects moving, and keep every colour word true.
+4. **A caveat is spoken but not shown.** "Only if the wholes are the same size"
+   needs a tiny and a huge whole side by side, not two equal ones.
+5. **A leader points near the thing, not at it.** Anchor a label on the object
+   it names. Check close-ups and 3D shots at phone size.
+6. **The transfer question mirrors the taught case.** For example, the same
+   map, the same drawing or a relabelled copy. Change the setting, the numbers
+   or the viewpoint, and hide whatever gave the first answer away.
+7. **No sense of scale or cause.** "Way above my head" or "the bell warns them"
+   needs a person, a reach or a bell in the shot.
+8. **The timeline blurs.** Give dates in the order events happened, and say
+   when a thing first existed if the story spans centuries.
+9. **The voice does not fit the speaker.** The learner voice speaks the
+   learner's lines only.
+10. **The player gives the answer too early.** The player now lets a wrong
+    first pick try again. Write one response that opens with "Yes" or
+    "Exactly", and make the practice use only what the video taught.
+
 ## What blocks delivery
 
 Factual errors, misleading motion, exposed answers, unexplained leaps,

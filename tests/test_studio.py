@@ -111,3 +111,32 @@ class Studio(unittest.TestCase):
             with Image.open(out / "page-1.jpg") as page:
                 self.assertEqual(page.size, (768, 166))
             self.assertIn("A question", (out / "script.txt").read_text())
+
+
+class Promises(unittest.TestCase):
+    def test_spoken_motion_needs_visible_motion(self):
+        from audit import still_actions
+
+        steps = [{"phrases": [[0, 2, "Now slide them back together."], [2, 4, "Two halves."]]}]
+        self.assertEqual(len(still_actions(steps, [])), 1)
+        self.assertEqual(still_actions(steps, [1.0]), [])
+
+    def test_answer_on_screen_before_the_answer(self):
+        from motion import Scene
+        from preflight import leaks
+
+        q = Scene("t", 9, lambda s, t: None, narration="Where will volcanoes form? At the trench, or further inland?", pause=5, hint="x")
+        a = Scene("t", 5, lambda s, t: None, narration="Inland, not at the trench.")
+        self.assertTrue(leaks(q, a, ["Inland, not at the trench"]))
+        self.assertFalse(leaks(q, a, ["Where will volcanoes form?", "Trench"]))
+        q = Scene("t", 9, lambda s, t: None, narration="Where does more oxygen come from?", pause=5, hint="x")
+        a = Scene("t", 5, lambda s, t: None, narration="From the lungs.")
+        self.assertEqual(leaks(q, a, ["Lungs"]), ["lungs"])
+
+    def test_no_delivery_tags_in_players(self):
+        import re
+        from pathlib import Path
+
+        for page in [*Path("docs").glob("*.html"), Path("docs/catalog.js")]:
+            text = page.read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r"\{(excited|surprised|curious|warm|calm|serious)\}", text), page)

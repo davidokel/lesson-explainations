@@ -84,6 +84,8 @@ window.addEventListener("afterprint",()=>printClosed.forEach(d=>d.open=false));
 let index=0, held=false, hintOpen=false;
 function hold(value){
   held=value;
+  // While a question waits, the native controls would cover the Think bar on a phone.
+  movie.controls=!value;
   if(!value){hintOpen=false;el("hint").textContent="Give me a hint"}
   el("waiting").hidden=el("answer").hidden=!value;
   el("hint").hidden=!value||!steps[index].hint;

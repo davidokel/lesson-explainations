@@ -52,7 +52,7 @@ class LearningChecks(unittest.TestCase):
     def test_new_subject(self):
         case = Challenge(
             "Which is colder?",
-            [["-4", "Four below zero."], ["-2", "Compare distances below zero."]],
+            [["-4", "Yes. Four below zero."], ["-2", "Compare distances below zero."]],
             "Place both on a number line.",
             "What about -8 and -3?",
             "-8 < -3",

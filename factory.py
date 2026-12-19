@@ -27,6 +27,16 @@ def handoffs(folder):
     return items
 
 
+STAGES = {
+    "early": "infants to second class (about age 5-8)",
+    "middle": "third and fourth class (about age 8-10)",
+    "senior": "fifth and sixth class (about age 10-12)",
+    "junior": "Junior Cycle (about age 12-15)",
+    "ty": "Transition Year (about age 15-16)",
+    "leaving": "Leaving Certificate (about age 16-18)",
+}
+
+
 def critic(movie, goal, reference):
     folder = movie.parent / (movie.stem + "-review")
     report = json.loads((folder / "build.json").read_text())
@@ -34,12 +44,16 @@ def critic(movie, goal, reference):
         raise ValueError("Stale export")
     if not goal.strip() or not reference.strip() or len(goal + reference) > 600:
         raise ValueError("Use a short anonymous goal and course reference")
+    stage = STAGES.get(report["age_profile"])
+    if stage is None:
+        raise ValueError("Set AGE in the lesson (or age in its JSON) before review")
     path = folder / "critic.txt"
-    path.write_text(f"""You are the final, independent critic of a short narrated lesson for stage {report["age_profile"]}.
+    path.write_text(f"""You are the final, independent critic of a short narrated lesson for {stage}.
 A child will learn from it whether or not it is right, so be the most demanding reviewer it will ever meet.
 Review {movie}, its sibling HTML, VTT and ZIP and {folder} only, using QUALITY.md.
 Goal: {goal}
 Reference: {reference}
+Check each of QUALITY.md's "Blockers reviewers keep finding" explicitly.
 Inspect actual cuts, one wrong answer, timing, hints, transfer, phone layout and practice.
 Ask of every shot: is this the clearest way any explainer could show it to this child?
 Return up to four timestamped issues, highest learner impact first, each with a concrete fix,

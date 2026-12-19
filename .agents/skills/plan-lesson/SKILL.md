@@ -91,6 +91,11 @@ clue as `hint="cue || next clue"` that never reveals the answer. If a previous
 answer from the child is available, teach the missing reasoning and test it on
 a new example.
 
+Before writing the script, read "Blockers reviewers keep finding" in
+[QUALITY.md](../../../QUALITY.md). Each one has blocked a lesson more than once.
+Plan the shot for every caveat, count, colour, scale and leader those lessons
+needed.
+
 ## 5. Practice that lasts
 
 Write PRACTICE with `practice.Practice` (see `lessons/sunlight_practice.py`):

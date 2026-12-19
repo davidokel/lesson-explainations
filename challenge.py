@@ -1,6 +1,7 @@
 """A prediction, a reason-specific response, then one unaided application."""
 
 from dataclasses import dataclass
+import re
 from html import escape
 from pathlib import Path
 
@@ -50,6 +51,12 @@ class Challenge:
             ]
         ):
             raise ValueError("Complete the challenge and feedback")
+        agree = re.compile(r"^(yes|exactly|right|correct)\b", re.I)
+        if sum(bool(agree.match(r.strip())) for _, r in self.choices) != 1:
+            raise ValueError(
+                "Open exactly one response with Yes, Exactly, Right or Correct:"
+                " the player lets a wrong first pick try again"
+            )
         art = figures[self.illustration]() if self.illustration else ""
         choices = ""
         for i, (prediction, response) in enumerate(self.choices):

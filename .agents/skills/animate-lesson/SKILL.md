@@ -77,6 +77,10 @@ Separate important phrases with a literal ` | ` and start actions on them with
 `4` or `5` seconds and a hint that does not leak the answer, and the next shot
 explains the reasoning. Every other question in the script is asked and
 answered aloud, without a pause.
+Every motion verb you speak ("slides", "pumps", "passes") must move something
+on screen during that phrase. `audit.py` warns when the frames stay still.
+`preflight.py` warns when answer words are visible before the answer. Treat
+both warnings as blockers, not style notes.
 Use stable end frames, 1280×720, large labels, redundant shape cues and a
 clear bottom 80 px. Never carry a key fact by sound or colour alone. Per-turn
 speed, PRONUNCIATIONS, DRAWING_INPUTS, `visual_key` and `--recordings` are in

@@ -6,6 +6,8 @@ from pathlib import Path
 from dialogue import turn
 from effects import along, cutaway, flow, oval, sky, star
 from lessons.sunlight_practice import PRACTICE  # noqa: F401
+
+AGE = "junior"
 from motion import CREAM, GOLD, INK, MINT, ROSE, WHITE, tween
 
 DRAWING_INPUTS = ("assets/chloroplast-turn.webp",)

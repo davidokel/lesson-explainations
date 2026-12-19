@@ -1,5 +1,6 @@
 """One local, small review packet from a decoded export. No model calls."""
 
+import re
 import subprocess
 
 from PIL import Image, ImageChops, ImageDraw
@@ -73,6 +74,29 @@ def check_audio(video, steps):
     return alerts
 
 
+# Words that promise something visible is moving. When one is spoken, the
+# picture should change while it is said, or the child hears an event and
+# sees a still frame ("slide them back together" over pieces that never move).
+ACTIONS = re.compile(
+    r"\b(watch|slides?|sliding|squeez\w*|fills?|filling|pulls?|pushe?s?|"
+    r"cuts?|folds?|rises?|rising|sinks?|sinking|cross(es|ing)?|spread\w*|"
+    r"flows?|moves?|moving|drops?|falls?|grows?|melts?|bends?|swaps?|leaves?|"
+    r"passes|pumps?|opens?)\b",
+    re.I,
+)
+
+
+def still_actions(steps, moving):
+    """Spoken beats that describe motion while nothing on screen changes."""
+    found = []
+    for i, step in enumerate(steps, 1):
+        for a, b, line in step["phrases"]:
+            word = ACTIONS.search(line)
+            if word and b - a >= 1 and not any(a - 0.25 <= t <= b + 0.5 for t in moving):
+                found.append(f"{i} says '{word[0]}' but nothing moves: {line[:48]}")
+    return found
+
+
 def packet(scenes, video, fps, *, voiced=True):
     steps = timeline(scenes, fps)
     warnings = checks(scenes)
@@ -84,6 +108,7 @@ def packet(scenes, video, fps, *, voiced=True):
     selected = {}
     previous = None
     changes = [0] * len(steps)
+    moving = []  # times at which the picture visibly changed
     goals = [
         (
             s["start"] + (s["end"] - s["start"]) * 0.65
@@ -123,7 +148,10 @@ def packet(scenes, video, fps, *, voiced=True):
                 steps[index]["stop"] or steps[index]["end"]
             ):
                 hist = ImageChops.difference(active, previous).histogram()
-                changes[index] += sum(hist[16:]) > 60
+                changed = sum(hist[16:]) > 60
+                changes[index] += changed
+                if changed:
+                    moving.append(t)
             previous = active
     if proc.returncode or len(selected) != len(steps):
         raise ValueError(
@@ -132,6 +160,7 @@ def packet(scenes, video, fps, *, voiced=True):
     for old in out.glob("page-*.jpg"):
         if old.stem[5:].isdigit() and int(old.stem[5:]) * 12 >= len(scenes) + 12:
             old.unlink()
+    warnings.extend(still_actions(steps, moving))
     lines = []
     for i, (step, scene) in enumerate(zip(steps, scenes)):
         if not changes[i] and scene.seconds - scene.pause > 4:

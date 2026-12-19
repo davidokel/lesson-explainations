@@ -5,6 +5,8 @@ from math import cos, pi, sin
 
 from lessons.bakery import beat
 from lessons.diffusion_practice import PRACTICE  # noqa: F401
+
+AGE = "junior"
 from lessons.illustrations import collision, pipette
 from kit import look
 from motion import INK, WHITE, Scene, ease, tween
