@@ -11,13 +11,23 @@ from player import bundle
 from release import fingerprint
 
 
-def approved(movie):
-    report = json.loads(
-        (movie.parent / (movie.stem + "-review") / "build.json").read_text()
-    )
+def approved(movie, waiver=""):
+    path = movie.parent / (movie.stem + "-review") / "build.json"
+    report = json.loads(path.read_text())
     review = report.get("reviewed") or {}
-    if review.get("by") != "independent" or review.get("sha256") != fingerprint(movie):
-        raise ValueError("An independent review of this exact export is required")
+    if review.get("sha256") != fingerprint(movie):
+        raise ValueError("Record a review of this exact export first (release.py)")
+    if review.get("by") != "independent":
+        # The owner may waive a second independent review, for example after a
+        # re-render that changes no teaching content. The waiver is recorded as
+        # such; it never counts as an independent review.
+        if len(waiver.split()) < 6:
+            raise ValueError(
+                "An independent review of this exact export is required,"
+                " or the owner's recorded waiver (--owner-waiver, six words or more)"
+            )
+        review["owner_waiver"] = waiver
+        path.write_text(json.dumps(report, indent=2) + "\n")
     slug = report["lesson"]
     if (
         slug not in PUBLIC
@@ -29,8 +39,8 @@ def approved(movie):
     return slug
 
 
-def stage(movie):
-    slug = approved(movie)
+def stage(movie, waiver=""):
+    slug = approved(movie, waiver)
     root = Path("docs")
     dest = root / (slug + ".mp4")
     for ext in [".mp4", ".vtt"]:
@@ -49,4 +59,10 @@ def stage(movie):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("movie", type=Path)
-    stage(p.parse_args().movie)
+    p.add_argument(
+        "--owner-waiver",
+        default="",
+        help="Only when the owner has explicitly waived independent review: why, in their terms",
+    )
+    args = p.parse_args()
+    stage(args.movie, args.owner_waiver)

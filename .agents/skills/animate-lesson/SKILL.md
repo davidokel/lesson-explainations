@@ -144,7 +144,10 @@ Use `npm ci` and Chromium for the phone player check. Then run
 with the real file and evidence (`--reviewer self` for a self-review). Rebuilds
 need fresh evidence. Record known agent calls and revision rounds in
 `build.json`, and leave unknown costs null. Use `publish_demo.py` only for
-explicitly approved public demos after independent review. Keep private work
+explicitly approved public demos after independent review. Only when the owner
+explicitly waives that review (say, for a re-render that changes no teaching
+content) pass `--owner-waiver "their reason"` after a `--reviewer self` release.
+The waiver is recorded as a waiver, never as a review. Keep private work
 local. If local usage logs exist, `meter.py` reports cost (see README).
 
 Test both paths through the after-viewing challenge. A replay must start on
