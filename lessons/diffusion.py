@@ -30,9 +30,16 @@ def tint(j, active):
     return DYE
 
 
-def place(j, k, swap=0):
-    """Where particle j is after crossing progress k and swap progress."""
+FOLLOW = "#F4F7FF"  # the two particles we follow once the colour is even
+
+
+def place(j, k, swap=0, even=False):
+    """Where particle j is after crossing progress k and swap progress.
+    Even mode is a later moment: five dye particles on each side."""
     x, y = START[j]
+    if even and j == 0:
+        x, y = 930, 350
+        k = 1
     if j in CROSS:
         ex, ey, delay = CROSS[j]
         u = ease(min(1, max(0, (k - delay) / 0.62)))
@@ -55,12 +62,12 @@ def counts(s, xs):
     look.pill(s, 903, 156, f"{len(xs) - left} dye particles", "#FFFFFF", 30)
 
 
-def chamber(s, t, k, swap=None, highlight=False, counting=False, trails=False):
+def chamber(s, t, k, swap=None, highlight=False, counting=False, trails=False, even=False):
     look.tank(s, TANK)
     divider(s)
     xs = []
     for j in range(10):
-        x, y = place(j, k, swap or 0)
+        x, y = place(j, k, swap or 0, even)
         if trails and j in CROSS and k > CROSS[j][2]:
             colour = tint(j, True)
             sx, sy = START[j]
@@ -72,17 +79,18 @@ def chamber(s, t, k, swap=None, highlight=False, counting=False, trails=False):
         if highlight and j < 8 and t > j * 0.33:
             look.glow(s, x, y, 62, "#FFE27A", 0.9)
         colour = DYE
-        if swap is not None:
-            if j in SWAP:
-                colour = RIGHT  # the narration follows "the two yellow particles"
+        if even:
+            if swap is not None and j in SWAP:
+                colour = FOLLOW  # the narration follows "the two white particles"
         elif j in CROSS and k > CROSS[j][2]:
             colour = tint(j, True)
         if colour != DYE:
-            look.glow(s, x, y, 58, colour, 0.55)
+            look.glow(s, x, y, 58, "#FFFFFF" if colour == FOLLOW else colour, 0.55)
         look.sphere(s, x, y, 30, colour)
         if counting and t >= 4 + j * 0.43 and j < 10:
             s.text(x, y + 1, str(j % 8 + 1) if j < 8 else str(j - 7), 28, WHITE)
-    if (not counting or t >= 8.2) and swap is None:
+    mid_swap = swap is not None and 0 < swap < 1
+    if (not counting or t >= 8.2) and not mid_swap:
         counts(s, xs)
     return xs
 
@@ -137,7 +145,7 @@ def concentration(s, t):
 
 def ask(s, t):
     chamber(s, t, 0)
-    look.caption(s, "Which side is more concentrated?")
+    look.caption(s, "Same volume. Different amounts of dye.")
 
 
 def explain(s, t):
@@ -178,8 +186,8 @@ def tally(s, t):
 def check(s, t):
     look.pill(s, 640, 262, "6 dye particles go right", RIGHT, 34)
     look.pill(s, 640, 382, "2 dye particles go left", LEFT, 34, WHITE)
-    look.caption(s, "What is the net movement?", 530, 42)
-    s.text(640, 612, "Give a number and a direction.", 34)
+    look.caption(s, "Find the net movement.", 530, 42)
+    s.text(640, 612, "Pair off opposite journeys.", 34)
 
 
 def feedback(s, t):
@@ -202,12 +210,12 @@ def concept(s, t):
 
 
 def transfer(s, t):
-    chamber(s, t, 1)
+    chamber(s, t, 1, even=True)
     look.caption(s, "Have the particles stopped moving?")
 
 
 def balanced(s, t):
-    chamber(s, t, 1, tween(t, 2, 7, 0, 1))
+    chamber(s, t, 1, tween(t, 2, 7, 0, 1), even=True)
     look.caption(s, "On average, as many cross each way.")
 
 
@@ -288,14 +296,14 @@ SCENES = [
         4,
         ask,
         look.STUDIO,
-        "So which side has the higher concentration?",
+        "Compare the two sides. Same volume of water, different amounts of dye.",
     ),
     Scene(
         "Eight compared with two",
         10,
         explain,
         look.STUDIO,
-        "The left. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left.",
+        "The left has the higher concentration. It holds eight dye particles in the same space that holds two on the right. That also gives more particles a chance to cross from the left.",
     ),
     Scene(
         "One possible exchange",
@@ -317,7 +325,7 @@ SCENES = [
         4,
         check,
         look.STUDIO,
-        "Try a different count. Six go right and two go left. What's the net movement?",
+        "Try a different count. Six go right and two go left. Let's find the net movement.",
     ),
     Scene(
         "Match opposite journeys",
@@ -345,14 +353,14 @@ SCENES = [
         4,
         transfer,
         look.STUDIO,
-        "Here is a snapshot taken later. Someone says the particles must have stopped, because the colour looks even. Are they right?",
+        "Here is a snapshot taken later. Five dye particles on each side: the colour looks even. Someone says the particles must have stopped.",
     ),
     Scene(
         "Movement continues",
         10,
         balanced,
         look.STUDIO,
-        "They still move. Follow the two yellow particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even.",
+        "They still move. Follow the two white particles. Over time, about as many cross each way. There is no net movement on average, so the colour stays even.",
     ),
     Scene(
         "Try a gas instead",

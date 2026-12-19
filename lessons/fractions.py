@@ -37,7 +37,7 @@ def thirds(s, t):
     bar(s, 300, 3, 2, 0)
     s.badge(496, 218, "Two thirds")
     s.text(640, 507, "Split each third in two.", 42)
-    s.text(640, 591, "How many pieces in the whole strip?", 41)
+    s.text(640, 591, "Count the whole strip first.", 41)
 
 
 def six(s, t):
@@ -52,7 +52,7 @@ def six(s, t):
 
 def missing(s, t):
     bar(s, 300, 3, 2, 1)
-    s.text(640, 501, "How many sixths are gold?")
+    s.text(640, 501, "Count the gold sixths.")
     s.text(640, 593, "2/3 = ?/6", 49)
 
 
@@ -91,14 +91,14 @@ SCENES = [
         4,
         predict,
         LILAC,
-        "Suppose I cut across the cake along the dotted line. You keep both gold pieces. Will you get more cake, less cake, or exactly the same amount?",
+        "Suppose I cut across the cake along the dotted line, and you keep both gold pieces. Two pieces sounds like more. Let's watch whether your share really changes.",
     ),
     Scene(
         "Watch what changes",
         11,
         cut,
         MINT,
-        "Watch your gold half. Here comes the second cut. Now you have two pieces. But when we slide them back together, they fit exactly where your half was. No extra cake!",
+        "Here comes the second cut, right along the dotted line. Now you have two gold pieces. But when we slide them back together, they fit exactly where your half was. No extra cake!",
     ),
     beat("fit", 4.5),
     Scene(
@@ -113,7 +113,7 @@ SCENES = [
         10,
         match,
         MINT,
-        "Imagine the same cake cut two ways. One half covers just as much as two quarters. We call these equivalent fractions. Equivalent means equal in value.",
+        "Imagine the same cake cut two ways. One half covers just as much as two quarters. We call these equivalent fractions. Equivalent means equal in value. | But only for the same size cake. Half of a tiny cake is less than half of a huge one.",
         cue="pop",
     ),
     Scene(
@@ -135,7 +135,7 @@ SCENES = [
         4,
         thirds,
         LILAC,
-        "Now two thirds are gold. Imagine splitting every third in two. How many pieces will the whole bar have?",
+        "Now two thirds are gold. Let's split every third in two. Count the whole bar first.",
     ),
     Scene(
         "Count the whole first",
@@ -150,7 +150,7 @@ SCENES = [
         4,
         missing,
         LILAC,
-        "Six pieces altogether. So how many of those sixths are gold?",
+        "Six pieces altogether. Now count just the gold sixths.",
     ),
     Scene(
         "Two groups of two",

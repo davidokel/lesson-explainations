@@ -59,7 +59,8 @@ def fold(s, t):
         _flap(s, 640, 1072, top, bottom, first, PAPER, PAPER)
     else:
         # Folded once: plain paper on top. The flap's underside is gold.
-        s.d.rectangle((208, top, 640, bottom), PAPER, look.edge(PAPER), 2)
+        # The stationary quarter stays; the folding quarter is the flap.
+        s.d.rectangle((208, top, 424, bottom), PAPER, look.edge(PAPER), 2)
         _flap(s, 424, 640, top, bottom, second, PAPER, PAPER_GOLD)
     if first > 2.9 and second < 0.01 and t < 4.5:
         look.pill(s, 424, 236, "The ends match", "#AFF1D5", 32)

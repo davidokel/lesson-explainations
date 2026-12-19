@@ -130,7 +130,7 @@ def predict(s, t):
     if t > 2:
         for x in range(405, 872, 25):
             s.d.line((x, 307, x + 13, 307), INK, 5)
-    s.text(640, 589, "Will you get more, less or the same?", 41)
+    s.text(640, 589, "Watch whether your share changes.", 41)
 
 
 @lru_cache(1)
@@ -146,16 +146,32 @@ def turn():
 
 
 def cut(s, t):
-    frames = turn()
-    index = min(len(frames) - 1, round(24 * max(0, min(t - 1.4, 10 - t))))
-    shot = frames[index]
-    s.image.paste(shot, (334, 123), shot)
+    """Cut along the same dotted line as the prediction, then slide the two
+    gold pieces apart and back: they fill exactly the old half."""
+    from kit import look
+
+    k = tween(t, 1, 3, 0, 1)
+    if t < 3:
+        cake(s, 640, 307, 207, 2, 14, True)
+        end = 405 + 467 * k
+        for x in range(405, 872, 25):
+            if x > end:
+                s.d.line((x, 307, x + 13, 307), INK, 5)
+        if k > 0:
+            s.d.line((405, 307, end, 307), INK, 6)
+            # A simple knife blade at the cutting point.
+            s.d.polygon([(end, 300), (end + 70, 290), (end + 70, 314), (end, 314)], "#DDE3EA", "#8A94A6", 2)
+            s.d.rounded_rectangle((end + 70, 290, end + 130, 314), 8, "#6B4A3A")
+    else:
+        gap = 14 + 26 * sin(pi * tween(t, 3.3, 6.5, 0, 1))
+        cake(s, 640, 307, 207, 4, gap, True)
     if t >= 4:
-        s.badge(211, 318, "Still yours", GOLD)
+        look.pill(s, 200, 307, "Still yours", GOLD, 30)
+        look.arrow(s, (290, 307), (380, 307), INK, 6, 18)
     s.text(
         640,
         592,
-        "Same cake. Two smaller pieces for you." if t >= 4 else "Watch the gold half.",
+        "Same gold half. Two smaller pieces." if t >= 4 else "Cut along the dotted line.",
         40,
     )
 
