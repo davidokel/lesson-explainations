@@ -32,7 +32,7 @@ def shot(i, title, line, learner=False, hint="", think=5):
             plate(a, "section", 144, t - 1.8)
             if t < 2.4:
                 paint(s, 1.7, i)
-                s.image.paste(Image.blend(s.image, a.image, ease((t - 1.8) / 0.6)))
+                s.hi.paste(Image.blend(s.hi, a.hi, ease((t - 1.8) / 0.6)))
                 return
             s.image.paste(a.image)
             layout = Layout(s, AGE)
@@ -83,14 +83,12 @@ SCENES = [
     shot(
         2,
         "Two islands",
-        "Here's your first clue. The rigid outer shell of Earth is broken into huge moving pieces called plates. | Watch the line where two plates meet. | Which island is on that boundary?",
-        hint="Trace the line from south to north. || Which island does the line cross?",
-        think=3,
+        "Here's the first clue. The rigid outer shell of Earth is broken into huge moving pieces called plates. | Watch the line where two plates meet. | It runs right through Iceland, and nowhere near Ireland.",
     ),
     shot(
         3,
         "The Mid-Atlantic Ridge",
-        "Iceland. That line follows the Mid Atlantic Ridge. | The North American plate and the Eurasian plate are moving apart by a few centimetres a year. | Ireland moves with the Eurasian plate, well away from the ridge.",
+        "That line is the Mid Atlantic Ridge. | The North American plate and the Eurasian plate are moving apart by a few centimetres a year. | Ireland moves with the Eurasian plate, well away from the ridge.",
     ),
     shot(
         4,
@@ -100,13 +98,14 @@ SCENES = [
     shot(
         5,
         "A crack in Ireland",
-        "So if a deep crack opened in Ireland, would lava come straight out of it?",
+        "So if a deep crack opened in Ireland, would lava come straight out of it? | Think about what would have to be waiting underneath.",
         True,
+        hint="A crack is only a path. || Is there molten rock under Ireland today?",
     ),
     shot(
         6,
         "A route and a supply",
-        "A crack can give molten rock a route to the surface. | But without a supply of molten rock, nothing erupts. So how does Iceland make it?",
+        "Not on its own. A crack can give molten rock a route to the surface. | But without a supply of molten rock, nothing erupts. So how does Iceland make it?",
     ),
     shot(
         7,
@@ -137,7 +136,8 @@ SCENES = [
     shot(
         12,
         "Test the rule",
-        "Here are two boundaries from above. At [[A]], plates slide past each other. At [[B]], they move apart. | So where would hot rock rise and start melting?",
+        "Here are two boundaries, seen from above. At [[A]], plates slide past each other. At [[B]], they move apart. | So where would hot rock rise and start melting?",
+        hint="Which motion leaves a gap for rock to rise into? || Where would the pressure on that rock fall?",
     ),
     shot(
         13,
@@ -163,13 +163,12 @@ SCENES = [
     shot(
         17,
         "An unfamiliar coastline",
-        "Now the ocean is on the right. | Where would you expect volcanoes to form? At the trench, or further inland? | Pause if you need time to explain why.",
-        hint="Trace the oceanic plate down. Where will it be deep enough to release water? || Which surface lies above that deep part of the plate?",
+        "Here's the same kind of boundary on another coast, with the ocean on the right. | Follow the plate down from the trench. | The volcanoes won't be at the trench. They form further inland.",
     ),
     shot(
         18,
         "Check your reasoning",
-        "I'd look inland. At the trench the plate has only just started to sink. | Further down, water helps mantle above the plate melt. | That's under the land, so that's where magma can rise.",
+        "Why inland? At the trench the plate has only just started to sink. | Further down, water helps mantle above the plate melt. | That's under the land, so that's where magma can rise.",
         True,
     ),
     shot(
@@ -180,7 +179,7 @@ SCENES = [
     shot(
         20,
         "Back to the Atlantic",
-        "Back to our two islands. | So why are eruptions much more likely in Iceland than in Ireland today?",
+        "Back to our two islands. | Now we can explain why eruptions are much more likely in Iceland than in Ireland today.",
     ),
     shot(
         21,

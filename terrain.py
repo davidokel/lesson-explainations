@@ -334,27 +334,40 @@ def spread(s, t, i, l, b, c):
 
 
 def compare(s, t, i, l, b):
+    """Two boundaries on the ground, seen from above at a slant, so every
+    arrow lies along the ground and none can read as rock rising."""
     d = s.d
     f = ease(t / 4) if i == 12 else 1
-    for j, x in enumerate([325, 955]):
+
+    def ground(x, y, cx):
+        # Gentle perspective: the far edge (top) is narrower and closer.
+        k = 0.7 + 0.3 * (y - 190) / 330
+        return cx + (x - cx) * k, 214 + (y - 190) * 0.8
+
+    for j, cx in enumerate([325, 955]):
         for side in (-1, 1):
-            u = x + side * (121 + 34 * f * j)
+            u = cx + side * (121 + 34 * f * j)
             v = 350 + side * 40 * f * (1 - j)
-            d.rounded_rectangle(
-                (u - 116, v - 126, u + 116, v + 126), 12, ASH, "#658093", 4
-            )
+            corners = [(u - 116, v - 126), (u + 116, v - 126), (u + 116, v + 126), (u - 116, v + 126)]
+            d.polygon([ground(x, y, cx) for x, y in corners], "#4f6b5a", "#7f9c84", 3)
+            # A few ground marks move with each plate so the motion reads as sliding.
+            for dx, dy, r in ((-72, -88, 9), (52, -40, 6), (-30, 18, 5), (66, 64, 8), (-60, 96, 4), (8, -104, 4)):
+                mx, my = u + dx, v + dy
+                d.ellipse([*ground(mx - r * 1.6, my - r, cx), *ground(mx + r * 1.6, my + r, cx)], "#3e5a4a")
             arrow(
                 d,
-                (u - side * j * 55, v - side * (1 - j) * 64),
-                (u + side * j * 55, v + side * (1 - j) * 64),
+                ground(u - side * j * 55, v - side * (1 - j) * 64, cx),
+                ground(u + side * j * 55, v + side * (1 - j) * 64, cx),
                 W,
                 10,
             )
-        l(("A   Sliding", "B   Spreading")[j], x, 565, focus=bool(i == 13 and j))
+        l(("A   Sliding", "B   Spreading")[j], cx, 565, focus=bool(i == 13 and j))
+    l("Seen from above", 640, 160)
     if i == 13:
-        for k in range(10):
-            oval(s, 955, 240 + 24 * k, 8, 9, HOT)
-        l("Rising rock", 955, 163, (955, 239))
+        for k in range(8):
+            x, y = ground(955, 236 + 30 * k, 955)
+            oval(s, x, y, 8, 9, HOT)
+        l("Rising rock", 1130, 205, ground(955, 240, 955))
 
 
 def coast(s, t, i, l, b, c):
@@ -421,6 +434,10 @@ def coast(s, t, i, l, b, c):
                 growth = ease((a - 0.8) * 5)
                 cone(s, X(760), 201, growth)
                 d.line((X(760), 202, X(760), 201 - 109 * growth), HOT, 12)
+    if i == 17 and t > c:
+        cone(s, X(760), 201, ease((t - c) / 1.2))
+        if t > c + 1.2:
+            l("Volcanoes form here", X(1010), 120, (X(760), 160))
     if i == 19:
         cone(s, X(760), 201, 1)
         # Expand the overhead view from the same volcanic centre.
@@ -457,7 +474,7 @@ def coast(s, t, i, l, b, c):
 titles = [
     "Iceland",
     "Giant’s Causeway  /  Antrim",
-    "Which island lies on the boundary?",
+    "Where two plates meet",
     "A spreading boundary",
     "Across Iceland  /  Schematic section",
     "Ireland  /  Imagine a deep crack",
@@ -472,7 +489,7 @@ titles = [
     "The Andes",
     "Subduction",
     "Where does the rock melt?",
-    "Trench or inland? Give a reason.",
+    "Inland, not at the trench",
     "Why inland?",
     "A coast seen from above",
     "Why Iceland today?",
@@ -497,5 +514,5 @@ def paint(s, t, i):
     if i == 4 and 1.8 <= t < 2.65:
         previous = Stage(INK)
         atlas(previous, t, 4, Layout(previous, "junior").label, b, c)
-        s.image.paste(Image.blend(previous.image, s.image, ease((t - 1.8) / 0.85)))
+        s.hi.paste(Image.blend(previous.hi, s.hi, ease((t - 1.8) / 0.85)))
     l(titles[i], 640, 63, focus=True, size=41)

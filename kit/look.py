@@ -308,8 +308,14 @@ def darken(colour, f):
 
 
 def tinted(colour):
-    """Turn a flat background colour into a softly lit one of the same hue."""
-    top = "#%02x%02x%02x" % lighten(colour, 0.35)
-    bottom = "#%02x%02x%02x" % darken(colour, 0.05)
-    backdrop_key = (top, bottom, (640, 300, "#FFFFFF", 0.35), 0.2)
-    return backdrop_key
+    """Turn a flat background colour into a softly lit one of the same hue.
+    Light colours get a bright pool of light; dark ones only a faint lift,
+    so night scenes stay deep instead of turning grey."""
+    r, g, b = _rgb(colour)
+    luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+    lift = 0.35 if luma > 0.45 else 0.06
+    pool = 0.35 if luma > 0.45 else 0.05
+    top = "#%02x%02x%02x" % lighten(colour, lift)
+    bottom = "#%02x%02x%02x" % darken(colour, 0.05 if luma > 0.45 else 0.25)
+    glow = "#FFFFFF" if luma > 0.45 else "#%02x%02x%02x" % lighten(colour, 0.3)
+    return (top, bottom, (640, 300, glow, pool), 0.2 if luma > 0.45 else 0.35)

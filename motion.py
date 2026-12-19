@@ -140,6 +140,8 @@ class Canvas:
         self._cache = {}
 
     def _up(self, im, resample=Image.Resampling.BICUBIC):
+        if isinstance(im, Canvas):
+            return im.hi  # another stage: already at full resolution
         if not isinstance(im, Image.Image):
             return im
         key = id(im)
