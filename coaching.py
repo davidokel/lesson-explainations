@@ -67,7 +67,7 @@ DEMOS.update(
             ),
             (
                 "Why can two names mean the same share?",
-                6,
+                9,
                 "Fold a page in half, then in half again. Point to one half after unfolding it. How many quarters are there in that half?",
             ),
         ],

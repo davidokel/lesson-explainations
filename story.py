@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 from dialogue import MAX_QUESTIONS, turn
 from direction import AGES
-from film import MARKS, plate
+from film import CUES, MARKS, plate, warp
 from kit import find, registry
 from practice import Practice
 from studio import STYLES
@@ -93,6 +93,7 @@ def compile_story(data):
             elif kind == "film":
                 name = row.pop("name")
                 labels = row.pop("labels", {})
+                cue = row.pop("cue", None)
                 if row or name not in FILMS:
                     raise ValueError("Use a known film name")
                 if not isinstance(labels, dict) or not set(labels) <= set(
@@ -102,10 +103,23 @@ def compile_story(data):
                         f"Label only these points on {name}: "
                         + (", ".join(MARKS.get(name, {})) or "none")
                     )
+                if cue is not None and not (
+                    isinstance(cue, dict)
+                    and len(cue) == 1
+                    and set(cue) <= set(CUES.get(name, {}))
+                    and all(type(v) is int and v > 0 for v in cue.values())
+                ):
+                    raise ValueError(
+                        f"Cue one moment of {name} to a spoken phrase, e.g."
+                        f' {{"{next(iter(CUES.get(name, {"moment": 0})))}": 1}}'
+                    )
                 uses[key] = name
                 films[name] = FILMS[name]
 
-                def draw(s, t, name=name, labels=labels):
+                def draw(s, t, name=name, labels=labels, cue=cue):
+                    if cue:
+                        [(moment, phrase)] = cue.items()
+                        t = warp(name, moment, t, s.beat(phrase, CUES[name][moment]))
                     plate(s, name, FILMS[name], t, labels, age)
             else:
                 if kind not in registry:

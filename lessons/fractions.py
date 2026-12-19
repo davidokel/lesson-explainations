@@ -100,7 +100,7 @@ SCENES = [
         11,
         cut,
         MINT,
-        "Here comes the second cut, right along the dotted line. Now you have two gold pieces. But when we slide them back together, they fit exactly where your half was. No extra cake!",
+        "Here comes the second cut, right along the dotted line. | Now you have two gold pieces. | But when we slide them back together, they fit exactly where your half was. No extra cake!",
     ),
     beat("fit", 4.5),
     Scene(
@@ -112,7 +112,7 @@ SCENES = [
     ),
     Scene(
         "Same size cakes, same share",
-        10,
+        13,
         match,
         MINT,
         "Imagine the same cake cut two ways. One half covers just as much as two quarters. We call these equivalent fractions. Equivalent means equal in value. | But only for the same size cake. Half of a tiny cake is less than half of a huge one.",

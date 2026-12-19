@@ -89,7 +89,8 @@ def muscle(d):
         oval(d, 875, 537 + i * 11, w - 16, 3, "#ffafa0")
 
 
-def map_view(s, p, n, drop, load, pulse, arm, ask, blank=False):
+def map_view(s, p, n, drop, load, pulse, arm, ask, blank=False, fill=1.0):
+    """pulse: how far both chambers are squeezed (0-1); fill: how full they are."""
     d = s.d
     for sign in (-1, 1):
         x = 875 + sign * 98
@@ -114,13 +115,21 @@ def map_view(s, p, n, drop, load, pulse, arm, ask, blank=False):
         if k and abs(q - 1) > 0.26 and abs(q - 3) > 0.26:
             oval(d, *route(q), 13, 10, "#b72e45")
     d.rounded_rectangle((709, 253, 1041, 407), 30, "#bc3852")
+    # Both chambers swell as they fill and shrink together as they squeeze.
+    size = 1 + 0.08 * fill - 0.2 * pulse
+    blood = (0.35 + 0.65 * fill) * (1 - 0.6 * pulse)
     for sign in (-1, 1):
         x = 875 + sign * 166
-        oval(d, x, 330, 91, 86, "#781234")
-        oval(d, x, 326, 83, 78, "#eb455a")
-        oval(d, x, 330, 59 - 16 * pulse, 67 - 13 * pulse, "#771933")
+        oval(d, x, 330, 91 * size, 86 * size, "#f6c445" if pulse > 0.3 else "#781234")
+        oval(d, x, 326, 83 * size, 78 * size, "#eb455a")
+        oval(d, x, 330, 62 * size * blood, 70 * size * blood, "#771933")
+    if blank:
+        # The test hides the lungs drawing too, so the picture gives nothing away.
+        from kit import look
+
+        look.card(s, (700, 20, 1050, 250), "#dfe8ec", 40, 0.06, 8)
     layout = Layout(s, AGE)
-    layout.label("?" if blank else "Lungs", 875, 197, size=33)
+    layout.label("?" if blank else "Lungs", 875, 140 if blank else 197, size=33)
     layout.label("?" if ask else "Heart", 875, 330, size=34)
     layout.label("Arm muscle" if arm else "Leg muscle", 875, 458, size=32)
     x, y = route(p)
@@ -152,9 +161,12 @@ def exchange(s, t, cx=640, cy=372, r=250):
         y = cy - 75 * u + 50 * u * k
         d.line((cx + 24 * u, y, cx + r - 22 * u - abs(y - cy) * 0.35, y), "#E9A39C", round(6 * u))
     big = Stage_cell(s, cx - 64 * u, cy, u)
+    # The same three dots as the close-up: two pass into the muscle, one stays.
     k = min(1, max(0, (t - 0.5) / 2.2))
-    for i, y in enumerate((cy - 40 * u, cy + 2 * u)):
-        oxygen(s, cx - 64 * u + (140 + 10 * i) * u * k, y, O2, 13 * u)
+    oxygen(s, cx - 64 * u, cy + 30 * u, O2, 13 * u)
+    for i, y in enumerate((cy - 30 * u, cy)):
+        x0 = cx - 64 * u + (i * 2 - 1) * 24 * u
+        oxygen(s, x0 + (cx + 76 * u + 10 * i * u - x0) * k, y - 10 * u * k, O2, 13 * u)
     m = min(1, max(0, (t - 2.5) / 2.2))
     if m > 0:
         for y in (cy - 62 * u, cy + 60 * u):
@@ -237,14 +249,18 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             oxygen(s, 117, 548)
             for name, y in (("Red blood cell", 448), ("Oxygen", 548)):
                 d.text((184, y), name, fill=WHITE, font=alternate(32), anchor="lm")
-        p, n, drop, load, pulse = 0, 1, 0, 0, 0
+        p, n, drop, load, pulse, fill, tag = 0, 1, 0, 0, 0, 1.0, None
         if key == "deliver":
             n, drop = 3, step(1, 1.6)
         elif key == "return":
             p = step(1)
         elif key == "pump":
+            # Fill on "relaxes so blood can fill it", squeeze on "Then it squeezes".
             p = 1 + step(1)
-            pulse = sin(pi * step(1, 1.4))
+            fill = 0.0 + step(0, 2.4)
+            b1 = s.beat(1, 2.9)
+            pulse = tween(t, b1, b1 + 0.6, 0, 1) - tween(t, b1 + 2.6, b1 + 3.4, 0, 1)
+            tag = ("Both squeeze", "#f6c445") if t >= b1 else ("Both fill", "#ffd3cf")
         elif key == "lungs":
             p, load = 2, step(1, 1.6)
         elif key in ("ask", "left"):
@@ -259,7 +275,9 @@ def shot(key, title, lines, text, learner=False, think=0, hint=""):
             load = step(2, 1.5) if p == 2 else 0
             n = 3 if p > 2 else 1
             pulse = sin(pi * step(1, 1.4)) + sin(pi * step(4, 1.4))
-        map_view(s, p, n, drop, load, pulse, key in ("test", "arm"), key in ("ask", "test"), key == "test")
+        map_view(s, p, n, drop, load, pulse, key in ("test", "arm"), key in ("ask", "test"), key == "test", fill)
+        if tag:
+            look.pill(s, 1170, 200, *tag, 30)
 
     return turn(
         title,

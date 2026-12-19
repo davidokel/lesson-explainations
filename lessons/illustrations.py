@@ -10,15 +10,15 @@ PAPER = "#FFF3D6"  # the back of the strip
 PAPER_GOLD = "#FFD55E"
 
 
-def _flap(s, hinge, far, top, bottom, angle, front, back):
-    """A strip section hinged at x=hinge folding over towards the left."""
+def _flap(s, hinge, far, top, bottom, angle, front, back, behind=False):
+    """A strip section hinged at x=hinge folding over (or behind) towards the left."""
     from kit import look
 
     x = hinge + (far - hinge) * cos(angle)
-    lift = 70 * sin(angle)
+    lift = (-40 if behind else 70) * sin(angle)
     if abs(x - hinge) < 2:
         return
-    colour = front if x > hinge else back
+    colour = front if (x - hinge) * (far - hinge) > 0 else back
     s.d.polygon(
         [(hinge, top), (x, top - lift), (x, bottom - lift), (hinge, bottom)],
         colour, look.edge(colour), 2,
@@ -33,8 +33,9 @@ def fold(s, t):
     first = pi * (tween(t, 1, 3, 0, 1) - tween(t, 8, 9.5, 0, 1))
     second = pi * (tween(t, 4.5, 6.5, 0, 1) - tween(t, 7.4, 8.8, 0, 1))
     opened = t >= 9.5
-    width = 864 if first < 0.01 else (432 if second < 0.01 else 216)
-    look.shadow(s, (208, top, 208 + width, bottom), 6)
+    # The folded stack sits on the right half, then on its left quarter.
+    box = (208, 1072) if first < 0.01 else ((640, 1072) if second < 0.01 else (640, 856))
+    look.shadow(s, (box[0], top, box[1], bottom), 6)
     if opened:
         # Opened flat again: the creases split the strip into four quarters.
         s.d.rectangle((208, top, 1072, bottom), PAPER, look.edge(PAPER), 2)
@@ -55,15 +56,16 @@ def fold(s, t):
         for y in range(top + 6, bottom - 6, 18):
             s.d.line((640, y, 640, y + 9), look.edge(PAPER_GOLD), 3)
     elif second < 0.01:
-        s.d.rectangle((208, top, 640, bottom), PAPER_GOLD, look.edge(PAPER_GOLD), 2)
-        _flap(s, 640, 1072, top, bottom, first, PAPER, PAPER)
+        # The gold half (gold on both faces) folds over onto the plain half,
+        # so the gold stays in view the whole time.
+        s.d.rectangle((640, top, 1072, bottom), PAPER, look.edge(PAPER), 2)
+        _flap(s, 640, 208, top, bottom, first, PAPER_GOLD, PAPER_GOLD)
     else:
-        # Folded once: plain paper on top. The flap's underside is gold.
-        # The stationary quarter stays; the folding quarter is the flap.
-        s.d.rectangle((208, top, 424, bottom), PAPER, look.edge(PAPER), 2)
-        _flap(s, 424, 640, top, bottom, second, PAPER, PAPER_GOLD)
+        # Folded once, gold on top. Its right quarter folds behind the left one.
+        _flap(s, 856, 1072, top, bottom, second, PAPER_GOLD, PAPER, behind=True)
+        s.d.rectangle((640, top, 856, bottom), PAPER_GOLD, look.edge(PAPER_GOLD), 2)
     if first > 2.9 and second < 0.01 and t < 4.5:
-        look.pill(s, 424, 236, "The ends match", "#AFF1D5", 32)
+        look.pill(s, 856, 236, "The ends match", "#AFF1D5", 32)
     label = (
         "Fold the strip at its middle."
         if t < 3.2

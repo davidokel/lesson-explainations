@@ -56,7 +56,7 @@
     "So monks could see far"
    ],
    "answer": 0,
-   "say": "Seeing far doesn't need a high door: the windows were higher still. Keeping treasures safe was the big reason. | Monasteries were sometimes attacked. Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books."
+   "say": "Seeing far doesn't need a high door: the windows were higher still. Keeping treasures safe was the big reason. | Monasteries were sometimes attacked. Vikings raided them from the year seven ninety five, and Irish armies did too. Raiders wanted gold, silver and books. | So, from about the year nine hundred, monks built round towers."
   },
   {
    "show": "film",
@@ -66,7 +66,10 @@
     "door": "Raised door",
     "floor": "Wooden floor"
    },
-   "say": "Let's look inside a round tower. | You climbed a ladder to the door. Take that ladder inside, and a raider has nothing to climb. Inside, more ladders led up through wooden floors."
+   "say": "Let's look inside a round tower. | You climbed a ladder to the door. | Take that ladder inside, and a raider has nothing to climb. Inside, more ladders led up through wooden floors.",
+   "cue": {
+    "pull": 2
+   }
   },
   {
    "show": "sequence",
@@ -83,7 +86,9 @@
    "heading": "A bell house",
    "focus": "windows",
    "label": "Bell windows",
-   "say": "What about the windows at the very top? | Watchmen may have looked out from them. But mainly, a hand bell rung there could be heard all around, calling everyone to prayer. That's why the Irish name for a round tower is cloigtheach. It means bell house."
+   "say": "What about the windows at the very top? | Watchmen may have looked out from them. | But mainly, a hand bell rung there could be heard all around, calling everyone to prayer. | That's why the Irish name for a round tower is cloigtheach. It means bell house.",
+   "bell": 2,
+   "caption": "cloigtheach = bell house"
   },
   {
    "show": "guide",
@@ -107,10 +112,13 @@
    "name": "tower",
    "title": "Into the tower",
    "labels": {
-    "door": "No way up",
-    "floor": "Ladder safe inside"
+    "wall": "No way up",
+    "ladder": "Ladder safe inside"
    },
-   "say": "{calm} Up the ladder, into the round tower, and pull the ladder in after you. | Now there's nothing to climb, and the book is much safer. That's the round tower's big idea."
+   "say": "{calm} Up the ladder, into the round tower, | and pull the ladder in after you. | Now there's nothing to climb, and the book is much safer. That's the round tower's big idea.",
+   "cue": {
+    "pull": 1
+   }
   }
  ],
  "practice": {
@@ -123,7 +131,7 @@
     "To keep treasures like books and silver safe from raiders. Once the ladder was taken inside, there was no easy way in."
    ],
    [
-    "Why were there windows facing every way at the top?",
+    "What was the bell at the top of a round tower for?",
     "So a hand bell rung there could be heard all around, calling everyone to prayer. The Irish name, cloigtheach, means bell house."
    ]
   ],

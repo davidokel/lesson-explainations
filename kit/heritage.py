@@ -239,11 +239,19 @@ def _valley(sun=True):
 @recipe(
     "monastery",
     "history ireland medieval irish architecture landscape round tower church settlement",
-    {"heading": "An Irish monastery", "label": "Raised doorway", "focus": "door"},
-    "The leader must reach the selected feature and leave its shape readable.",
+    {
+        "heading": "An Irish monastery",
+        "label": "Raised doorway",
+        "focus": "door",
+        "bell": 0,
+        "caption": "",
+    },
+    "The leader must reach the selected feature and leave its shape readable."
+    " bell: the spoken phrase (1+) on which a bell rings from the top windows;"
+    " caption: shown from the phrase after it.",
     inputs=("effects.py", "studio.py"),
 )
-def monastery(s, t, age, heading, label, focus):
+def monastery(s, t, age, heading, label, focus, bell=0, caption=""):
     """Identify the raised door, bell windows, roof or church in an illustrative lakeside monastery."""
     targets = {
         "door": (778, 403),
@@ -271,6 +279,23 @@ def monastery(s, t, age, heading, label, focus):
             "#233852",
             4,
         )
+    if bell:
+        from kit import look
+
+        # The bell swings in the top window and its sound spreads over the fields.
+        ring = t - s.beat(bell, 2.0)
+        bx, by = targets["windows"]
+        if ring > 0:
+            for k in range(4):
+                r = ((ring * 0.75 + k / 4) % 1) * 520
+                if r < 30:
+                    continue
+                w = max(1, round(7 * (1 - r / 520)))
+                d.arc((bx - r, by - r * 0.62, bx + r, by + r * 0.62), 150, 390, "#fff3c8", w)
+            swing = 24 * sin(ring * 7.5)
+            look.sphere(s, bx + swing * 0.3, by + 4, 13, "#e3a93a")
+        if caption and t >= s.beat(bell + 1, s.beat(bell, 2.0) + 6):
+            look.pill(s, 860, 640, caption, size=34)
     d.rounded_rectangle((40, 42, 546, 140), p.radius, p.paper)
     d.text(
         (293, 89),

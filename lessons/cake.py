@@ -145,33 +145,67 @@ def turn():
         ]
 
 
+def plate(s, x, y, r):
+    for offset, scale, c in [
+        (10, 1.29, INK),
+        (3, 1.29, WHITE),
+        (2, 1.21, "#BDD7EB"),
+        (0, 1.16, "#EDF6FF"),
+    ]:
+        oval(s, x, y + 0.25 * r + offset, r * scale, r * 0.797 * scale, c)
+
+
 def cut(s, t):
-    """Cut along the same dotted line as the prediction, then slide the two
-    gold pieces apart and back: they fill exactly the old half."""
+    """Cut along the same dotted line as the prediction, lift the two gold
+    pieces out, then slide them back on the spoken words: they fill exactly
+    the dashed outline of the old half."""
     from kit import look
 
+    x, y, r = 640, 307, 207
     k = tween(t, 1, 3, 0, 1)
     if t < 3:
-        cake(s, 640, 307, 207, 2, 14, True)
+        cake(s, x, y, r, 2, 14, True)
         end = 405 + 467 * k
-        for x in range(405, 872, 25):
-            if x > end:
-                s.d.line((x, 307, x + 13, 307), INK, 5)
+        for xx in range(405, 872, 25):
+            if xx > end:
+                s.d.line((xx, y, xx + 13, y), INK, 5)
         if k > 0:
-            s.d.line((405, 307, end, 307), INK, 6)
+            s.d.line((405, y, end, y), INK, 6)
             # A simple knife blade at the cutting point.
             s.d.polygon([(end, 300), (end + 70, 290), (end + 70, 314), (end, 314)], "#DDE3EA", "#8A94A6", 2)
             s.d.rounded_rectangle((end + 70, 290, end + 130, 314), 8, "#6B4A3A")
-    else:
-        gap = 14 + 26 * sin(pi * tween(t, 3.3, 6.5, 0, 1))
-        cake(s, 640, 307, 207, 4, gap, True)
-    if t >= 4:
+        look.caption(s, "Cut along the dotted line.", 592, 40)
+        return
+    # Lift on "two gold pieces", slide back on "slide them back together".
+    out = tween(t, s.beat(1, 4.2), s.beat(1, 4.2) + 0.9, 0, 1)
+    home = tween(t, s.beat(2, 7.0), s.beat(2, 7.0) + 1.3, 0, 1)
+    f = out * (1 - home)
+    plate(s, x, y, r)
+    if f > 0.02:
+        # Where your half was: a dashed outline the pieces must fill again.
+        cx = x - 14
+        for j in range(0, 180, 6):
+            a, b = pi / 2 + pi * j / 180, pi / 2 + pi * (j + 3) / 180
+            s.d.line(
+                (cx + r * cos(a), y + 0.67 * r * sin(a), cx + r * cos(b), y + 0.67 * r * sin(b)),
+                INK, 4,
+            )
+        for yy in range(round(y - 0.67 * r), round(y + 0.67 * r), 22):
+            s.d.line((cx, yy, cx, yy + 11), INK, 4)
+    for a, b in [(-pi / 2, 0), (0, pi / 2)]:
+        wedge(s, x + 14, y, r, a, b, "#FFABC0")
+    # Upper quarter, then the lower one in front of it.
+    for (a, b), dy in [((pi, 3 * pi / 2), -1), ((pi / 2, pi), 1)]:
+        wedge(s, x - 14 - 150 * f, y + 18 * f + dy * (4 + 14 * f), r, a, b, GOLD)
+    if t >= s.beat(1, 4.2) and home < 1:
+        look.pill(s, 150, 470, "Two gold pieces", GOLD, 30)
+    if home >= 1:
         look.pill(s, 200, 307, "Still yours", GOLD, 30)
         look.arrow(s, (290, 307), (380, 307), INK, 6, 18)
-    s.text(
-        640,
+    look.caption(
+        s,
+        "Same gold half. Two smaller pieces." if home >= 1 else "Two pieces. Is it more cake?",
         592,
-        "Same gold half. Two smaller pieces." if t >= 4 else "Cut along the dotted line.",
         40,
     )
 
@@ -191,9 +225,22 @@ def notation(s, t):
 
 
 def match(s, t):
-    for x, n in [(329, 2), (951, 4)]:
-        cake(s, x, 304, 183, n, tween(t, 1, 3, 0, 16), True)
-        s.badge(x, 537, "1/2" if n == 2 else "2/4")
-    if t >= 3:
-        s.text(640, 342, "=", 78)
-    s.text(640, 626, "Equivalent fractions show the same amount.", 38)
+    from kit import look
+
+    caveat = s.beat(1, 7.0)
+    if t < caveat:
+        for x, n in [(329, 2), (951, 4)]:
+            cake(s, x, 304, 183, n, tween(t, 1, 3, 0, 16), True)
+            s.badge(x, 537, "1/2" if n == 2 else "2/4")
+        if t >= 3:
+            s.text(640, 342, "=", 78)
+        look.caption(s, "Equivalent fractions show the same amount.", 626, 38)
+        return
+    # The caveat, shown: half of a tiny cake beside half of a huge one.
+    g = tween(t, caveat, caveat + 0.8, 0, 1)
+    cake(s, 300, 380, 20 + 60 * g, 2, 6, True)
+    cake(s, 850, 290, 40 + 175 * g, 2, 12, True)
+    if g >= 1:
+        look.pill(s, 300, 520, "1/2 of a tiny cake", GOLD, 30)
+        look.pill(s, 850, 585, "1/2 of a huge cake", GOLD, 30)
+    look.caption(s, "Same fraction, different amounts of cake.", 660, 36)
