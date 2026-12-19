@@ -80,7 +80,9 @@ answered aloud, without a pause.
 Every motion verb you speak ("slides", "pumps", "passes") must move something
 on screen during that phrase. `audit.py` warns when the frames stay still.
 `preflight.py` warns when answer words are visible before the answer. Treat
-both warnings as blockers, not style notes.
+both warnings as blockers, not style notes. A character who speaks on screen
+moves their mouth with `look.mouth(..., s.mouth(t))`, never on a timer, and
+only while their own voice is playing.
 Use stable end frames, 1280×720, large labels, redundant shape cues and a
 clear bottom 80 px. Never carry a key fact by sound or colour alone. Per-turn
 speed, PRONUNCIATIONS, DRAWING_INPUTS, `visual_key` and `--recordings` are in

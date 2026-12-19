@@ -101,7 +101,13 @@ def _portrait(s, t, lift, curious):
         oval(s, pupil, y + 12, 12, h, ink)
         if h > 9:
             oval(s, pupil + 4, y + 6, 4, 4, "white")
-    if curious:
+    talking = s.mouth(t)
+    if talking != "X":
+        from kit import look
+
+        # On screen, she is the speaker: her mouth follows the recorded voice.
+        look.mouth(s, 299, y + 78, 66, talking, "#742e38", "#4A1A26")
+    elif curious:
         oval(s, 301, y + 80, 13, 11 + 6 * lift, "#742e38")
     else:
         d.pieslice((255, y + 45, 341, y + 106), 0, 180, "#742e38")

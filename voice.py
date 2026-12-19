@@ -112,7 +112,12 @@ def mix(scenes, dest, fps, synth):
                 else max(scene.seconds, spoken + 0.75)
             )
             frames = math.ceil(duration * fps)
-            result.append(replace(scene, seconds=frames / fps, phrases=phrases))
+            from lipsync import track
+
+            voice = np.zeros(frames * rate // fps, dtype=np.float32)
+            voice[lead : lead + len(samples)] = samples
+            mouths = (fps, track(voice, rate, fps))
+            result.append(replace(scene, seconds=frames / fps, phrases=phrases, mouths=mouths))
             audio = np.zeros(frames * rate // fps)
             rms = np.sqrt(np.mean(samples.astype(float) ** 2))
             audio[lead : lead + len(samples)] = samples * (0.127 / max(0.025, rms))

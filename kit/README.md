@@ -42,6 +42,19 @@ gradient of the same hue automatically, while white and black stay flat for
 footage. Draw shapes without black outlines: light, shadow and a fine tonal
 edge give the form.
 
+`figure` puts a person beside anything whose size matters, and `bell` draws a
+swinging hand bell.
+
+### Characters who speak
+
+Never flap a mouth on a timer. Draw it with
+`look.mouth(s, x, y, width, s.mouth(t), lip, inside)`: `s.mouth(t)` returns the
+shape the recorded voice is making on this frame (see
+[lipsync.py](../lipsync.py)). The shapes are rest, lips pressed, teeth, wide,
+open and round. They are held on twos and lead the sound by a frame. Show the
+mouth only on the character whose voice is playing, and keep the others at
+rest (`"X"`). Silent previews fall back to plausible talking during each phrase.
+
 ## Find the right extension
 
 - `guide` points to a short idea. `monastery` tracks a feature in an imagined

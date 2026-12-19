@@ -54,10 +54,10 @@ def fox(s, x, y, t, question, speaking):
         s.d.line((x + d * 52, y + high, x + d * 91, y + high - 6), INK, 8)
     e(0, 34, 26, 17, INK, None)
     e(-7, 28, 7, 4, WHITE, None)
-    h = 5 + abs(sin(t * 13) * sin(t * 5)) * 19 if speaking else 5
-    e(0, 81, 25, h, INK, None)
-    if h > 11:
-        e(0, 81 + h * 0.44, 14, h * 0.32, ROSE, None)
+    from kit import look
+
+    # The mouth follows Pip's own recorded voice, shape by shape.
+    look.mouth(s, x, y + 81, 62, s.mouth(t) if speaking else "X", INK, "#2A1730", "#FFF8EC", ROSE)
     s.panel(x - 96, y - 195, 192, 98, WHITE, 33, 6)
     for a, b, r in [(-72, -197, 53), (73, -201, 55), (0, -224, 65)]:
         e(a, b, r, r, WHITE)

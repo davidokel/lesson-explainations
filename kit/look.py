@@ -357,3 +357,42 @@ def bell(s, x, y, size, swing=0.0, colour="#E3A93A"):
     d.polygon([rot(-1.1 * w, 0.8 * h), rot(1.1 * w, 0.8 * h), rot(1.1 * w, h), rot(-1.1 * w, h)], darken(colour, 0.1))
     cx, cy = rot(0.25 * w * swing, 1.08 * h)
     d.ellipse((cx - 0.15 * size, cy - 0.15 * size, cx + 0.15 * size, cy + 0.15 * size), darken(colour, 0.45))
+
+
+def mouth(s, x, y, w, code, lip="#742E38", inside="#3A1420", teeth="#FFF8EC", tongue="#E8707E"):
+    """Draw a speaking mouth of width w centred at (x, y) for a lipsync code.
+
+    X rest, M lips pressed, S teeth, E wide, A open, O round. Pair it with
+    s.mouth(t) so the shape follows the actual speech."""
+    d = s.d
+    if code == "X":
+        d.arc((x - w / 2, y - w * 0.22, x + w / 2, y + w * 0.12), 20, 160, lip, max(3, round(w / 12)))
+        return
+    if code == "M":
+        d.line((x - w * 0.38, y, x + w * 0.38, y), lip, max(4, round(w / 9)))
+        return
+    sizes = {"S": (0.5, 0.13), "E": (0.52, 0.2), "A": (0.4, 0.34), "O": (0.24, 0.3)}
+    rx, ry = (w * v for v in sizes[code])
+    blit(s, _mouth_sprite(code, round(rx * SS), round(ry * SS), max(3, round(w / 14)) * SS, lip, inside, teeth, tongue), x, y)
+
+
+@lru_cache(maxsize=256)
+def _mouth_sprite(code, rx, ry, rim, lip, inside, teeth, tongue):
+    """The opening, clipped to its lip line: teeth across the top, tongue below."""
+    W, H = 2 * rx + rim, 2 * ry + rim
+    art = Image.new("RGBA", (W, H), inside)
+    d = ImageDraw.Draw(art)
+    o = rim // 2
+    if code == "S":
+        d.rectangle((0, 0, W, H), teeth)
+        d.line((o, H // 2, W - o, H // 2), darken(teeth, 0.25), max(1, rim // 3))
+    elif code in ("E", "A"):
+        d.rectangle((0, 0, W, o + ry * (0.75 if code == "E" else 0.5)), teeth)
+    if code in ("A", "O"):
+        d.ellipse((W / 2 - rx * 0.62, o + ry * 1.15, W / 2 + rx * 0.62, o + ry * 2.3), tongue)
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).ellipse((o, o, W - o, H - o), 255)
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.paste(art, (0, 0), mask)
+    ImageDraw.Draw(out).ellipse((o, o, W - o, H - o), outline=lip, width=rim)
+    return out

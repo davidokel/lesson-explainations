@@ -222,6 +222,18 @@ class Stage:
         look.sphere(self, x, y, r, colour)
 
     phrases = ()
+    # (fps, codes): one mouth shape per frame, read from this scene's speech.
+    mouths = ()
+
+    def mouth(self, t):
+        """The speaker's mouth shape at t (see lipsync.py), or "X" at rest."""
+        from lipsync import fallback
+
+        if self.mouths:
+            fps, codes = self.mouths
+            i = int(t * fps)
+            return codes[i] if 0 <= i < len(codes) else "X"
+        return fallback(self.phrases, t)
 
     def beat(self, index, fallback):
         """Start of a zero-based spoken phrase, with silent timing fallback."""
@@ -257,10 +269,12 @@ class Scene:
     # Elapsed seconds for each spoken phrase, excluding the quiet countdown.
     phrases: tuple[tuple[float, float, str], ...] = ()
     prompt: str = ""
+    mouths: tuple = ()
 
     def frame(self, t):
         stage = Stage(self.background)
         stage.phrases = self.phrases
+        stage.mouths = self.mouths
         if not self.full_bleed:
             # One short title entrance, followed by a stable reading position.
             stage.text(640, 88 + tween(t, 0, 0.36, -17, 0), self.title, 62)
