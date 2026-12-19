@@ -30,7 +30,7 @@ try {
   assert.equal(await page.locator('.card').count(),1);
   await page.locator('.card a').click();
   for(const link of links){
-    await page.evaluate(hash=>{location.hash=hash},link);
+    await page.evaluate(hash=>{location.hash=hash},link+'/film');
     const video=page.locator('video[src="'+link.slice(1)+'.mp4"]');
     await video.waitFor();
     await page.waitForFunction(()=>document.querySelector('video')?.readyState>=1);

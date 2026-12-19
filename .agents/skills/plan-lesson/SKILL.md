@@ -121,3 +121,15 @@ labelled mechanisms for Junior Cycle, and course-specific applications for
 Leaving Cert. Use Irish English, correct fadas and metric units, and respect the
 requested language. See [TEACHING.md](../../../TEACHING.md) for the section that
 matches this learner. Then continue to animate-lesson.
+
+## Connect the lesson
+
+Read only the relevant course path (example in courses/matter.json). Record what
+the learner can already do, the idea this lesson owns, the recurring visual,
+the handover and an unfamiliar later application. Open with a puzzle or
+observation. Show the mechanism before naming it. Plan a decision before each
+important reveal, with a plausible reason behind each wrong choice.
+
+Use a game only if a move depends on understanding the idea and a changed
+board defeats a superficial strategy. Prefer a short prediction or explanation
+for straightforward recall. Never require playing to access a lesson.

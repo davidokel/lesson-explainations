@@ -38,6 +38,67 @@ function mark(l){
 function card(l){
  return `<div class="card"><a href="#${l.id}"><div class="thumb">${pictures[l.id]}<span class="play">${icon('play',17,true)}</span><span class="time">${l.time}</span></div><div class="info"><div class="year">${l.year} · ${l.year.endsWith('class')?'Primary':'Junior Cycle'}</div><h3>${l.title}</h3><p>${l.desc}</p></div></a>${mark(l)}</div>`
 }
+function recent(){
+ return library.filter(l=>catalog[l.id]?.guide&&learning.records[l.id]).sort((a,b)=>learning.records[b.id].updated-learning.records[a.id].updated)
+}
+function pathway(){
+ const resume=recent().find(l=>courseMap.path.some(x=>x.id===l.id)&&learning.records[l.id].phase&&learning.records[l.id].phase!=='done');
+ const due=recent().filter(l=>learning.records[l.id].due<=Date.now()).length;
+ const target=resume||courseMap.path.find(x=>learning.records[x.id]?.phase!=='done');
+ return `<div class="pathway">
+ <div><small>${courseMap.stage}</small><h2>${courseMap.title}</h2>
+ <p>From a cold can to a drop of dye. Follow the particles, predict what happens and repair a stained-glass window.</p>
+ ${target?`<a class="go" href="#${target.id}">${resume?'Resume · '+resume.title:'Start · '+target.title} →</a>`:''}
+ <a href="#notebook">My notebook${due?' · '+due+' to revisit':''}</a></div>
+ <div>${courseMap.path.map((s,i)=>`<a class="stop" href="#${s.id}">${pictures[s.id]}<span>${i+1}. ${s.title}<em>${learning.records[s.id]?.phase==='done'?'✓ Completed':s.question}</em></span>→</a>`).join('')}</div></div>`;
+}
+function notebook(){
+ document.title='My notebook · Lesson Motion';
+ const rows=recent();
+ main.innerHTML=`<div class="journal"><a class="back" href="#home">← All lessons</a><h1>My notebook</h1>
+ <p>${learning.persistent()?'Progress stays in this browser. Clearing site data removes it.':'Storage unavailable. Progress lasts for this visit.'}</p>
+ ${rows.length?'':'<div class="note"><h3>Your first investigation</h3><p>Finish a check to see your ideas here.</p><a href="#lesson">Explore particles →</a></div>'}
+ ${rows.map(l=>{
+ const r=learning.records[l.id],guide=catalog[l.id].guide;
+ const due=r.due<=Date.now();
+ return `<div class="note"><div class="thumb">${pictures[l.id]}</div><small>${l.subject} · ${r.phase==='done'?'Completed':'In progress'}</small><h3>${l.title}</h3>
+ <ul>${r.answers.map((a,i)=>`<li>${safeText(guide.checks[i]?.concept||'Previous check')} · ${a.assisted?'With help':a.correct?'Answered independently':'Review this idea'}</li>`).join('')}</ul>
+ ${r.puzzle?`<p>Stained glass · solved ${r.puzzle.assisted?'with support':'independently'}</p>`:''}
+ ${r.due?`<p>${due?'Time to revisit':('Revisit on '+new Date(r.due).toLocaleDateString('en-IE'))}${r.reflection?' · Last self-check: '+r.reflection:''}</p>
+ <details><summary>Try from memory</summary><p>${safeText(guide.recall[0])}</p><details><summary>Compare your answer</summary>
+ <p>${safeText(guide.recall[1])}</p>${due?`<button data-recall="${l.id}">I remembered</button><button data-recall="${l.id}" data-help>Practise again</button>`:''}</details></details>`:''}
+ <a href="#${l.id}">${r.phase==='done'?'Revisit':'Resume'} →</a></div>`
+ }).join('')}
+ ${rows.length?'<button id="forget">Clear learning progress</button>':''}</div>`;
+ for(const b of main.querySelectorAll('[data-recall]'))b.onclick=()=>{
+   const help=b.hasAttribute('data-help');
+   learning.save(b.dataset.recall,{due:Date.now()+(help?1:7)*86400000,reflection:help?'Needed help':'Remembered'});
+   notebook()
+ };
+ const forget=main.querySelector('#forget');
+ if(forget)forget.onclick=()=>{if(confirm('Clear lesson progress and notebook entries on this device?')){learning.reset();notebook()}};
+}
+function investigate(l){
+ const data=catalog[l.id],path=courseMap.path,i=path.findIndex(s=>s.id===l.id),step=path[i];
+ document.title=l.title+' · Lesson Motion';
+ main.innerHTML=`<div class="viewer ${l.year.endsWith('class')?'primary-view':'secondary-view'}">
+ <div class="row"><a href="#home" class="back">← All lessons</a><a href="#notebook" class="back">My notebook</a></div>
+ <div class="year">${step?courseMap.title+' · '+(i+1)+' of '+path.length:l.subject+' · '+l.year}</div>
+ <h1>${l.title}</h1>${step?.handover?`<p>${step.handover} <a class="link" href="#${path[i-1].id}">Recap →</a></p>`:''}
+ <div id="guided"></div>
+ <div class="tools"><a class="button" href="${l.id}.mp4?save" download>Download MP4</a><a class="button" href="${l.id}.zip" download>Offline pack</a>
+ ${data.guide.activity?'<a class="button primary" href="#workshop">Stained-glass puzzle →</a>':''}</div></div>`;
+ guidedLesson(main.querySelector('#guided'),l.id+'.mp4',data.steps,data.guide,{next:i>=0?path[i+1]:null});
+}
+function workshopPage(){
+ document.title='Stained glass · Lesson Motion';
+ main.innerHTML='<div class="viewer"><a class="back" href="#diffusion">← Diffusion</a><div id="workshop"></div></div>';
+ glassWorkshop(main.querySelector('#workshop'),puzzle=>{
+ const r=learning.records.diffusion;
+ learning.save('diffusion',{answers:[],...r,puzzle});
+ });
+}
+
 function browse(){
  document.title="Lesson library · Lesson Motion";
  savedState();
@@ -49,7 +110,7 @@ function browse(){
   return `<section><h2><span class="subject" style="background:${subjects[s]}">${icon(s,22)}</span>${s}<small>${set.length}</small></h2><div class="grid count${set.length}">${set.map(card).join('')}</div></section>`
  });
  if(groups.includes('Maths')&&groups.includes('Geography'))sections.push('<div class="pair">'+sections.splice(-2).join('')+'</div>');
- main.innerHTML=`<div class="heading"><h1>${onlySaved?'Saved lessons':'Lesson library'}</h1><p aria-live="polite">${list.length} lesson${list.length===1?'':'s'}${groups.length?' across '+groups.length+' subject'+(groups.length===1?'':'s'):''}</p>${plane}</div><div class="filters" role="group" aria-label="Filter by subject">${['All subjects',...Object.keys(subjects)].map(s=>`<button data-filter="${s}" aria-pressed="${filter===s}" class="chip ${filter===s?'active':''}">${icon(s,17)}${s}</button>`).join('')}</div>`+(sections.join('')||`<div class="empty"><h2>${onlySaved&&!bookmarks.size?'Save a lesson using the bookmark':'No matching lessons'}</h2><button class="button primary" id="reset">Show all lessons</button></div>`);
+ main.innerHTML=`<div class="heading"><h1>${onlySaved?'Saved lessons':'Lesson library'}</h1><p aria-live="polite">${list.length} lesson${list.length===1?'':'s'}${groups.length?' across '+groups.length+' subject'+(groups.length===1?'':'s'):''}</p>${plane}</div><div class="filters" role="group" aria-label="Filter by subject">${['All subjects',...Object.keys(subjects)].map(s=>`<button data-filter="${s}" aria-pressed="${filter===s}" class="chip ${filter===s?'active':''}">${icon(s,17)}${s}</button>`).join('')}</div>`+(!q&&!onlySaved&&['All subjects','Science'].includes(filter)?pathway():'')+(sections.join('')||`<div class="empty"><h2>${onlySaved&&!bookmarks.size?'Save a lesson using the bookmark':'No matching lessons'}</h2><button class="button primary" id="reset">Show all lessons</button></div>`);
 }
 function reset(){filter='All subjects';search.value='';onlySaved=false;home()}
 savedBtn.onclick=()=>{onlySaved=!onlySaved;filter='All subjects';search.value='';home()};
@@ -73,7 +134,7 @@ function watch(l,version){
  const data=catalog[file]||{},steps=data.steps|| (file==='lesson'?['Cold can','Three states','Diffusion','Quick quiz'].map((title,j)=>({title,start:[0,49,149.6,249][j],end:[49,149.6,249,280][j],stop:null})):[]);
  document.title=l.title+' · Lesson Motion';
  main.innerHTML=`<div class="viewer ${l.year.endsWith('class')?'primary-view':'secondary-view'}"><a class="back" href="#home">${icon('back')}Lesson library</a>
- <div class="year">${l.subject} · ${l.year}</div><h1>${l.title}</h1>
+ ${data.guide?`<a class="link" href="#${l.id}">Return to guided lesson →</a>`:''}<div class="year">${l.subject} · ${l.year}</div><h1>${l.title}</h1>
  <video ${['heart','ridge','clues'].includes(file)?`poster="${file}.jpg"`:''} controls playsinline preload="metadata" src="${file}.mp4">${file==='lesson'?'<track kind="captions" label="English" srclang="en" src="lesson.vtt">':data.captions?`<track kind="captions" label="English" srclang="en" src="${file}.vtt">`:''}</video>
  <div id="caption" hidden></div><div id="clue" hidden></div>
  <div class="tools" id="think" hidden><strong id="prompt" role="status"></strong><button class="button primary" id="answer">Show explanation</button><button class="button" id="hint">Give me a hint</button></div>
@@ -143,7 +204,10 @@ function render(){
  const video=main.querySelector('video');if(video){video.pause();video.ontimeupdate=video.onseeked=null}
  const [key,version]=location.hash.slice(1).split('/');
  const item=library.find(l=>l.id===({volcanoes:'ridge',cake:'fractions',dye:'diffusion'}[key]||key));
- if(item)watch(item,version);else browse();
- window.scrollTo(0,item||search.value?0:scrollYBefore);
+ if(key==='notebook')notebook();
+ else if(key==='workshop')workshopPage();
+ else if(item&&catalog[item.id]?.guide&&!version)investigate(item);
+ else if(item)watch(item,version);else browse();
+ window.scrollTo(0,item||key==='notebook'||key==='workshop'||search.value?0:scrollYBefore);
 }
 history.scrollRestoration='manual';window.onhashchange=render;savedState();render();

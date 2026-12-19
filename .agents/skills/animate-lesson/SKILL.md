@@ -154,3 +154,12 @@ Test both paths through the after-viewing challenge. A replay must start on
 the actual worked explanation and finish back at the question. Check the
 pause prompt fits beside its visual at phone size. Keep the spoken question
 short enough to reread. Check that tomorrow's task still needs recall.
+
+## Build the guided experience
+
+Follow [courses/README.md](../../../courses/README.md). After measuring the
+narration, author the adjacent guide for new lessons and regenerate the player
+before independent review. Check the paused frame, feedback for each choice,
+hint, replay, resume, and a fresh application in the portable player. Challenge
+any puzzle by trying to win with the wrong reasoning. Record what was tested.
+Keep the MP4 useful on its own and provide the interactive package alongside it.

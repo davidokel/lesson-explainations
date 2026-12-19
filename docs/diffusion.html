@@ -61,6 +61,97 @@ li details p{margin:0}
 .challenge .restart{border:none;background:transparent;text-decoration:underline}
 .challenge [hidden]{display:none!important}
 @media print{.challenge{display:none}}
+</style><style>.guided,.pathway,.journal{--night:#182342;--iris:#5746cd;--slate:#53607a;font:16px/1.5 system-ui,sans-serif;color:var(--night)}
+.guided{max-width:1050px;margin:auto}
+.g-strip{display:flex;gap:6px;margin:10px 0 16px}
+.g-strip i{height:6px;border-radius:8px;background:#dedfea;flex:1}
+.g-strip .complete{background:#158167}
+.g-strip .now{background:var(--iris)}
+.g-stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:start}
+.g-screen{border-radius:18px;overflow:hidden;background:#121929;color:white}
+.g-dialogue{padding:12px;text-align:center}
+.g-panel,.note{padding:22px;border-radius:20px;border:1px solid #dcdfea;background:white}
+.g-panel:focus{outline:none}
+.g-panel strong,.journal small,.pathway small{font:bold 12px system-ui;letter-spacing:1.2px;text-transform:uppercase;color:var(--iris)}
+.g-panel h3,.note h3{margin:6px 0 14px;font:bold 21px/1.25 system-ui;letter-spacing:-.4px}
+.g-panel p,.note p{margin:10px 0;color:var(--slate)}
+.g-panel summary,.journal summary{cursor:pointer;color:var(--iris);font-weight:650}
+.g-panel button,.g-tools button,.journal button,.guided>button,.pathway a,.note a,.g-tools select{display:inline-block;border-radius:13px;padding:11px 14px;background:#eeedfb;color:#43369f;font:650 15px/1.45 system-ui;text-align:left;cursor:pointer;margin:4px 4px 0 0;min-height:44px;border:none}
+.g-panel .g-option,.g-panel .g-go{width:100%;margin:4px 0;padding:13px}
+.g-panel .g-option{color:#222c4f;background:#f6f6fc;border:1px solid #d9ddec}
+.g-panel .g-option:hover{background:#eae8ff;border-color:var(--iris)}
+.g-panel .g-go,.pathway .go{background:var(--iris);color:white;text-align:center}
+.g-panel .g-link{padding:8px 6px;background:transparent;font-size:14px}
+.g-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.g-tools label{margin-left:auto;color:var(--slate)}
+.g-tools select{background:white}
+.pathway{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;background:radial-gradient(ellipse at top left,#383165,#162645 70%);color:white;padding:28px;border-radius:24px;margin-bottom:32px;align-items:center}
+.pathway small{color:#92edd3}
+.pathway h2{font-size:clamp(27px,3vw,36px);margin:9px 0}
+.pathway h2:after{display:none}
+.pathway p{color:#e5e6fc;margin:8px 0 14px}
+.pathway a{background:#343d66;color:white}
+.pathway .go{background:#aff2db;color:var(--night)}
+.pathway .stop{display:flex;align-items:center;gap:12px;margin:0;background:white;color:var(--night);padding:10px}
+.stop+.stop{margin-top:10px}
+.stop span{flex:1}
+.stop em{font:500 13px system-ui;display:block;color:#535c74}
+.stop svg{width:26%;border-radius:8px}
+.note{margin:14px 0}
+.journal{max-width:760px;margin:auto}
+.journal h1{margin:18px 0}
+.journal li{margin:6px 0}
+.journal .thumb{max-width:170px;float:right;margin-left:14px;border-radius:14px}
+.note{display:flow-root}
+@media(max-width:800px){.g-stage,.pathway{grid-template-columns:1fr;gap:12px}.pathway,.g-panel,.note{padding:16px}.g-panel h3{font-size:18px}.g-tools label{margin-left:0}.journal .thumb{max-width:100px}.g-panel .g-option{padding:10px}.pathway a{font-size:14px}.g-screen video{max-height:44vh}}
+.g-frame{position:relative}
+.g-frame.g-unlimited:after{content:"Take your time";position:absolute;inset:85% 0 0;display:grid;place-items:center;background:#162645;color:#aff2db;font:650 clamp(12px,1.2vw,16px) system-ui}
+.glass h2{display:block}
+.glass h2:after{display:none}
+.guided .g-screen video{border-radius:0}
+.guided .g-tools label{background:#faf9f5;border-radius:12px;padding:8px}
+.guided button:focus-visible{outline:3px solid #8975f5;outline-offset:2px}
+
+.glass {
+  max-width: 680px; margin: 16px auto; padding: clamp(12px,3vw,28px);
+  color:#effaff; text-align:center; border-radius:22px;
+  background: radial-gradient(ellipse at 50% 30%,#184969,transparent 60%),#101f3c;
+  font: 500 1rem/1.4 system-ui,sans-serif;
+}
+.glass .gw-head,.glass .gw-actions,.glass .gw-tools {display:flex; align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.glass .gw-head {justify-content:space-between;color:#8ceddf;font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.glass h2 {margin:8px 0 2px;font-size:clamp(1.45rem,4vw,2rem);color:#fff;line-height:1.15}
+.glass .gw-target {color:#ffdb8e;font-weight:700}
+.glass .gw-art {position:relative;margin:12px auto 0}
+.glass svg {display:block;width:100%;height:auto;overflow:visible}
+.glass.gw-lit svg {filter:drop-shadow(0 0 10px #5cecff9e)}
+.glass .gw-panels {display:grid; grid-template-columns:repeat(3,minmax(0,1fr));margin:4px auto 12px;font-size:clamp(.86rem,2.6vw,1rem)}
+.glass .gw-panel strong {color:#ffdb8e}
+.glass .gw-grid {display:flex;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.glass .gw-grid span {border:1px solid #7aaac4;padding:2px;min-width:1.2em}
+.glass button {cursor:pointer;margin:0;background:#effaff;color:#102542;border:1px solid transparent;border-radius:12px;padding:8px 14px;min-height:44px;font:700 .95rem/1.25 system-ui}
+.glass button:hover:enabled,.glass button.gw-primary,.glass button.gw-gate {background:#ffdc89;color:#122342}
+.glass button:focus-visible {outline:3px solid #72fff1;outline-offset:2px}
+.glass button.gw-gate {position:absolute;top:69%;transform:translate(-50%,-50%);min-width:44px;padding:0 5px;border:3px solid #142544;box-shadow:0 1px 8px #12284755;font-size:1.45rem}
+.glass button.gw-gate:disabled {background:#183659;color:#ffdc89;cursor:default;font-size:.85rem;min-width:30px;min-height:30px;opacity:1}
+.glass .gw-panel button {min-width:min(44px,48%);padding:4px;margin-top:6px;border:1px solid #122342;font-size:1.2em}
+.glass button[aria-disabled=true] {opacity:.45;cursor:default}
+.glass .gw-task {background:#ffffff10;border-radius:12px;padding:12px;outline:none}
+.glass .gw-task div {margin-top:6px;color:#c4ebff}
+.glass .gw-actions {margin:10px auto}
+.glass .gw-tools {gap:2px}
+.glass .gw-tools button {font-size:.87rem;padding:5px 8px;background:transparent;color:#96ede2;text-decoration:underline;text-underline-offset:3px}
+.glass .gw-note {font-size:.8em;color:#bfd1e3}
+@keyframes gw-float {0%{transform:translate(-8px,-6px)}33%{transform:translate(5px,7px)}65%{transform:translate(-4px,11px)}100%{transform:translate(7px,-4px)}}
+@keyframes gw-flow {to{transform:translateX(var(--travel))}}
+@media (prefers-reduced-motion:no-preference) {
+  .glass .gw-dot {animation:gw-float 2.8s linear infinite alternate}
+  .glass .gw-dot:nth-child(odd) {animation-duration:1.9s;animation-direction:alternate-reverse}
+  .glass .gw-cross {animation:gw-flow 1.4s ease-in-out infinite}
+  .glass.gw-still circle {animation-play-state:paused}
+}
+@keyframes gw-blend {to {fill:var(--shade)}}
+.glass .gw-mix {animation:gw-blend 4.2s ease-out forwards}
 </style><style>@media screen{
  body{background:#0a1927;color:#f5fcff}
  small,a,summary,.days h3,#clue,#speech{color:#ffda76}
@@ -235,5 +326,432 @@ movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.
 movie.addEventListener("timeupdate",update);
 movie.addEventListener("seeked",update);
 update();
+</script>
+
+<script id="guidance" type="application/json">{"checks": [{"at": 20.96, "concept": "Motion in still water", "prompt": "Can dye reach the far end without stirring?", "choices": [["No, all the particles are still", "The water looks still, but its molecules keep moving."], ["Yes, the dye moves straight across", "Collisions keep changing the direction of each dye particle."], ["Yes, moving molecules bump the dye", "Many tiny knocks send dye particles wandering through the water."]], "correct": 2, "hint": "Imagine zooming in until you can see individual water molecules."}, {"at": 155.7, "concept": "An even colour", "prompt": "The colour looks even. What happens at the middle of the tank?", "choices": [["Particles still cross both ways", "Over time, roughly equal numbers cross each way."], ["All the particles stop", "The colour can stay even while individual particles move."], ["Particles bounce off the middle", "The middle line is for counting. There is no wall there."]], "correct": 0, "hint": "Could two particles swap sides without changing the totals?"}, {"at": 178.54, "concept": "Overall movement", "prompt": "More scent is on the right. Which movement do you expect?", "choices": [["Every particle moves left", "A single particle can move either way, even towards the crowded side."], ["More go left, some can go right", "More particles start on the right, so more tend to cross to the left."], ["Equal numbers cross on average", "Equal spaces can hold different numbers of particles. More start on the right."]], "correct": 1, "hint": "Each particle moves randomly. Which side has more chances to send one across?"}], "recall": ["Two connected chambers contain the same concentration of dye. What would you see if you tracked one dye particle?", "It keeps moving randomly and may cross in either direction. There is no sustained net flow."], "activity": "glass"}</script>
+<script>
+// Shared by the static library and the portable player. Keep only local evidence.
+const learning = (() => {
+  const key = 'lesson-motion:progress:1';
+  let records = {}, local = false;
+  try {
+    records = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    localStorage.setItem(key,JSON.stringify(records));
+    local = true;
+  } catch {}
+  function save(id,patch) {
+    records[id] = {...records[id], ...patch, updated:Date.now()};
+    try {localStorage.setItem(key,JSON.stringify(records))} catch {local=false}
+  }
+  return {records,save, persistent:()=>local, reset(){
+    for(const id of Object.keys(records)) delete records[id];
+    try {localStorage.removeItem(key)} catch {}
+  }};
+})();
+const safeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+function guidedLesson(root,src,steps,spec,web) {
+  const id=src.replace(/\.mp4$/,''), checks=spec.checks;
+  const version=JSON.stringify(spec).split('').reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
+  const stored=learning.records[id];
+  const state=stored?.version===version ? {...stored} : {version,index:0,time:0,phase:'watch',answers:[],puzzle:stored?.puzzle};
+  const save=patch=>{Object.assign(state,patch);learning.save(id,state)};
+  root.classList.add('guided');
+  root.innerHTML=`<div class="g-strip"></div><div class="g-stage">
+    <div class="g-screen"><div class="g-frame"><video playsinline controls preload="metadata"></video></div>
+    <div class="g-dialogue" hidden></div></div><div class="g-panel"></div></div>
+    <div class="g-tools"><button class="g-reset">Start over</button>
+    <button class="g-film">Film &amp; practice sheets</button>
+    <label><input type="checkbox"> Captions</label>
+    <select aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>`;
+  const find=s=>root.querySelector(s), v=find('video'), panel=find('.g-panel');
+  const current=()=>checks[state.index];
+  const held=()=>['ask','feedback','done'].includes(state.phase);
+  const button=(label,fn,kind='')=>{
+    const b=document.createElement('button');b.textContent=label;b.className=kind;b.onclick=fn;panel.append(b);
+  };
+  function show(focus=true){
+    const q=current(), ask=state.phase==='ask', finished=state.phase==='done';
+    find('.g-strip').innerHTML=Array.from({length:checks.length+1},(_,i)=>
+      '<i class="'+(i<state.index||finished?'complete':i===state.index?'now':'')+'"></i>').join('');
+    if(held())v.pause();
+    v.controls=!held();
+    find('.g-frame').classList.toggle('g-unlimited',held()&&!!q&&steps.some(s=>s.stop!=null&&Math.abs(s.stop-q.at)<.2));
+    panel.innerHTML='';
+    if(finished){
+      panel.innerHTML='<strong>Investigation complete</strong><h3>Can you explain it in your own words?</h3><p>'+safeText(spec.recall[0])+'</p><details><summary>Compare your explanation</summary>'+safeText(spec.recall[1])+'</details>';
+      if(spec.activity==='glass')button('Try the stained-glass puzzle →',workshop,'g-go');
+      if(web?.next)button('Next · '+web.next.title,()=>location.hash=web.next.id,'g-go');
+      if(web)button('My notebook',()=>location.hash='notebook');
+    }else if(ask){
+      panel.innerHTML=`<strong>Check ${state.index+1} of ${checks.length}</strong><h3>${safeText(q.prompt)}</h3>`;
+      q.choices.forEach(([label],i)=>button(label,()=>respond(i),'g-option'));
+      if(state.hint)panel.insertAdjacentHTML('beforeend','<p>'+safeText(q.hint)+'</p>');
+      else button('Hint',()=>{save({hint:true});show()},'g-link');
+      button('Replay scene',replay,'g-link');
+      button('Show me how',()=>respond(null),'g-link');
+    }else if(state.phase==='feedback'){
+      const answer=state.answers[state.index];
+      const hit=answer.pick===q.correct;
+      panel.innerHTML='<strong>'+(hit?'You spotted it':answer.pick===null?'Worked example':'Look again')+'</strong><h3>'+safeText(q.choices[q.correct][0])+'</h3><p>'+safeText(q.choices[answer.pick??q.correct][1])+'</p>';
+      if(!hit&&answer.pick!==null)panel.insertAdjacentHTML('beforeend','<p>'+safeText(q.choices[q.correct][1])+'</p>');
+      button('Continue →',()=>{
+        save({index:state.index+1,phase:'watch',hint:false,time:after(q.at)});
+        show(false);play(state.time);
+      },'g-go');
+      button('Replay scene',replay,'g-link');
+    }else{
+      panel.innerHTML='<strong>Part '+(state.index+1)+' of '+(checks.length+1)+'</strong><h3></h3>';
+      button(v.paused?(state.time?'Resume':'Start lesson'):'Pause',()=>v.paused?play(state.time):v.pause(),'g-go');
+      button('Replay scene',replay,'g-link');
+    }
+    updateTitle();
+    if(focus){
+      panel.tabIndex=-1;panel.focus({preventScroll:true});
+      if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
+    }
+  }
+  function respond(pick){
+    const answers=state.answers.slice();
+    answers[state.index]={pick,assisted:!!state.hint||pick===null,correct:pick===current().correct};
+    save({answers,phase:'feedback'});show();
+  }
+  function after(t){
+    const s=steps.find(s=>s.stop!=null&&Math.abs(s.stop-t)<1);
+    return s?s.end+.01:t+.01;
+  }
+  function play(t){
+    v.currentTime=t;
+    v.play().catch(()=>{if(!held())show(false)});
+  }
+  function replay(){
+    const t=state.time;
+    const start=steps.find(s=>s.start<=t&&t<s.end)?.start||0;
+    const floor=state.index?after(checks[state.index-1].at):0;
+    save({phase:'watch',time:Math.max(floor,Math.min(start,t-10)),returnTo:held()?state.phase:state.returnTo});
+    show(false);play(state.time);
+  }
+  function updateTitle(){
+    const s=steps.find(s=>s.end>v.currentTime)||steps.at(-1);
+    if(!held())find('h3').textContent=s.title;
+    const phrase=s.phrases?.find(([a,b])=>a<=v.currentTime&&v.currentTime<b);
+    const caption=find('.g-dialogue');
+    caption.hidden=!find('input').checked||!phrase;
+    caption.textContent=phrase?.[2]||'';
+  }
+  function sync(){
+    if(!root.contains(v))return;
+    const t=v.currentTime,q=current();
+    if(held()){
+      v.pause();
+      if(q&&Math.abs(t-q.at)>.1)v.currentTime=q.at;
+    }else if(q&&t>=q.at-.025){
+      save({phase:state.returnTo||'ask',time:q.at,returnTo:null});
+      v.pause();v.currentTime=q.at;show();
+    }else if(!v.seeking){
+      const step=steps.find(s=>s.stop!=null&&t>=s.stop&&t<s.end-.05);
+      if(step&&(!q||q.at>step.end))v.currentTime=step.end;
+      if(Math.abs(t-state.time)>1)save({time:t});
+    }
+    updateTitle();
+  }
+  function finish(){
+    if(current())return sync();
+    if(state.phase==='done')return;
+    save({phase:'done',time:v.duration,returnTo:null,due:state.due||Date.now()+86400000});
+    show();
+  }
+  function workshop(){
+    v.pause();
+    const slot=document.createElement('div');root.replaceChildren(slot);
+    const back=document.createElement('button');back.textContent='← Back to lesson';
+    back.onclick=()=>guidedLesson(root,src,steps,spec,web);
+    root.prepend(back);
+    glassWorkshop(slot,result=>save({puzzle:result}));
+  }
+  find('.g-reset').onclick=()=>{
+    v.pause();save({index:0,time:0,phase:'watch',answers:[],hint:false,returnTo:null});
+    v.currentTime=0;show();
+  };
+  find('.g-film').onclick=()=>{if(web)location.hash=id+'/film';else{location.hash='';location.reload()}};
+  find('select').onchange=e=>v.playbackRate=+e.target.value;
+  find('input').onchange=updateTitle;
+  v.onloadedmetadata=()=>{v.currentTime=state.time;updateTitle()};
+  v.onplay=()=>{if(held())v.pause();else find('.g-go').textContent='Pause'};
+  v.onpause=()=>{if(root.contains(v)&&!held()){sync();if(!held())find('.g-go').textContent='Resume'}};
+  // Watch the boundary on decoded frames too. timeupdate can trail the audio.
+  function frame(){
+    if(!root.contains(v)||v.paused)return;
+    if(current()&&v.currentTime>=current().at-.025)sync();
+    if(!v.paused)v.requestVideoFrameCallback(frame);
+  }
+  if(v.requestVideoFrameCallback)v.addEventListener('playing',()=>v.requestVideoFrameCallback(frame));
+  v.ontimeupdate=v.onseeking=v.onseeked=sync;v.onended=finish;
+  v.src=src;show(false);
+}
+
+(() => {
+  const names = ['Left', 'Middle', 'Right']
+  const rounds = [
+    {title:'Meet the gates', water:[1,1,1], dye:[5,1,3], target:3},
+    {title:'Repair the window', water:[2,1,4], dye:[6,0,8], target:2},
+    {title:'Hidden colours', water:[1,4,1], dye:[2,6,4], target:2},
+    {title:'Inspect the next window', water:[3,1,2], dye:[9,3,6], target:3},
+    {title:'Build your own window', water:[3,2,1], dye:[0,0,0], target:2}
+  ]
+  const sum = a => a.reduce((x,y) => x+y,0)
+  const number = x => Number(x.toFixed(2))
+  const path = 'M10 292V112Q10 52 110 8Q210 52 210 112V292Z'
+
+  const colourFor = shade => shade === null ? '#697c95' : `hsl(${180+15*shade} 86% ${86-10*shade}%)`
+
+  function pane(i, shade, lit, finalShade) {
+    const colour = colourFor(shade)
+    const transition = finalShade == null ? '' : `class="gw-mix" style="--shade:${colourFor(finalShade)}"`
+    const petals = Array.from({length:8}, (_,n) =>
+      `<g transform="rotate(${n*45} 110 92)">
+        <path d="M110 92 Q78 63 110 40 Q142 63 110 92" fill="${n%2?'#60eed5':'#598bf7'}"/>
+        <path d="M110 92L101 67L110 50L119 67Z" fill="${n%2?'#fff1a6':'#c9fffa'}"/>
+      </g>`).join('')
+    return `<g transform="translate(${i*220} 4)">
+      <path d="${path}" fill="${colour}" ${transition} stroke="#e6b974" stroke-width="5"/>
+      <path d="${path}" fill="url(#gw-light)"/>
+      <g stroke="#143456" stroke-width="3" fill="none">
+        <path d="M10 180L110 8L210 180L110 292Z M10 292L110 144L210 292" fill="#fff" fill-opacity=".12" stroke-opacity=".3"/>
+        <path d="M10 112L110 8L210 112L110 144Z" fill="#144488" fill-opacity=".45"/>
+        <g opacity="${lit?1:.63}">${petals}
+          <circle cx="110" cy="92" r="15" fill="#f9ad45"/>
+          <circle cx="110" cy="91" r="8" fill="#fffaca" stroke="none"/>
+        </g>
+        <path d="M10 112L35 142V269L10 292M210 112L185 142V269L210 292" fill="#13295b" fill-opacity=".26"/>
+        <path d="M10 292L35 269L110 292L185 269L210 292Z" fill="#36c3cd"/>
+        <path d="M35 269L110 292L185 269L110 282Z" fill="#ffcc62"/>
+      </g>
+    </g>`
+  }
+
+  window.glassWorkshop = (root,onFinish) => {
+    root.innerHTML = '<section class="glass" aria-label="Stained-glass workshop"></section>'
+    const el = root.firstElementChild
+    let stage=0, assisted=false, grid=false, paused=false
+    let r, dye, phase, protect, direction, gate, feedback, timer
+    function start() {
+      clearTimeout(timer)
+      r=rounds[stage]
+      dye=[...r.dye]
+      phase=stage===0?'gate':stage===4?'build':stage===3?'inspect':'protect'
+      gate=protect=direction=null
+      feedback=''
+      grid=false
+      render()
+    }
+    const density = i => r.dye[i]/r.water[i]
+    const correctPanel = () => names.findIndex((_,i) => density(i)===r.target)
+    const btn = (action,label,cls='',extra='') =>
+      `<button type="button" class="${cls}" data-do="${action}" ${extra}>${label}</button>`
+    function windowArt(hidden) {
+      const shared = phase==='mix' ? (dye[gate]+dye[gate+1])/(r.water[gate]+r.water[gate+1]) : null
+      const lit=phase==='won'
+      const balanced=names.map((_,i) => dye[i]/r.water[i]===r.target)
+      let dots=''
+      // A tracker samples individual paths. The labels give the average amounts.
+      if(!hidden) dye.forEach((units,i)=>{
+        for(let n=0;n<Math.round(units);n++){
+          const x=i*220+53+(n*41%112), y=161+(n*33%94)
+          dots+=`<circle class="gw-dot" style="animation-delay:-${n*0.39}s" cx="${x}" cy="${y}" r="7" fill="url(#gw-bead)" stroke="#1c3969" stroke-width="2"/>`
+        }
+      })
+      if(gate!==null && phase==='mix') {
+        for(const sign of [-1,1]){
+          dots+=`<circle class="gw-cross" style="--travel:${sign*138}px" cx="${220*(gate+1)-sign*69}" cy="${sign>0?195:226}" r="9" fill="#fff4a7" stroke="#293554" stroke-width="2"/>`
+        }
+      }
+      return `<svg aria-hidden="true" viewBox="0 0 660 302">
+        <defs>
+          <linearGradient id="gw-light" x2=".7" y2="1">
+            <stop stop-color="#fff" stop-opacity=".05"/><stop offset=".45" stop-color="#fff" stop-opacity=".38"/>
+            <stop offset=".51" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#321885" stop-opacity=".28"/>
+          </linearGradient>
+          <radialGradient id="gw-bead" cx=".35" cy=".25" r=".7"><stop stop-color="white"/><stop offset=".5" stop-color="#ffe786"/><stop offset="1" stop-color="#ff9243"/></radialGradient>
+        </defs>
+        ${names.map((_,i)=>pane(i,hidden?null:dye[i]/r.water[i],lit || (!hidden&&balanced[i]),i===gate||i===gate+1?shared:null)).join('')}
+        ${gate!==null?`<rect x="${220*(gate+1)-20}" y="176" width="40" height="68" rx="7" fill="#5ebde2" stroke="#fee69d" stroke-width="4"/>`:''}
+        ${dots}
+      </svg>`
+    }
+    function render(focus) {
+      const hidden=stage>=2 && !['mix','won','retry'].includes(phase)
+      const spare=r.target*sum(r.water)-sum(dye)
+      let prompt='', actions=''
+      switch(phase) {
+        case 'protect':
+          prompt='Which panel already has the target shade? Protect it.'
+          actions=names.map((name,i)=>btn('pick'+i,name)).join('')
+          break
+        case 'direction':
+          prompt='Which way will dye spread overall between the other two panels?'
+          actions=[0,1].map(i=>btn('dir'+i,i?'← To the left':'To the right →')).join('')
+          break
+        case 'why':
+          prompt='Use the grid. How much dye is there per volume in the middle and right panels?'
+          actions=['6 and 4','1.5 and 4','4 and 1.5'].map((x,i)=>btn('why'+i,x)).join('')
+          break
+        case 'inspect':
+          prompt='How can you match the shades with the fewest gate openings?'
+          actions=btn('shut','Leave both shut')
+          break
+        case 'gate':
+          prompt=stage?'Open one gate to match the shades.':'Open the left gate. Dye can cross both ways while water volumes stay fixed.'
+          break
+        case 'mix':
+          prompt='Dye crosses both ways. Watch the average shade settle.'
+          feedback=names[gate]+' gate open. The numbers show the starting amounts.'
+          actions=btn('skip','Speed up')
+          break
+        case 'retry':
+          prompt='Try the window again.'
+          actions=btn('reset','Rewind','gw-primary')
+          break
+        case 'build':
+          prompt=`Share 12 dye tokens to match the target. ${spare} left.`
+          actions=btn('check','Check my window','gw-primary')
+          break
+        case 'won':
+          prompt=stage===4?'Window complete!':'The shades match!'
+          actions=stage===4?btn('again','Play again'):btn('next','Next window →','gw-primary')
+      }
+      const canOpen=phase==='gate'||phase==='inspect'
+      const panel=(name,i)=>`<div class="gw-panel">
+        <strong>${protect===i?'★ ':''}${name}</strong>
+        <div>${number(dye[i])} dye</div><div>${r.water[i]} volume${r.water[i]===1?'':'s'}</div>
+        ${grid?`<div class="gw-grid" aria-label="Dye per volume">${Array(r.water[i]).fill(`<span>${number(dye[i]/r.water[i])}</span>`).join('')}</div>`:''}
+        ${phase==='build'?[0,1].map(k=>btn('token'+i+k,k?'+':'−','',`aria-label="${k?'Add dye to':'Remove dye from'} ${name}" aria-disabled="${!(k?spare:dye[i])}"`)).join(''):''}
+      </div>`
+      el.classList.toggle('gw-still',paused)
+      el.classList.toggle('gw-lit',phase==='won')
+      el.innerHTML=`<div class="gw-head"><span>Stained-glass workshop</span><span>${stage+1} / 5</span></div>
+        <h2>${r.title}</h2>
+        <div class="gw-target">Target · ${r.target} dye units per volume</div>
+        <div class="gw-art">${windowArt(hidden)}
+          ${[0,1].filter(i=>i!==gate).map(i=>btn('gate'+i,'▥','gw-gate',`style="left:${(i+1)*100/3}%" aria-label="${i?'Right':'Left'} gate, ${gate===i?'open':'closed'}" ${canOpen&&(stage||!i)?'':'disabled'}`)).join('')}
+        </div>
+        <div class="gw-panels">${names.map(panel).join('')}</div>
+        <div class="gw-task" tabindex="-1" role="status">
+          <strong>${prompt}</strong>
+          ${feedback?`<div>${feedback}</div>`:''}
+        </div>
+        <div class="gw-actions">
+          ${canOpen?[0,1].filter(i=>stage||!i).map(i=>btn('gate'+i,'Open '+(i?'right':'left')+' gate')).join(''):''}
+          ${actions}
+        </div>
+        <div class="gw-tools">
+          ${btn('grid',grid?'Hide grid':'Show grid','',`aria-pressed="${grid}"`)}
+          ${phase==='won'?'':btn('reset','Reset')}
+          ${stage && !['mix','won','retry'].includes(phase)?btn('help','Hint'):''}
+          ${hidden?'':btn('pause',paused?'Resume motion':'Pause motion')}
+        </div>
+        <div class="gw-note">Panel sizes are symbolic. Numbers show average amounts. ${hidden?'Colours are hidden.':'Dots illustrate motion.'} ${grid?'Each grid cell shows dye in one volume.':''}</div>`
+      if(focus) (el.querySelector(`[data-do="${focus}"]`)||el.querySelector('.gw-task')).focus({preventScroll:true})
+    }
+    function settle(){
+      clearTimeout(timer)
+      const a=gate,b=a+1
+      const total=dye[a]+dye[b], volume=r.water[a]+r.water[b]
+      dye[a]=total*r.water[a]/volume
+      dye[b]=total*r.water[b]/volume
+      const spread=density(a)>density(b)?'right':'left'
+      if(stage===3 || (stage && (protect===gate || protect===gate+1))){
+        assisted=true
+        phase='retry'
+        feedback=stage===3?'All three already match. The open gate lets particles cross both ways with no sustained net movement.':`The protected panel changed shade. These panels share ${total} units across ${volume} volumes. That gives about ${number(total/volume)} per volume.`
+      } else if(stage && direction!==Number(spread==='left')){
+        assisted=true
+        phase='retry'
+        feedback=`Compare the starting concentrations, ${density(a)} and ${density(b)}. Dye spread to the ${spread} overall, towards the lower concentration. Particles still move both ways.`
+      } else {
+        phase='won'
+        feedback=`Dye spread to the ${spread} overall. ${total} units across ${volume} volumes gives ${total/volume} per volume. Particles keep moving.`
+      }
+      render('status')
+    }
+    el.onclick=e=>{
+      const button=e.target.closest('button')
+      if(!button||button.getAttribute('aria-disabled')==='true') return
+      const op=button.dataset.do, i=Number(op.slice(-1))
+      if(op==='next'||op==='again'||op==='reset'){
+        if(op==='next') stage++
+        if(op==='again'){stage=0; assisted=false}
+        start()
+        el.querySelector('.gw-task').focus()
+        return
+      }
+      if(op==='grid'||op==='pause'){
+        if(op==='grid') grid=!grid
+        else paused=!paused
+        render(op)
+        return
+      }
+      feedback=''
+      if(op==='help'){
+        assisted=grid=true
+        feedback=stage===4?'Give each volume two tokens. Multiply the volume count by two for each panel.':stage===3?'Divide each dye amount by its volume. Do any shades need to change?':'Divide dye by volume. Protect the panel with 2 per volume and connect the other two. Net movement goes from higher to lower concentration.'
+      } else if(op.startsWith('pick')){
+        if(i===correctPanel()){
+          protect=i
+          phase='direction'
+        } else {
+          feedback=`${r.dye[i]} ÷ ${r.water[i]} gives ${density(i)} per volume. Find the panel with ${r.target}.`
+          assisted=grid=true
+        }
+      } else if(op.startsWith('dir')){
+        direction=i
+        phase=stage===2?'why':'gate'
+        if(stage===2) grid=true
+      } else if(op.startsWith('why')){
+        if(i===1) phase='gate'
+        else {assisted=true; feedback='Share the 6 middle units across 4 volumes. The right panel has just one volume.'}
+      } else if(op.startsWith('gate')){
+        gate=i
+        phase='mix'
+        timer=setTimeout(settle,4200)
+      } else if(op==='skip'){
+        settle()
+        return
+      } else if(op==='shut'){
+        phase='won'
+        feedback='All three have 3 dye units per volume. The shades already match.'
+      } else if(op.startsWith('token')){
+        dye[Number(op.at(-2))]+=i?1:-1
+        render(op)
+        return
+      } else if(op==='check'){
+        if(dye.every((x,j)=>x===r.water[j]*r.target)){
+          phase='won'
+          feedback='6, 4 and 2 dye units make the same shade. Every volume gets 2.'
+          render('status')
+          onFinish({assisted})
+          return
+        }
+        assisted=true
+        feedback='Compare each amount with twice its volume. Use − to take tokens back.'
+      }
+      render('status')
+    }
+    start()
+  }
+})()
+
+if(location.hash==='#guided'){
+  const guideData=JSON.parse(document.getElementById("guidance").textContent);
+  movie.pause();
+  const host=document.createElement('div');
+  document.body.replaceChildren(host);
+  guidedLesson(host, movie.getAttribute('src'), steps, guideData, null);
+}else{
+  const launch=document.createElement('button');
+  launch.textContent='Start guided lesson';
+  launch.onclick=()=>{location.hash='guided';location.reload()};
+  document.body.prepend(launch);
+}
 </script>
 </html>

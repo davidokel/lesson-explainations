@@ -61,6 +61,56 @@ li details p{margin:0}
 .challenge .restart{border:none;background:transparent;text-decoration:underline}
 .challenge [hidden]{display:none!important}
 @media print{.challenge{display:none}}
+</style><style>.guided,.pathway,.journal{--night:#182342;--iris:#5746cd;--slate:#53607a;font:16px/1.5 system-ui,sans-serif;color:var(--night)}
+.guided{max-width:1050px;margin:auto}
+.g-strip{display:flex;gap:6px;margin:10px 0 16px}
+.g-strip i{height:6px;border-radius:8px;background:#dedfea;flex:1}
+.g-strip .complete{background:#158167}
+.g-strip .now{background:var(--iris)}
+.g-stage{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:16px;align-items:start}
+.g-screen{border-radius:18px;overflow:hidden;background:#121929;color:white}
+.g-dialogue{padding:12px;text-align:center}
+.g-panel,.note{padding:22px;border-radius:20px;border:1px solid #dcdfea;background:white}
+.g-panel:focus{outline:none}
+.g-panel strong,.journal small,.pathway small{font:bold 12px system-ui;letter-spacing:1.2px;text-transform:uppercase;color:var(--iris)}
+.g-panel h3,.note h3{margin:6px 0 14px;font:bold 21px/1.25 system-ui;letter-spacing:-.4px}
+.g-panel p,.note p{margin:10px 0;color:var(--slate)}
+.g-panel summary,.journal summary{cursor:pointer;color:var(--iris);font-weight:650}
+.g-panel button,.g-tools button,.journal button,.guided>button,.pathway a,.note a,.g-tools select{display:inline-block;border-radius:13px;padding:11px 14px;background:#eeedfb;color:#43369f;font:650 15px/1.45 system-ui;text-align:left;cursor:pointer;margin:4px 4px 0 0;min-height:44px;border:none}
+.g-panel .g-option,.g-panel .g-go{width:100%;margin:4px 0;padding:13px}
+.g-panel .g-option{color:#222c4f;background:#f6f6fc;border:1px solid #d9ddec}
+.g-panel .g-option:hover{background:#eae8ff;border-color:var(--iris)}
+.g-panel .g-go,.pathway .go{background:var(--iris);color:white;text-align:center}
+.g-panel .g-link{padding:8px 6px;background:transparent;font-size:14px}
+.g-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.g-tools label{margin-left:auto;color:var(--slate)}
+.g-tools select{background:white}
+.pathway{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;background:radial-gradient(ellipse at top left,#383165,#162645 70%);color:white;padding:28px;border-radius:24px;margin-bottom:32px;align-items:center}
+.pathway small{color:#92edd3}
+.pathway h2{font-size:clamp(27px,3vw,36px);margin:9px 0}
+.pathway h2:after{display:none}
+.pathway p{color:#e5e6fc;margin:8px 0 14px}
+.pathway a{background:#343d66;color:white}
+.pathway .go{background:#aff2db;color:var(--night)}
+.pathway .stop{display:flex;align-items:center;gap:12px;margin:0;background:white;color:var(--night);padding:10px}
+.stop+.stop{margin-top:10px}
+.stop span{flex:1}
+.stop em{font:500 13px system-ui;display:block;color:#535c74}
+.stop svg{width:26%;border-radius:8px}
+.note{margin:14px 0}
+.journal{max-width:760px;margin:auto}
+.journal h1{margin:18px 0}
+.journal li{margin:6px 0}
+.journal .thumb{max-width:170px;float:right;margin-left:14px;border-radius:14px}
+.note{display:flow-root}
+@media(max-width:800px){.g-stage,.pathway{grid-template-columns:1fr;gap:12px}.pathway,.g-panel,.note{padding:16px}.g-panel h3{font-size:18px}.g-tools label{margin-left:0}.journal .thumb{max-width:100px}.g-panel .g-option{padding:10px}.pathway a{font-size:14px}.g-screen video{max-height:44vh}}
+.g-frame{position:relative}
+.g-frame.g-unlimited:after{content:"Take your time";position:absolute;inset:85% 0 0;display:grid;place-items:center;background:#162645;color:#aff2db;font:650 clamp(12px,1.2vw,16px) system-ui}
+.glass h2{display:block}
+.glass h2:after{display:none}
+.guided .g-screen video{border-radius:0}
+.guided .g-tools label{background:#faf9f5;border-radius:12px;padding:8px}
+.guided button:focus-visible{outline:3px solid #8975f5;outline-offset:2px}
 </style><style>@media screen{
  body{background:#0a1927;color:#f5fcff}
  small,a,summary,.days h3,#clue,#speech{color:#ffda76}
@@ -235,5 +285,181 @@ movie.addEventListener("play",()=>{if(held&&!movie.seeking)go(steps[index].end+.
 movie.addEventListener("timeupdate",update);
 movie.addEventListener("seeked",update);
 update();
+</script>
+
+<script id="guidance" type="application/json">{"checks": [{"at": 72.8, "concept": "A path for magma", "prompt": "Would a deep crack in Ireland guarantee an eruption?", "choices": [["Yes, a crack always melts rock", "Opening a path does not guarantee that hot rock will rise and melt."], ["Yes, liquid rock lies under every crust", "Most of the mantle is solid, even though it is hot."], ["No, the crack needs a supply of magma", "A crack can give magma a path, but something must first melt rock."]], "correct": 2, "hint": "Think about the difference between a path and what travels along it."}, {"at": 164.63, "concept": "Melting at a ridge", "prompt": "Where is hot mantle rock most likely to rise and start melting?", "choices": [["B, where the plates separate", "Hot rock rises as the plates separate. Falling pressure lets some rock melt."], ["A, where the plates slide past", "Sliding can cause earthquakes but usually brings little hot mantle rock upwards."], ["Both, because both plates move", "The direction matters. Look for movement that lets hot rock rise."]], "correct": 0, "hint": "Which arrows show a widening gap?"}, {"at": 236.46, "concept": "Volcanic islands", "prompt": "The right plate sinks under the left. Where should volcanoes form?", "choices": [["At the trench", "The plate has only just begun to sink there. Water helps melting farther down."], ["On the left plate, away from the trench", "Water from the sinking plate helps mantle above it melt. Magma rises through the left plate."], ["On the right plate before it sinks", "Melting happens above the buried part of the right plate, under the left one."]], "correct": 1, "hint": "Follow the sinking plate down, then trace a line upwards from the melting mantle."}], "recall": ["Two plates slide sideways past each other. Would you expect the same melting as beneath a spreading ridge? Why?", "Sliding alone does not open a gap for hot mantle to rise and melt as pressure falls."], "activity": null}</script>
+<script>
+// Shared by the static library and the portable player. Keep only local evidence.
+const learning = (() => {
+  const key = 'lesson-motion:progress:1';
+  let records = {}, local = false;
+  try {
+    records = JSON.parse(localStorage.getItem(key) || '{}') || {};
+    localStorage.setItem(key,JSON.stringify(records));
+    local = true;
+  } catch {}
+  function save(id,patch) {
+    records[id] = {...records[id], ...patch, updated:Date.now()};
+    try {localStorage.setItem(key,JSON.stringify(records))} catch {local=false}
+  }
+  return {records,save, persistent:()=>local, reset(){
+    for(const id of Object.keys(records)) delete records[id];
+    try {localStorage.removeItem(key)} catch {}
+  }};
+})();
+const safeText = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+function guidedLesson(root,src,steps,spec,web) {
+  const id=src.replace(/\.mp4$/,''), checks=spec.checks;
+  const version=JSON.stringify(spec).split('').reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
+  const stored=learning.records[id];
+  const state=stored?.version===version ? {...stored} : {version,index:0,time:0,phase:'watch',answers:[],puzzle:stored?.puzzle};
+  const save=patch=>{Object.assign(state,patch);learning.save(id,state)};
+  root.classList.add('guided');
+  root.innerHTML=`<div class="g-strip"></div><div class="g-stage">
+    <div class="g-screen"><div class="g-frame"><video playsinline controls preload="metadata"></video></div>
+    <div class="g-dialogue" hidden></div></div><div class="g-panel"></div></div>
+    <div class="g-tools"><button class="g-reset">Start over</button>
+    <button class="g-film">Film &amp; practice sheets</button>
+    <label><input type="checkbox"> Captions</label>
+    <select aria-label="Playback speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>`;
+  const find=s=>root.querySelector(s), v=find('video'), panel=find('.g-panel');
+  const current=()=>checks[state.index];
+  const held=()=>['ask','feedback','done'].includes(state.phase);
+  const button=(label,fn,kind='')=>{
+    const b=document.createElement('button');b.textContent=label;b.className=kind;b.onclick=fn;panel.append(b);
+  };
+  function show(focus=true){
+    const q=current(), ask=state.phase==='ask', finished=state.phase==='done';
+    find('.g-strip').innerHTML=Array.from({length:checks.length+1},(_,i)=>
+      '<i class="'+(i<state.index||finished?'complete':i===state.index?'now':'')+'"></i>').join('');
+    if(held())v.pause();
+    v.controls=!held();
+    find('.g-frame').classList.toggle('g-unlimited',held()&&!!q&&steps.some(s=>s.stop!=null&&Math.abs(s.stop-q.at)<.2));
+    panel.innerHTML='';
+    if(finished){
+      panel.innerHTML='<strong>Investigation complete</strong><h3>Can you explain it in your own words?</h3><p>'+safeText(spec.recall[0])+'</p><details><summary>Compare your explanation</summary>'+safeText(spec.recall[1])+'</details>';
+      if(spec.activity==='glass')button('Try the stained-glass puzzle →',workshop,'g-go');
+      if(web?.next)button('Next · '+web.next.title,()=>location.hash=web.next.id,'g-go');
+      if(web)button('My notebook',()=>location.hash='notebook');
+    }else if(ask){
+      panel.innerHTML=`<strong>Check ${state.index+1} of ${checks.length}</strong><h3>${safeText(q.prompt)}</h3>`;
+      q.choices.forEach(([label],i)=>button(label,()=>respond(i),'g-option'));
+      if(state.hint)panel.insertAdjacentHTML('beforeend','<p>'+safeText(q.hint)+'</p>');
+      else button('Hint',()=>{save({hint:true});show()},'g-link');
+      button('Replay scene',replay,'g-link');
+      button('Show me how',()=>respond(null),'g-link');
+    }else if(state.phase==='feedback'){
+      const answer=state.answers[state.index];
+      const hit=answer.pick===q.correct;
+      panel.innerHTML='<strong>'+(hit?'You spotted it':answer.pick===null?'Worked example':'Look again')+'</strong><h3>'+safeText(q.choices[q.correct][0])+'</h3><p>'+safeText(q.choices[answer.pick??q.correct][1])+'</p>';
+      if(!hit&&answer.pick!==null)panel.insertAdjacentHTML('beforeend','<p>'+safeText(q.choices[q.correct][1])+'</p>');
+      button('Continue →',()=>{
+        save({index:state.index+1,phase:'watch',hint:false,time:after(q.at)});
+        show(false);play(state.time);
+      },'g-go');
+      button('Replay scene',replay,'g-link');
+    }else{
+      panel.innerHTML='<strong>Part '+(state.index+1)+' of '+(checks.length+1)+'</strong><h3></h3>';
+      button(v.paused?(state.time?'Resume':'Start lesson'):'Pause',()=>v.paused?play(state.time):v.pause(),'g-go');
+      button('Replay scene',replay,'g-link');
+    }
+    updateTitle();
+    if(focus){
+      panel.tabIndex=-1;panel.focus({preventScroll:true});
+      if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
+    }
+  }
+  function respond(pick){
+    const answers=state.answers.slice();
+    answers[state.index]={pick,assisted:!!state.hint||pick===null,correct:pick===current().correct};
+    save({answers,phase:'feedback'});show();
+  }
+  function after(t){
+    const s=steps.find(s=>s.stop!=null&&Math.abs(s.stop-t)<1);
+    return s?s.end+.01:t+.01;
+  }
+  function play(t){
+    v.currentTime=t;
+    v.play().catch(()=>{if(!held())show(false)});
+  }
+  function replay(){
+    const t=state.time;
+    const start=steps.find(s=>s.start<=t&&t<s.end)?.start||0;
+    const floor=state.index?after(checks[state.index-1].at):0;
+    save({phase:'watch',time:Math.max(floor,Math.min(start,t-10)),returnTo:held()?state.phase:state.returnTo});
+    show(false);play(state.time);
+  }
+  function updateTitle(){
+    const s=steps.find(s=>s.end>v.currentTime)||steps.at(-1);
+    if(!held())find('h3').textContent=s.title;
+    const phrase=s.phrases?.find(([a,b])=>a<=v.currentTime&&v.currentTime<b);
+    const caption=find('.g-dialogue');
+    caption.hidden=!find('input').checked||!phrase;
+    caption.textContent=phrase?.[2]||'';
+  }
+  function sync(){
+    if(!root.contains(v))return;
+    const t=v.currentTime,q=current();
+    if(held()){
+      v.pause();
+      if(q&&Math.abs(t-q.at)>.1)v.currentTime=q.at;
+    }else if(q&&t>=q.at-.025){
+      save({phase:state.returnTo||'ask',time:q.at,returnTo:null});
+      v.pause();v.currentTime=q.at;show();
+    }else if(!v.seeking){
+      const step=steps.find(s=>s.stop!=null&&t>=s.stop&&t<s.end-.05);
+      if(step&&(!q||q.at>step.end))v.currentTime=step.end;
+      if(Math.abs(t-state.time)>1)save({time:t});
+    }
+    updateTitle();
+  }
+  function finish(){
+    if(current())return sync();
+    if(state.phase==='done')return;
+    save({phase:'done',time:v.duration,returnTo:null,due:state.due||Date.now()+86400000});
+    show();
+  }
+  function workshop(){
+    v.pause();
+    const slot=document.createElement('div');root.replaceChildren(slot);
+    const back=document.createElement('button');back.textContent='← Back to lesson';
+    back.onclick=()=>guidedLesson(root,src,steps,spec,web);
+    root.prepend(back);
+    glassWorkshop(slot,result=>save({puzzle:result}));
+  }
+  find('.g-reset').onclick=()=>{
+    v.pause();save({index:0,time:0,phase:'watch',answers:[],hint:false,returnTo:null});
+    v.currentTime=0;show();
+  };
+  find('.g-film').onclick=()=>{if(web)location.hash=id+'/film';else{location.hash='';location.reload()}};
+  find('select').onchange=e=>v.playbackRate=+e.target.value;
+  find('input').onchange=updateTitle;
+  v.onloadedmetadata=()=>{v.currentTime=state.time;updateTitle()};
+  v.onplay=()=>{if(held())v.pause();else find('.g-go').textContent='Pause'};
+  v.onpause=()=>{if(root.contains(v)&&!held()){sync();if(!held())find('.g-go').textContent='Resume'}};
+  // Watch the boundary on decoded frames too. timeupdate can trail the audio.
+  function frame(){
+    if(!root.contains(v)||v.paused)return;
+    if(current()&&v.currentTime>=current().at-.025)sync();
+    if(!v.paused)v.requestVideoFrameCallback(frame);
+  }
+  if(v.requestVideoFrameCallback)v.addEventListener('playing',()=>v.requestVideoFrameCallback(frame));
+  v.ontimeupdate=v.onseeking=v.onseeked=sync;v.onended=finish;
+  v.src=src;show(false);
+}
+
+if(location.hash==='#guided'){
+  const guideData=JSON.parse(document.getElementById("guidance").textContent);
+  movie.pause();
+  const host=document.createElement('div');
+  document.body.replaceChildren(host);
+  guidedLesson(host, movie.getAttribute('src'), steps, guideData, null);
+}else{
+  const launch=document.createElement('button');
+  launch.textContent='Start guided lesson';
+  launch.onclick=()=>{location.hash='guided';location.reload()};
+  document.body.prepend(launch);
+}
 </script>
 </html>

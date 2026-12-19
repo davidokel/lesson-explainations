@@ -1,0 +1,40 @@
+.glass {
+  max-width: 680px; margin: 16px auto; padding: clamp(12px,3vw,28px);
+  color:#effaff; text-align:center; border-radius:22px;
+  background: radial-gradient(ellipse at 50% 30%,#184969,transparent 60%),#101f3c;
+  font: 500 1rem/1.4 system-ui,sans-serif;
+}
+.glass .gw-head,.glass .gw-actions,.glass .gw-tools {display:flex; align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.glass .gw-head {justify-content:space-between;color:#8ceddf;font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.glass h2 {margin:8px 0 2px;font-size:clamp(1.45rem,4vw,2rem);color:#fff;line-height:1.15}
+.glass .gw-target {color:#ffdb8e;font-weight:700}
+.glass .gw-art {position:relative;margin:12px auto 0}
+.glass svg {display:block;width:100%;height:auto;overflow:visible}
+.glass.gw-lit svg {filter:drop-shadow(0 0 10px #5cecff9e)}
+.glass .gw-panels {display:grid; grid-template-columns:repeat(3,minmax(0,1fr));margin:4px auto 12px;font-size:clamp(.86rem,2.6vw,1rem)}
+.glass .gw-panel strong {color:#ffdb8e}
+.glass .gw-grid {display:flex;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.glass .gw-grid span {border:1px solid #7aaac4;padding:2px;min-width:1.2em}
+.glass button {cursor:pointer;margin:0;background:#effaff;color:#102542;border:1px solid transparent;border-radius:12px;padding:8px 14px;min-height:44px;font:700 .95rem/1.25 system-ui}
+.glass button:hover:enabled,.glass button.gw-primary,.glass button.gw-gate {background:#ffdc89;color:#122342}
+.glass button:focus-visible {outline:3px solid #72fff1;outline-offset:2px}
+.glass button.gw-gate {position:absolute;top:69%;transform:translate(-50%,-50%);min-width:44px;padding:0 5px;border:3px solid #142544;box-shadow:0 1px 8px #12284755;font-size:1.45rem}
+.glass button.gw-gate:disabled {background:#183659;color:#ffdc89;cursor:default;font-size:.85rem;min-width:30px;min-height:30px;opacity:1}
+.glass .gw-panel button {min-width:min(44px,48%);padding:4px;margin-top:6px;border:1px solid #122342;font-size:1.2em}
+.glass button[aria-disabled=true] {opacity:.45;cursor:default}
+.glass .gw-task {background:#ffffff10;border-radius:12px;padding:12px;outline:none}
+.glass .gw-task div {margin-top:6px;color:#c4ebff}
+.glass .gw-actions {margin:10px auto}
+.glass .gw-tools {gap:2px}
+.glass .gw-tools button {font-size:.87rem;padding:5px 8px;background:transparent;color:#96ede2;text-decoration:underline;text-underline-offset:3px}
+.glass .gw-note {font-size:.8em;color:#bfd1e3}
+@keyframes gw-float {0%{transform:translate(-8px,-6px)}33%{transform:translate(5px,7px)}65%{transform:translate(-4px,11px)}100%{transform:translate(7px,-4px)}}
+@keyframes gw-flow {to{transform:translateX(var(--travel))}}
+@media (prefers-reduced-motion:no-preference) {
+  .glass .gw-dot {animation:gw-float 2.8s linear infinite alternate}
+  .glass .gw-dot:nth-child(odd) {animation-duration:1.9s;animation-direction:alternate-reverse}
+  .glass .gw-cross {animation:gw-flow 1.4s ease-in-out infinite}
+  .glass.gw-still circle {animation-play-state:paused}
+}
+@keyframes gw-blend {to {fill:var(--shade)}}
+.glass .gw-mix {animation:gw-blend 4.2s ease-out forwards}

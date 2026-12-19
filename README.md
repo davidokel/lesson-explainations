@@ -1,6 +1,10 @@
 # Lesson Motion
 
 [Open the lesson dashboard](https://davidokel.github.io/lesson-explainations/) · [Watch the sample lessons](docs/README.md) · [How to ask Codex](#for-families)
+[Try the guided science chapter](https://davidokel.github.io/lesson-explainations/#lesson) · [Stained-glass workshop](https://davidokel.github.io/lesson-explainations/#workshop) · [Author a guided lesson](courses/README.md)
+
+The dashboard opens guided lessons by default. Choose **Film & practice sheets** for the original controls. The notebook saves progress in this browser. Games are optional.
+
 
 Tell Codex what you want your child to understand and their class or year.
 It will choose how to teach the idea and make a narrated lesson, with a

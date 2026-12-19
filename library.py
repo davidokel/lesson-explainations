@@ -6,7 +6,16 @@ from pathlib import Path
 from companion import captions, transcript
 from player import bundle
 
-PUBLIC = ("lesson", "fractions", "diffusion", "sunlight", "volcanoes", "ridge", "heart", "clues")
+PUBLIC = (
+    "lesson",
+    "fractions",
+    "diffusion",
+    "sunlight",
+    "volcanoes",
+    "ridge",
+    "heart",
+    "clues",
+)
 
 
 def unchanged(movie):
@@ -45,7 +54,11 @@ def build(root, refresh=None):
             movie.with_suffix(".vtt").write_text(track)
         if not unchanged(movie):
             bundle(movie)
+        guide = re.search(
+            r'<script id="guidance" type="application/json">(.*?)</script>', page
+        )
         catalog[name] = dict(
+            guide=json.loads(guide[1]) if guide else None,
             steps=steps,
             challenge=case[0] if case else "",
             support=support[0] if support else "",
@@ -54,6 +67,9 @@ def build(root, refresh=None):
             captions=len(track) > 10,
             duration=round(steps[-1]["end"]),
         )
+    from guided import chapter
+
+    (root / "course.js").write_text("const courseMap=" + json.dumps(chapter()) + ";")
     (root / "catalog.js").write_text(
         "const catalog=" + json.dumps(catalog, ensure_ascii=False) + ";"
     )

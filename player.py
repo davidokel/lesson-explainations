@@ -28,7 +28,8 @@ def timeline(scenes, fps):
                 "prompt": (
                     getattr(scene, "prompt", "")
                     or (
-                        plain(scene.narration).replace(" | ", " ")
+                        plain(scene.narration)
+                        .replace(" | ", " ")
                         .replace("[[", "")
                         .replace("]]", "")
                         if scene.pause
@@ -42,7 +43,9 @@ def timeline(scenes, fps):
                     [
                         start + a,
                         start + b,
-                        re.sub(r"\[\[([A-Z])\]\]", r"\1", plain(line)).replace(" | ", " "),
+                        re.sub(r"\[\[([A-Z])\]\]", r"\1", plain(line)).replace(
+                            " | ", " "
+                        ),
                     ]
                     for a, b, line in scene.phrases
                 ],
@@ -97,10 +100,16 @@ def write_timed(video, data, age, support, practice_html, case=None):
     content = (
         (case.html(data) if case else "") + support + transcript(data) + practice_html
     )
+    from guided import embed
+
     video.with_suffix(".html").write_text(
-        template.replace("LESSON_FILE", html.escape(video.name, quote=True))
-        .replace("LESSON_STEPS", json.dumps(data).replace("<", "\\u003c"))
-        .replace("<!--PRACTICE-->", content)
+        embed(
+            video,
+            data,
+            template.replace("LESSON_FILE", html.escape(video.name, quote=True))
+            .replace("LESSON_STEPS", json.dumps(data).replace("<", "\\u003c"))
+            .replace("<!--PRACTICE-->", content),
+        )
     )
 
 

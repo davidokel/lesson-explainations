@@ -1,0 +1,216 @@
+{
+  "lesson": [
+    {
+      "at": 41.52, "concept": "Squeezing air",
+      "prompt": "What gets smaller inside the blocked syringe?",
+      "choices": [
+        ["Each air particle", "The balls stay the same size as you push."],
+        ["The gaps between particles", "The same particles fit into less space by moving closer together."],
+        ["The number of particles", "The blocked tip keeps the particles inside."]
+      ],
+      "correct": 1, "hint": "Watch the space between two neighbouring balls."
+    },
+    {
+      "at": 140.72, "concept": "Mass when ice melts",
+      "prompt": "All 10 g of ice melt in a sealed bag. How much water is there?",
+      "choices": [
+        ["Less than 10 g", "Liquid water takes up less space here, but no particles escaped."],
+        ["More than 10 g", "Melting adds no new water particles to the bag."],
+        ["10 g", "The same water particles are still in the bag, so the mass stays the same."]
+      ],
+      "correct": 2, "hint": "Could any water particles enter or leave the bag?"
+    },
+    {
+      "at": 270.12, "concept": "Drops on a cold can",
+      "prompt": "Where did the drops on the outside of the sealed can come from?",
+      "choices": [
+        ["Water vapour in the air", "Water vapour cooled at the can and condensed into liquid drops."],
+        ["Liquid inside the can", "The can is sealed. The drink cannot pass through the metal."],
+        ["Oxygen in the air", "The can is far too warm to turn oxygen into liquid, and liquid oxygen is still oxygen."]
+      ],
+      "correct": 0, "hint": "Which form of water is invisible and all around the can?"
+    }
+  ],
+  "diffusion": [
+    {
+      "at": 20.96, "concept": "Motion in still water",
+      "prompt": "Can dye reach the far end without stirring?",
+      "choices": [
+        ["No, all the particles are still", "The water looks still, but its molecules keep moving."],
+        ["Yes, the dye moves straight across", "Collisions keep changing the direction of each dye particle."],
+        ["Yes, moving molecules bump the dye", "Many tiny knocks send dye particles wandering through the water."]
+      ],
+      "correct": 2, "hint": "Imagine zooming in until you can see individual water molecules."
+    },
+    {
+      "at": 155.7, "concept": "An even colour",
+      "prompt": "The colour looks even. What happens at the middle of the tank?",
+      "choices": [
+        ["Particles still cross both ways", "Over time, roughly equal numbers cross each way."],
+        ["All the particles stop", "The colour can stay even while individual particles move."],
+        ["Particles bounce off the middle", "The middle line is for counting. There is no wall there."]
+      ],
+      "correct": 0, "hint": "Could two particles swap sides without changing the totals?"
+    },
+    {
+      "at": 178.54, "concept": "Overall movement",
+      "prompt": "More scent is on the right. Which movement do you expect?",
+      "choices": [
+        ["Every particle moves left", "A single particle can move either way, even towards the crowded side."],
+        ["More go left, some can go right", "More particles start on the right, so more tend to cross to the left."],
+        ["Equal numbers cross on average", "Equal spaces can hold different numbers of particles. More start on the right."]
+      ],
+      "correct": 1, "hint": "Each particle moves randomly. Which side has more chances to send one across?"
+    }
+  ],
+  "sunlight": [
+    {
+      "at": 11.42, "concept": "Sugar in a tomato",
+      "prompt": "How does a tomato plant get the sugar in its fruit?",
+      "choices": [
+        ["Its roots collect sugar from soil", "The roots take up water and minerals. The plant makes its sugar."],
+        ["It makes sugar in its leaves", "Leaves make sugar and the plant can carry it to the fruit."],
+        ["Water alone turns into sugar", "Sugar contains carbon. Water has only hydrogen and oxygen."]
+      ],
+      "correct": 1, "hint": "Think about what the green leaves might do in sunlight."
+    },
+    {
+      "at": 48.9, "concept": "The job of sunlight",
+      "prompt": "What does light supply for photosynthesis?",
+      "choices": [
+        ["Carbon atoms", "Carbon atoms enter the leaf in carbon dioxide."],
+        ["Water", "Water travels to the leaf from the roots."],
+        ["Energy", "The leaf uses light energy to rearrange atoms and make sugar."]
+      ],
+      "correct": 2, "hint": "Water and carbon dioxide are already in the leaf. What drives the change?"
+    },
+    {
+      "at": 131.13, "concept": "A pond plant without carbon dioxide",
+      "prompt": "Can a brighter lamp replace the missing carbon dioxide?",
+      "choices": [
+        ["No, the plant still needs carbon", "Extra light supplies energy. The plant still needs carbon atoms to build sugar."],
+        ["Yes, light can supply carbon", "Light carries energy but supplies no carbon atoms."],
+        ["Yes, the plant can use carbon from water", "Water contains hydrogen and oxygen. Neither is carbon."]
+      ],
+      "correct": 0, "hint": "Trace the carbon in sugar back to one of the materials entering the leaf."
+    }
+  ],
+  "heart": [
+    {
+      "at": 6.88, "concept": "Delivering oxygen",
+      "prompt": "What happens to a red blood cell at the leg muscle?",
+      "choices": [
+        ["It gives up some oxygen and moves on", "Oxygen leaves the blood. The cell keeps travelling."],
+        ["The muscle uses up the whole cell", "The muscle takes oxygen while the red blood cell stays in the blood vessel."],
+        ["It stays in the leg to store oxygen", "The cell travels on and can collect more oxygen later."]
+      ],
+      "correct": 0, "hint": "Follow the gold ring separately from the oxygen dots."
+    },
+    {
+      "at": 82.2, "concept": "Leaving the lungs",
+      "prompt": "Where does the blood go just after the lungs?",
+      "choices": [
+        ["Straight to the leg", "The blood needs another push before travelling to the leg."],
+        ["Back to the heart", "The other side of the heart pumps the blood out to the body."],
+        ["Back through the lungs", "The blood has already picked up oxygen. Its next stop is the pump."]
+      ],
+      "correct": 1, "hint": "Which organ gives blood a push?"
+    },
+    {
+      "at": 123.29, "concept": "Another delivery to the arm",
+      "prompt": "Which route brings fresh oxygen back to the drummer’s arm?",
+      "choices": [
+        ["Arm → heart → arm", "The heart pumps blood. It needs to send blood to the lungs to pick up oxygen."],
+        ["Arm → lungs → heart → arm", "Blood from the arm goes to the heart first for a push to the lungs."],
+        ["Arm → heart → lungs → heart → arm", "One push sends blood to the lungs for oxygen. The next sends it to the arm."]
+      ],
+      "correct": 2, "hint": "Count the pushes needed to reach the lungs and then the arm."
+    }
+  ],
+  "fractions": [
+    {
+      "at": 13.63, "concept": "Two equal shares",
+      "prompt": "Which cut gives each friend half the cake?",
+      "choices": [
+        ["B", "One piece in B is larger, so one friend would get more."],
+        ["Either cut", "Both cuts make two pieces. Halves must also be equal in size."],
+        ["A", "The two pieces in A are equal, so each friend gets half."]
+      ],
+      "correct": 2, "hint": "Would you be happy to let your friend choose first?"
+    },
+    {
+      "at": 114.9, "concept": "Counting the whole bar",
+      "prompt": "Split each third in two. How many equal pieces make the whole bar?",
+      "choices": [
+        ["6", "Each of the three thirds makes a pair. Three pairs make six."],
+        ["4", "Four counts just the gold pieces. Include the last third too."],
+        ["3", "Three counts the original pieces before each was split."]
+      ],
+      "correct": 0, "hint": "Count a pair for every third, including the part without gold."
+    },
+    {
+      "at": 150.46, "concept": "The same pizza share",
+      "prompt": "Three quarters have tomato. After halving every slice, how many eighths have tomato?",
+      "choices": [
+        ["3", "Three counts the original tomato slices. Each now makes two."],
+        ["6", "Three pairs have tomato. Six eighths cover the same share as three quarters."],
+        ["8", "Eight counts the whole pizza, including the two pieces without tomato."]
+      ],
+      "correct": 1, "hint": "Count just the new pieces made from the three tomato slices."
+    }
+  ],
+  "ridge": [
+    {
+      "at": 72.8, "concept": "A path for magma",
+      "prompt": "Would a deep crack in Ireland guarantee an eruption?",
+      "choices": [
+        ["Yes, a crack always melts rock", "Opening a path does not guarantee that hot rock will rise and melt."],
+        ["Yes, liquid rock lies under every crust", "Most of the mantle is solid, even though it is hot."],
+        ["No, the crack needs a supply of magma", "A crack can give magma a path, but something must first melt rock."]
+      ],
+      "correct": 2, "hint": "Think about the difference between a path and what travels along it."
+    },
+    {
+      "at": 164.63, "concept": "Melting at a ridge",
+      "prompt": "Where is hot mantle rock most likely to rise and start melting?",
+      "choices": [
+        ["B, where the plates separate", "Hot rock rises as the plates separate. Falling pressure lets some rock melt."],
+        ["A, where the plates slide past", "Sliding can cause earthquakes but usually brings little hot mantle rock upwards."],
+        ["Both, because both plates move", "The direction matters. Look for movement that lets hot rock rise."]
+      ],
+      "correct": 0, "hint": "Which arrows show a widening gap?"
+    },
+    {
+      "at": 236.46, "concept": "Volcanic islands",
+      "prompt": "The right plate sinks under the left. Where should volcanoes form?",
+      "choices": [
+        ["At the trench", "The plate has only just begun to sink there. Water helps melting farther down."],
+        ["On the left plate, away from the trench", "Water from the sinking plate helps mantle above it melt. Magma rises through the left plate."],
+        ["On the right plate before it sinks", "Melting happens above the buried part of the right plate, under the left one."]
+      ],
+      "correct": 1, "hint": "Follow the sinking plate down, then trace a line upwards from the melting mantle."
+    }
+  ],
+  "clues": [
+    {
+      "at": 60.92, "concept": "A high doorway",
+      "prompt": "What might a high door help the monks do?",
+      "choices": [
+        ["See farther than from the windows", "The windows are higher still. They give a better view."],
+        ["Make it harder for raiders to enter", "A high doorway is harder to reach from the ground."],
+        ["Carry heavy books inside more easily", "Climbing up with books takes more work than walking in at ground level."]
+      ],
+      "correct": 1, "hint": "Imagine standing outside the tower with no ladder."
+    },
+    {
+      "at": 158.88, "concept": "Protecting the book",
+      "prompt": "Raiders are coming. Which plan best protects you and the book?",
+      "choices": [
+        ["Climb in with the book and pull up the ladder", "Now the raiders have no easy way to reach the high door."],
+        ["Climb in with the book and leave the ladder out", "The raiders could climb the same ladder after you."],
+        ["Hide the book below and climb inside", "You would be inside, but the book would still be within reach."]
+      ],
+      "correct": 0, "hint": "Once you are inside, what could a raider use to follow you?"
+    }
+  ]
+}
