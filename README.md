@@ -249,7 +249,7 @@ Watch the [silent Sculta model study](https://davidokel.github.io/lesson-explain
 
 ### Production checks and costs
 
-[Watch the new History mystery](https://davidokel.github.io/lesson-explainations/#clues)
+[Watch the new history lesson on Irish round towers](https://davidokel.github.io/lesson-explainations/#clues)
 or [see six reusable animations in 25 seconds](https://davidokel.github.io/lesson-explainations/showcase.mp4)
 (silent). The history lesson uses only [lesson data](lessons/clues.json).
 The repository skills coordinate fresh specialists when available. The Python

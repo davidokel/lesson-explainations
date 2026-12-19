@@ -16,7 +16,7 @@ const library=[
  ['sunlight','Science','Photosynthesis','First year','Find out how a tomato plant uses light to make sugar.'],
  ['heart','Science','How the heart pumps blood','Fifth class','Trace a drop of blood from the heart to the lungs, body and back.'],
  ['ridge','Geography','Volcanoes','Second year','Why does Iceland still have eruptions while Ireland has ancient lava flows?',[['volcanoes','Original lesson · 3:14']]],
- ['clues','History','The missing timetable','Fourth class','Investigate a church, a written rule and a mysterious pile of fish bones.'],
+ ['clues','History','Why is the door so high?','Fourth class','Inside an Irish round tower: monks, treasures, raiders and the bell.'],
  ['fractions','Maths','Equivalent fractions','Fourth class','Discover why two quarters equal one half with a birthday cake.']
 ].map(([id,subject,title,year,desc,old=[]])=>{
  const duration=catalog[id]?.duration||280;
